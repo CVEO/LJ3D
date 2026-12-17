@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070c14">
+  <title>如果武大，是一个开放世界｜珞珈 · 开放世界</title>
+<meta name="description" content="珞珈 · 开放世界 / 武汉大学三维校园：在浏览器里漫游珞珈山——场景化导览、校园与周边建筑、道路与桥隧、森林与湖岸。AI生成 · 三维艺术重建｜独立艺术创作 · 非武汉大学官方发布。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="如果武大，是一个开放世界">
+  <meta property="og:description" content="珞珈 · 开放世界｜武汉大学三维校园 — 一座可以走进去的珞珈山。">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-aerial" viewBox="0 0 24 24"><path d="M12 3.2 21 9.4 12 15.6 3 9.4 12 3.2Zm0 2.8L7.1 9.4 12 12.8l4.9-3.4L12 6Zm-9 8.3 9 6.2 9-6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-near" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3M4.4 4.4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M12 2.6 21.4 12 12 21.4 2.6 12 12 2.6Zm0 4.2L6.8 12l5.2 5.2 5.2-5.2L12 6.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-touch" viewBox="0 0 24 24"><path d="M9 11V6.2a1.6 1.6 0 0 1 3.2 0V10m0-2.5a1.6 1.6 0 0 1 3.2 0V11m0-2a1.6 1.6 0 0 1 3.2 0v5.4c0 3.6-2.2 6-5.8 6-2.2 0-3.6-.8-5-2.6l-2.4-3.4a1.5 1.5 0 0 1 2.3-1.9L9 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.2 18.4h10.1a3.7 3.7 0 0 0 .5-7.4 5.4 5.4 0 0 0-10.2-1.6 4.5 4.5 0 0 0-.4 9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mist" viewBox="0 0 24 24"><path d="M4 8.2h16M6.4 12h13M4 15.8h11.6M8 19.4h9.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M5 16.4a7 7 0 0 1 14 0M3 19.4h18M12 4v2.6M4.6 8.2l1.9 1.9M19.4 8.2l-1.9 1.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-blue" viewBox="0 0 24 24"><path d="M15.6 4.4a7.6 7.6 0 1 0 4 9.4 6.4 6.4 0 0 1-4-9.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.6 20h16.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M16 3.8a8.6 8.6 0 1 0 4.2 10.4A7.2 7.2 0 0 1 16 3.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m18.4 3.2.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7.2 14.6h10.1a3.5 3.5 0 0 0 .5-7 5.3 5.3 0 0 0-10.2-1.5 4.3 4.3 0 0 0-.4 8.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 17.4-1 3M12.4 17.4l-1 3M16.2 17.4l-1 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 6.4 9.6 4M12 6.4 14.4 4M12 17.6l-2.4 2.4M12 17.6l2.4 2.4M5.8 9.2l-2.6-.4M5.8 14.8l-2.6.4M18.2 9.2l2.6-.4M18.2 14.8l2.6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plain" viewBox="0 0 24 24"><rect x="4.4" y="4.4" width="15.2" height="15.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.15" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.2v1.5M12 15.3v1.5M7.2 12h1.5M15.3 12h1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.4 21 8l-9 4.6L3 8l9-4.6Zm-9 7.8 9 4.6 9-4.6M3 16.2l9 4.6 9-4.6" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-explore" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m15.6 8.4-2 5.2-5.2 2 2-5.2 5.2-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12s3.3-6 9.2-6 9.2 6 9.2 6-3.3 6-9.2 6-9.2-6-9.2-6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="app" class="app is-booting" data-theme="sunny" data-weather="clear" data-phase="day">
+  <div id="cesium" class="cesium-host"></div>
+  <div class="atmos" aria-hidden="true"></div>
+  <!-- world-space sky: only above the geometric horizon (driven by camera pitch in app.js → updateSkyOverlay) -->
+  <div class="sky-layer" aria-hidden="true"></div>
+  <div class="sun-glow" id="sunGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="snow-canvas" id="snow" aria-hidden="true"></canvas>
+  <canvas class="rain-canvas" id="rain" aria-hidden="true"></canvas>
+  <div class="snow-caption" id="snowCaption" aria-hidden="true"><i></i>雪落珞珈 <span>·</span> 冬夜</div>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <button class="brand" id="brandHome" type="button" aria-label="回到全景">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-diamond"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">珞珈 <i>·</i> 开放世界</span>
+        <span class="brand-sub">武汉大学三维校园</span>
+      </span>
+    </button>
+    <div class="top-center" aria-hidden="true">
+      <span class="top-title">如果武大，是一个开放世界</span>
+      <i class="top-rule"></i>
+      <span class="top-en">LUOJIA · OPEN WORLD</span>
+    </div>
+    <div class="top-actions">
+      <button class="climate-btn" id="btnClimate" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="climatePanel" title="天气与时间">
+        <svg class="climate-ico" viewBox="0 0 24 24" aria-hidden="true"><use id="climateIcoUse" href="#i-sun"/></svg>
+        <span class="climate-label" id="climateLabel">大晴</span>
+        <i class="climate-sep" aria-hidden="true"></i>
+        <span class="climate-time" id="climateTime">12:00</span>
+        <span class="climate-live" id="climateLive" hidden>实时</span>
+      </button>
+      <button class="icon-btn layers-btn" id="btnLayers" type="button" aria-label="图层与细节" title="图层与细节" aria-haspopup="dialog" aria-expanded="false" aria-controls="layerPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg>
+      </button>
+      <button class="icon-btn" id="btnHelp" type="button" aria-label="帮助与关于" title="帮助与关于 (?)">?</button>
+      <button class="icon-btn" id="btnFull" type="button" aria-label="全屏" title="全屏 (F)">
+        <svg class="ico-full" viewBox="0 0 24 24"><use href="#i-full"/></svg>
+        <svg class="ico-unfull" viewBox="0 0 24 24"><use href="#i-unfull"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 左上：探索胶囊（默认折叠） -->
+  <div class="explore-launch" id="exploreLaunch">
+    <button type="button" class="explore-pill" id="exploreToggle" aria-expanded="false" aria-controls="explorer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-explore"/></svg>
+      <span class="explore-pill-text">探索</span>
+      <span class="explore-pill-count" id="explorePillCount">00</span>
+    </button>
+  </div>
+
+  <!-- 左：探索面板（场景 + 地标；默认收起） -->
+  <aside class="explorer" id="explorer" aria-label="探索场景与地标">
+    <div class="explorer-head">
+      <span class="eyebrow" id="exploreEyebrow">EXPLORE <i>·</i> 探索</span>
+      <span class="explorer-head-right">
+        <span class="explorer-count"><b id="exploreNow">00</b> / <span id="exploreTotal">00</span></span>
+        <button type="button" class="explorer-close" id="explorerClose" aria-label="收起探索"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+      </span>
+    </div>
+    <div class="explorer-body">
+      <div class="explore-sec">
+        <div class="explore-sec-head"><span>场景</span><small>SCENES</small></div>
+        <div class="scene-grid" id="sceneList"></div>
+      </div>
+      <div class="explore-sec">
+        <div class="explore-sec-head"><span>地标</span><small id="exploreGroupCount">LANDMARKS</small></div>
+        <ol class="place-list" id="placeList"></ol>
+      </div>
+    </div>
+    <div class="explorer-foot">
+      <button type="button" class="text-btn" id="btnAbout2">关于这场漫游 <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="text-btn" id="btnHideUi2">隐藏界面 <kbd>H</kbd></button>
+    </div>
+  </aside>
+
+  <!-- 场景内 3D 地标名牌（HTML 投影） -->
+  <div class="markers" id="markers" aria-label="场景地标"></div>
+
+  <!-- 左下：当前地标小卡 -->
+  <section class="info" id="info" aria-live="polite">
+<div class="info-kicker"><span class="info-diamond" aria-hidden="true"></span><span id="infoKicker">序 · 珞珈山</span><span class="info-badge" id="infoBadge" hidden>早期建筑 · 樱顶</span></div>
+    <h2 class="info-title" id="infoTitle">一座山，一片湖，一座校园。</h2>
+    <p class="info-en" id="infoEn">Mount Luojia · East Lake · A campus in between</p>
+    <p class="info-tag" id="infoTag">拖拽旋转，滚轮缩放。从地标开始探索，或打开「天气与时间」，看珞珈山从晨雾走到雪夜。</p>
+    <button type="button" class="info-back" id="infoBack" hidden><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg> 回到全景</button>
+  </section>
+
+  <!-- 右侧：导览 / 视角 -->
+  <nav class="rail" aria-label="导览与视角">
+    <button type="button" class="rail-tour" id="btnTour">
+      <span class="rail-tour-ico"><svg class="ico-play" viewBox="0 0 24 24"><use href="#i-play"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg></span>
+      <span class="rail-tour-text"><b id="btnTourLabel">自动导览</b><small id="btnTourSub">约 105 秒 · 12 站</small></span>
+    </button>
+    <div class="rail-group">
+      <button type="button" class="rail-btn" id="btnAerial"><svg viewBox="0 0 24 24"><use href="#i-aerial"/></svg><span>俯瞰</span></button>
+      <button type="button" class="rail-btn" id="btnNear"><svg viewBox="0 0 24 24"><use href="#i-near"/></svg><span>近景</span></button>
+      <button type="button" class="rail-btn" id="btnReset"><svg viewBox="0 0 24 24"><use href="#i-reset"/></svg><span>复位</span></button>
+    </div>
+  </nav>
+
+  <!-- 导览进行时的底部导览条（桌面） -->
+  <div class="tourbar" id="tourbar" role="status" aria-live="polite" hidden>
+    <span class="tour-dot" aria-hidden="true"></span>
+    <span class="tour-kicker">自动导览</span>
+    <span class="tour-name" id="tourName">序 · 珞珈山</span>
+    <span class="tour-count" id="tourCount">00 / 12</span>
+    <div class="tour-progress" id="tourProgress" aria-hidden="true"></div>
+    <span class="tour-split" aria-hidden="true"></span>
+    <button type="button" class="tour-act" id="btnTourPause">暂停</button>
+    <button type="button" class="tour-act ghost" id="btnTourStop">退出</button>
+  </div>
+
+  <!-- 桌面页脚署名 -->
+  <footer class="credits" id="credits">
+    <p class="credit-data">AI 生成 <i>·</i> 三维艺术重建 <i>·</i> © OpenStreetMap contributors (ODbL) <i>·</i> Copernicus DEM GLO-30</p>
+  </footer>
+
+  <!-- 移动端底部面板 -->
+  <section class="dock collapsed" id="dock" aria-label="场景、地标与导览">
+    <div class="dock-top">
+      <button type="button" class="dock-handle" id="dockToggle" aria-expanded="false" aria-controls="dockBody">
+        <span class="dock-kicker" id="dockKicker">序 · 珞珈山</span>
+        <span class="dock-title" id="dockTitle">一座山，一片湖，一座校园</span>
+        <svg class="dock-chev" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+      </button>
+      <button type="button" class="dock-play" id="dockPlay" aria-label="开始自动导览">
+        <svg class="ico-play" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg>
+      </button>
+    </div>
+    <div class="dock-body" id="dockBody">
+      <div class="dock-row-label">场景</div>
+      <div class="dock-scenes" id="dockScenes" role="group" aria-label="场景"></div>
+      <div class="dock-row-label">地标</div>
+      <div class="dock-chips" id="dockChips" role="listbox" aria-label="选择地标"></div>
+      <p class="dock-tag" id="dockTag">拖拽旋转，滚轮缩放。从地标开始探索，或打开「天气与时间」，看珞珈山从晨雾走到雪夜。</p>
+      <div class="dock-actions">
+        <button type="button" data-act="aerial"><svg viewBox="0 0 24 24"><use href="#i-aerial"/></svg>俯瞰</button>
+        <button type="button" data-act="near"><svg viewBox="0 0 24 24"><use href="#i-near"/></svg>近景</button>
+        <button type="button" data-act="reset"><svg viewBox="0 0 24 24"><use href="#i-reset"/></svg>回到全景</button>
+        <button type="button" data-act="stop-tour" class="dock-stop"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg>退出导览</button>
+      </div>
+<p class="dock-credit">珞珈 · 开放世界 · CVEO 课题组</p>
+    </div>
+  </section>
+
+  <!-- 场景细化提示 -->
+  <div class="stream-pill" id="streamPill" hidden>
+    <span class="spinner" aria-hidden="true"></span><span id="streamText">正在细化场景…</span>
+    <button type="button" class="sp-retry" id="streamRetry" hidden>重试</button>
+  </div>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 首次载入：海报 + 进度 -->
+  <section class="boot" id="boot" aria-label="载入珞珈 · 开放世界">
+    <div class="boot-art" aria-hidden="true"></div>
+    <div class="boot-shade" aria-hidden="true"></div>
+    <div class="boot-content">
+      <div class="boot-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-diamond"/></svg></span>
+        <span class="brand-name">珞珈 <i>·</i> 开放世界</span>
+        <i class="boot-brand-sep" aria-hidden="true"></i>
+        <span class="brand-sub">武汉大学三维校园</span>
+      </div>
+      <div class="boot-main">
+        <p class="boot-kicker"><i></i> 三维艺术重建 · 从秋晨到冬夜</p>
+        <h1 class="boot-title">
+          <span class="bt-l1">如果武大，</span>
+          <span class="bt-l2">是一个<span class="gold">开放世界</span></span>
+        </h1>
+        <p class="boot-sub">从秋晨到冬夜，造一个可进入的珞珈</p>
+<p class="boot-desc" id="bootDesc">多处地标 <i>·</i> 数千栋建筑 <i>·</i> 一整座珞珈山<br>此刻，在你的浏览器里醒来。</p>
+      </div>
+      <div class="boot-foot">
+        <div class="boot-progress" id="bootProgress">
+          <div class="boot-progress-head">
+            <span id="bootStatus">正在唤醒珞珈山…</span>
+            <span class="boot-pct"><b id="bootPct">0</b><small>%</small></span>
+          </div>
+          <div class="boot-bar" role="progressbar" aria-label="三维场景载入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bootBarWrap"><i id="bootBar"></i></div>
+          <div class="boot-meta">
+            <span id="bootTiles">正在加载校园…</span>
+            <i></i>
+<span id="bootHint">正在准备三维场景，请稍候</span>
+          </div>
+        </div>
+        <div class="boot-actions">
+          <button type="button" class="boot-enter" id="bootEnter" hidden>
+            <span>进入开放世界</span>
+            <svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+          </button>
+          <button type="button" class="boot-skip" id="bootSkip">跳过片头，先进入</button>
+        </div>
+        <div class="boot-credit">
+<span class="bc-ai">AI 生成 <i>·</i> 三维艺术重建</span>
+          <span>武汉大学 CVEO 课题组 × 经纬观枢时空智能体</span>
+          <span>DeepSeek Harness 智能体插件 <i>/</i> DSH 数字地球开源插件</span>
+          <span class="bc-data">© OpenStreetMap contributors <i>·</i> Copernicus DEM GLO-30</span>
+        </div>
+      </div>
+    </div>
+    <div class="boot-caption" aria-hidden="true"><i></i> 珞珈山 <span>·</span> 金暮 <small>实机场景 · <span id="bootVer">v7</span></small></div>
+    <div class="boot-error" id="bootError" hidden>
+      <p class="be-title">三维场景未能启动</p>
+      <p class="be-body" id="bootErrorBody">当前浏览器未能启用 WebGL。请更新显卡驱动，或换用最新版 Chrome / Edge / Safari 后再来。</p>
+      <p class="be-actions"><button type="button" class="boot-skip" id="bootRetry">重新载入</button><span>仍可阅读 <button type="button" class="link-btn" id="bootCover">概念海报</button></span></p>
+    </div>
+  </section>
+
+  <!-- 天气与时间 -->
+  <div class="climate-scrim" id="climateScrim" hidden></div>
+  <section class="climate-panel" id="climatePanel" role="dialog" aria-modal="false" aria-labelledby="cpHeading" hidden>
+    <div class="cp-head">
+      <div>
+        <p class="eyebrow">CLIMATE <i>·</i> 天气与时间</p>
+        <h2 id="cpHeading">珞珈山 · 此刻</h2>
+      </div>
+      <button type="button" class="modal-close cp-close" id="cpClose" aria-label="关闭天气与时间"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="cp-now">
+      <div class="cp-now-main">
+        <span class="cp-now-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use id="cpNowIco" href="#i-sun"/></svg></span>
+        <div class="cp-now-text"><b id="cpTitle">大晴</b><small id="cpSub">北京时间 · 12:00</small></div>
+      </div>
+      <div class="cp-sun">
+        <span id="cpAlt">太阳高度 +36°</span>
+        <span id="cpAz">方位 175° · 南</span>
+      </div>
+    </div>
+    <div class="cp-sunbar" aria-hidden="true">
+      <div class="sun-track"><i class="sun-track-fill" id="sunTrackFill"></i><span class="sun-dot" id="sunDot"></span></div>
+      <div class="sun-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <div class="sun-meta"><span>日出 <b id="cpRise">--:--</b></span><span>正午 <b id="cpNoon">--:--</b></span><span>日落 <b id="cpSet">--:--</b></span></div>
+    </div>
+    <p class="cp-plain-note" id="cpPlainNote" hidden><i aria-hidden="true"></i><span>无特效模式：关闭天气、雨雪、晨昏与夜间灯光，采用固定标准日光；日期、时间与天气控件暂不可用。点选任一场景预设即可恢复。</span></p>
+    <div class="cp-section">
+      <div class="cp-label">场景预设 <small>8 种氛围 · 一键切换</small></div>
+      <div class="cp-presets" id="cpPresets" role="group" aria-label="场景预设"></div>
+    </div>
+    <div class="cp-section">
+      <div class="cp-label">日期与时间 <small>北京时间 UTC+8 · 30.54°N 114.36°E</small></div>
+      <div class="cp-timerow">
+        <input type="date" id="cpDate" min="2024-01-01" max="2030-12-31" aria-label="日期">
+        <button type="button" class="cp-play" id="cpPlay" aria-label="时光流逝" title="时光流逝（1 秒 ≈ 4 分钟）">
+          <svg class="ico-play" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+      <input type="range" id="cpTime" min="0" max="1439" step="1" value="720" aria-label="时间（0–24 时）">
+      <div class="cp-timelabel"><span id="cpTimeLabel">12:00</span><span id="cpTimeHint">拖动滑杆：太阳东升西落，阴影随之转动</span></div>
+    </div>
+    <div class="cp-section">
+      <div class="cp-label">天气 <small>手动 · 与时间自由组合</small></div>
+      <div class="cp-weathers" id="cpWeathers" role="group" aria-label="天气"></div>
+    </div>
+    <div class="cp-section cp-live-row">
+      <button type="button" class="cp-live-btn" id="cpLive"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-live"/></svg><span id="cpLiveLabel">实时天气</span></button>
+      <span class="cp-live-note" id="cpLiveNote">Open-Meteo · 免费无 Key · 3 秒超时回退手动</span>
+    </div>
+    <p class="cp-foot">太阳位置按 NOAA 近似算法由日期 / 时间与经纬度实时计算（±1°）；「晨雾 / 金黄昏 / 蓝调 / 夜 / 雨 / 雪」预设取秋日代表日 2026-11-07，大晴沿用今日，无特效为固定标准日光。雨、雪与灯光为实时近似动效；实时天气仅在点击后请求一次，不开启则全程零外网请求。</p>
+  </section>
+
+  <!-- 图层与细节（顶栏「图层」入口；右侧面板 / 移动端底部 sheet） -->
+  <div class="layer-scrim" id="layerScrim" hidden></div>
+  <section class="layer-panel" id="layerPanel" role="dialog" aria-modal="false" aria-labelledby="layersHeading" hidden>
+    <div class="layer-head">
+      <div>
+        <p class="eyebrow">LAYERS <i>·</i> 图层</p>
+        <h2 id="layersHeading">看什么</h2>
+      </div>
+      <button type="button" class="modal-close layer-close" id="layersClose" aria-label="关闭图层"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="layer-list" id="layerList" role="group" aria-label="内容图层"></div>
+    <div class="layer-legend" id="layerLegend" aria-label="道路与桥隧图例">
+      <div class="layer-sec-head"><span>道路与桥隧 · 图例</span><small>与场景内道路材质对应</small></div>
+      <ul class="road-legend" id="roadLegend"></ul>
+      <p class="layer-pending" id="trafficPendingNote" hidden>道路与桥隧数据接入中，接入后此处自动生效。</p>
+    </div>
+    <div class="layer-quality">
+      <div class="layer-sec-head"><span>细节与流畅度</span><small>只影响画面，不改变内容</small></div>
+      <div class="quality-switch" role="group" aria-label="细节与流畅度">
+        <button type="button" data-quality="auto">自动</button>
+        <button type="button" data-quality="low">流畅</button>
+        <button type="button" data-quality="high">高清</button>
+      </div>
+      <p class="quality-note" id="layerQualityNote">自动：按设备选择清晰度与流畅度，优先保证流畅。</p>
+    </div>
+    <div class="layer-foot">
+      <button type="button" class="layer-reset" id="layerReset">恢复全部图层</button>
+      <button type="button" class="text-btn" id="btnHideUi3">隐藏界面 <kbd>H</kbd></button>
+    </div>
+  </section>
+
+  <!-- 帮助 / 关于 / 画质 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+      <div class="modal-scroll">
+        <p class="eyebrow">GUIDE <i>·</i> 漫游指南</p>
+        <h2 id="modalTitle">走进珞珈山</h2>
+        <p class="modal-lead">这是一座用开放数据与自建模型重建的三维校园，可以在浏览器里自由漫游。</p>
+
+        <div class="guide-grid">
+          <div class="guide-col">
+            <h3><svg viewBox="0 0 24 24"><use href="#i-mouse"/></svg> 桌面端</h3>
+            <ul class="keylist">
+              <li><span><kbd>左键拖拽</kbd></span><em>旋转视角</em></li>
+              <li><span><kbd>滚轮</kbd> / <kbd>右键拖拽</kbd></span><em>缩放推拉</em></li>
+              <li><span><kbd>中键拖拽</kbd> / <kbd>Ctrl</kbd> + 左键</span><em>俯仰倾斜</em></li>
+              <li><span><kbd>Shift</kbd> + 左键拖拽</span><em>自由环视</em></li>
+              <li><span><kbd>←</kbd> <kbd>→</kbd></span><em>上一处 / 下一处地标</em></li>
+              <li><span><kbd>空格</kbd></span><em>开始 / 暂停自动导览</em></li>
+              <li><span><kbd>H</kbd></span><em>隐藏 / 显示界面</em></li>
+              <li><span><kbd>F</kbd> <kbd>?</kbd> <kbd>Esc</kbd></span><em>全屏 / 本页 / 关闭</em></li>
+            </ul>
+          </div>
+          <div class="guide-col">
+            <h3><svg viewBox="0 0 24 24"><use href="#i-touch"/></svg> 移动端</h3>
+            <ul class="keylist">
+              <li><span><kbd>单指拖动</kbd></span><em>旋转视角</em></li>
+              <li><span><kbd>双指捏合</kbd></span><em>缩放推拉</em></li>
+              <li><span><kbd>双指拖动</kbd></span><em>俯仰倾斜</em></li>
+              <li><span><kbd>底栏</kbd></span><em>选场景与地标、开导览、切视角</em></li>
+              <li><span><kbd>顶栏「图层」</kbd></span><em>开关内容图层、看道路图例、调细节</em></li>
+            </ul>
+            <h3 class="mt"><svg viewBox="0 0 24 24"><use href="#i-aerial"/></svg> 画质</h3>
+            <div class="quality-switch" role="group" aria-label="画质">
+              <button type="button" data-quality="auto">自动</button>
+              <button type="button" data-quality="low">流畅</button>
+              <button type="button" data-quality="high">高清</button>
+            </div>
+            <p class="quality-note" id="qualityNote">自动：按设备选择分辨率与瓦片精度，优先保证流畅。</p>
+            <h3 class="mt"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg> 天气与时间</h3>
+            <p class="quality-note">顶栏气候按钮打开面板：8 种氛围（大晴 / 晨雾 / 金黄昏 / 蓝调 / 夜 / 雨 / 雪 / 无特效）、日期 + 时间滑杆、时光流逝、手动天气（晴 / 多云 / 雾 / 雨 / 雪）与可选的实时天气（Open-Meteo，3 s 超时回退手动）。默认大晴、零外网请求；点击实时天气才会发出一次请求。「无特效」为固定标准日光的简洁模式，关闭天气、雨雪、晨昏、夜灯与色调叠层，日期 / 时间 / 天气控件暂不可用。</p>
+          </div>
+        </div>
+
+        <p class="hist-legend"><span class="hist hist-legend-pill" aria-hidden="true">早期建筑</span><span>指武汉大学早期建筑（全国重点文物保护单位，2001）；其中老图书馆、老斋舍、文学院、法学院位于樱顶。</span></p>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <h3>关于这场漫游</h3>
+            <p id="aboutLead">《如果武大，是一个开放世界》把珞珈山搬进了浏览器：多处地标、数千栋周边建筑、地形、水体与运动场，在三维场景中连成一座可以走进去的校园。</p>
+            <p>它由真实脚本、开放数据与多轮人工把关完成——每一步，都有人在环。</p>
+            <div class="about-pair">
+              <div><small>团队</small><span>武汉大学 CVEO 课题组 × 经纬观枢时空智能体</span></div>
+              <div><small>产品</small><span>DeepSeek Harness 智能体插件 <i>·</i> DSH 数字地球开源插件</span></div>
+            </div>
+            <div class="about-links" aria-label="了解更多">
+              <a class="about-link" data-about-link="team" href="https://www.whu-cveo.com/" target="_blank" rel="noopener noreferrer">
+                <span class="al-kicker">团队网页</span>
+                <strong>whu-cveo.com</strong>
+                <small>CVEO 课题组 · 遥感大模型与时空智能</small>
+                <i aria-hidden="true">↗</i>
+              </a>
+              <a class="about-link" data-about-link="github" href="https://github.com/CVEO/dsh-digital-earth" target="_blank" rel="noopener noreferrer">
+                <span class="al-kicker">数字地球插件 · GitHub</span>
+                <strong>CVEO / dsh-digital-earth</strong>
+                <small>开源插件 · DSH Digital Earth</small>
+                <i aria-hidden="true">↗</i>
+              </a>
+            </div>
+          </div>
+          <div class="about-side">
+            <div class="about-follow">
+              <div class="qr-card">
+                <div class="qr-frame"><img id="aboutQr" src="assets/img/wechat-cveo.png" alt="CVEO课题组微信公众号二维码" width="136" height="136" loading="lazy"></div>
+                <div class="qr-text">
+                  <small>关注 CVEO</small>
+                  <strong>CVEO 课题组<br>微信公众号</strong>
+                  <span>扫码关注 · 遥感大模型与时空智能</span>
+                </div>
+              </div>
+            </div>
+            <h3 class="mt">署名与许可</h3>
+            <dl class="credit-list">
+              <dt>数据</dt>
+              <dd>© OpenStreetMap contributors（ODbL）<br>Copernicus DEM GLO-30<br>地形与建筑底图数据</dd>
+              <dt>字体</dt>
+              <dd>Noto Serif SC / LXGW WenKai（SIL OFL 1.1）</dd>
+              <dt>引擎</dt>
+              <dd>CesiumJS（Apache-2.0）</dd>
+              <dt>声明</dt>
+<dd>AI 生成 · 三维艺术重建｜独立艺术创作 · 非武汉大学官方发布</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="modal-footnote">顶栏气候按钮可切换 8 种氛围（大晴 / 晨雾 / 金黄昏 / 蓝调 / 夜 / 雨 / 雪 / 无特效），拖动时间滑杆看太阳东升西落；夜间有暖窗、路灯与阴影 / 泛光，雨雪为 Canvas 动态粒子（系统开启「减少动态效果」时仅减少粒子、放慢飘落并关闭闪电，不再静止）。地标按钮、自动导览与视角预设均为示意性艺术漫游；<span id="aboutStats">首次载入后可流畅漫游。</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 概念海报（降级查看） -->
+  <div class="poster-modal" id="posterModal" hidden>
+    <div class="modal-backdrop" data-poster-close></div>
+    <figure class="poster-figure">
+      <img src="assets/img/cover.jpg" alt="《如果武大，是一个开放世界》概念海报" loading="lazy">
+      <button type="button" class="modal-close" data-poster-close aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </figure>
+  </div>
+
+  <div id="cesiumCredits" class="hidden-credits" aria-hidden="true"></div>
+  <button type="button" class="ui-restore" id="uiRestore" aria-label="显示界面"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg><span>显示界面</span><kbd>H</kbd></button>
+</div>
+
+<noscript>
+  <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
+</noscript>
+<script src="vendor/cesium/Cesium.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

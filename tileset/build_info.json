@@ -1,0 +1,167 @@
+{
+ "build_id": "20261217T013535-v10",
+ "version": "10.0.0",
+ "generated_at": "2026-12-17 01:36:11",
+ "pipeline": "WHU3D static build",
+ "design": "308 streaming 3D Tiles content leaves",
+ "sources": {
+  "env": {
+   "mode": "streaming leaves",
+   "bytes": 60862972,
+   "sha256": "8c174d370c4434291ce2bcc13cf63882b3a1eb8d00f8e2487a4788e096889206"
+  },
+  "traffic": {
+   "mode": "traffic layer"
+  },
+  "context": {
+   "mode": "context layer"
+  },
+  "forest": {
+   "mode": "forest layer"
+  },
+  "heroes": {
+   "legacy_count": 14,
+   "new": [
+    "bayi_market",
+    "ext_hospital",
+    "ext_retail_a",
+    "ext_retail_b",
+    "gongxuebu_market",
+    "info_library",
+    "info_teaching_1",
+    "info_teaching_lab",
+    "kg_1",
+    "kg_2",
+    "kg_3",
+    "liesmars_main",
+    "middle",
+    "physics_school",
+    "primary_1",
+    "primary_2",
+    "youyi_plaza",
+    "zhihua_guan",
+    "zhuoer_gym"
+   ]
+  }
+ },
+ "totals": {
+  "env": {
+   "files": 16,
+   "bytes": 3192136,
+   "tris": 546087,
+   "by_lod": {
+    "L1": {
+     "count": 16,
+     "bytes": 3192136,
+     "tris": 546087
+    }
+   }
+  },
+  "ctx": {
+   "files": 65,
+   "bytes": 22575292,
+   "tris": 4075183,
+   "by_lod": {
+    "L1": {
+     "count": 14,
+     "bytes": 5752452,
+     "tris": 948174
+    },
+    "L2": {
+     "count": 51,
+     "bytes": 16822840,
+     "tris": 3127009
+    }
+   }
+  },
+  "forest": {
+   "files": 116,
+   "bytes": 7607648,
+   "tris": 1527128,
+   "by_lod": {
+    "L1": {
+     "count": 13,
+     "bytes": 3004552,
+     "tris": 649148
+    },
+    "L2": {
+     "count": 103,
+     "bytes": 4603096,
+     "tris": 877980
+    }
+   }
+  },
+  "traffic": {
+   "files": 12,
+   "bytes": 879644,
+   "tris": 318692,
+   "by_lod": {
+    "L1": {
+     "count": 12,
+     "bytes": 879644,
+     "tris": 318692
+    }
+   }
+  },
+  "hero": {
+   "files": 99,
+   "bytes": 19190436,
+   "tris": 3672267,
+   "by_lod": {
+    "L0": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    },
+    "L1": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    },
+    "L2": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    }
+   }
+  }
+ },
+ "content_tiles": 308,
+ "total_bytes": 53445156,
+ "total_tris": 10139357,
+ "tools": {
+  "gltf-transform": "4.3.0",
+  "cesium": "1.148.1",
+  "blender": "5.0 (builder outputs)",
+  "node": "system",
+  "python": "3.10.20"
+ },
+ "draco": {
+  "codec": "KHR_draco_mesh_compression",
+  "quantize_position": {
+   "env_L1_overview_traffic": 18,
+   "ctx_forest": 16,
+   "hero": 16
+  },
+  "quantize_normal": 12,
+  "quantize_texcoord": 14,
+  "encode_speed": 5,
+  "decode_speed": 5,
+  "jobs": 308,
+  "seconds": 33.7,
+  "note": "Per-tile Draco geometry compression, decoded in-browser."
+ },
+ "geometric_error": {
+  "root": 96.0,
+  "layer_root": 24.0,
+  "d1": 0.65,
+  "d2": 0.0,
+  "hero": {
+   "L0": 8.0,
+   "L1": 2.0,
+   "L2": 0.0
+  }
+ },
+ "texture_policy": "v7 zero-raster: env tiles carry no images and no TEXCOORD (vertex colour / flat materials); no satellite basemap textures; only hero + water-overlay textures remain",
+ "note": "Static 3D Tiles package; geometry, water and building layers are loaded as static files."
+}

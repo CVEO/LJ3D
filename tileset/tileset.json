@@ -1,0 +1,9960 @@
+{
+ "asset": {
+  "version": "1.0",
+  "generator": "WHU3D v8 10.0.0 (A0 env single-level d1 full q18; ctx/forest d1+d2; traffic; Draco; build 20261217T013535-v10)",
+  "gltfUpAxis": "Y"
+ },
+ "geometricError": 512.0,
+ "refine": "REPLACE",
+ "root": {
+  "transform": [
+   -0.9109851577064483,
+   -0.4124391378598273,
+   0,
+   0,
+   0.20959238912767153,
+   -0.4629423789757679,
+   0.8612522186723301,
+   0,
+   -0.3552141225490793,
+   0.7845879882522412,
+   0.5081777403940365,
+   0,
+   -2267565.255156693,
+   5008540.902053392,
+   3222315.7963863844,
+   1
+  ],
+  "boundingVolume": {
+   "box": [
+    617.47,
+    -296.41,
+    81.52,
+    2401.8,
+    0,
+    0,
+    0,
+    2282.52,
+    0,
+    0,
+    0,
+    83.32
+   ]
+  },
+  "geometricError": 10000000.0,
+  "refine": "REPLACE",
+  "children": [
+   {
+    "name": "env_root",
+    "boundingVolume": {
+     "box": [
+      617.47,
+      -295.22,
+      74.09,
+      2400.8,
+      0,
+      0,
+      0,
+      2280.33,
+      0,
+      0,
+      0,
+      56.09
+     ]
+    },
+    "geometricError": 9000000.0,
+    "refine": "REPLACE",
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -1192.895,
+        1391.245,
+        31.405,
+        589.375,
+        0,
+        0,
+        0,
+        593.095,
+        0,
+        0,
+        0,
+        12.705
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r0c0.glb"
+      },
+      "name": "env_r0c0",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r0c0",
+       "tile_id": "env/L1/r0c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -43.2,
+        1522.995,
+        30.81,
+        600.96,
+        0,
+        0,
+        0,
+        461.215,
+        0,
+        0,
+        0,
+        12.11
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r0c1.glb"
+      },
+      "name": "env_r0c1",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r0c1",
+       "tile_id": "env/L1/r0c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1147.145,
+        1655.765,
+        29.36,
+        591.765,
+        0,
+        0,
+        0,
+        328.565,
+        0,
+        0,
+        0,
+        10.66
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r0c2.glb"
+      },
+      "name": "env_r0c2",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r0c2",
+       "tile_id": "env/L1/r0c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2365.02,
+        1391.575,
+        19.5,
+        651.81,
+        0,
+        0,
+        0,
+        593.035,
+        0,
+        0,
+        0,
+        1.0
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r0c3.glb"
+      },
+      "name": "env_r0c3",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r0c3",
+       "tile_id": "env/L1/r0c3.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1193.815,
+        242.84,
+        31.355,
+        588.635,
+        0,
+        0,
+        0,
+        558.28,
+        0,
+        0,
+        0,
+        12.655
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r1c0.glb"
+      },
+      "name": "env_r1c0",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r1c0",
+       "tile_id": "env/L1/r1c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -34.845,
+        166.6,
+        54.07,
+        608.635,
+        0,
+        0,
+        0,
+        509.58,
+        0,
+        0,
+        0,
+        35.37
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r1c1.glb"
+      },
+      "name": "env_r1c1",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r1c1",
+       "tile_id": "env/L1/r1c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        870.025,
+        65.845,
+        37.635,
+        338.825,
+        0,
+        0,
+        0,
+        387.485,
+        0,
+        0,
+        0,
+        18.935
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r1c2.glb"
+      },
+      "name": "env_r1c2",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r1c2",
+       "tile_id": "env/L1/r1c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        3007.37,
+        245.725,
+        20.075,
+        9.77,
+        0,
+        0,
+        0,
+        554.415,
+        0,
+        0,
+        0,
+        1.375
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r1c3.glb"
+      },
+      "name": "env_r1c3",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r1c3",
+       "tile_id": "env/L1/r1c3.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1190.455,
+        -847.985,
+        67.35,
+        592.185,
+        0,
+        0,
+        0,
+        568.325,
+        0,
+        0,
+        0,
+        43.01
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r2c0.glb"
+      },
+      "name": "env_r2c0",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r2c0",
+       "tile_id": "env/L1/r2c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -40.485,
+        -851.005,
+        69.57,
+        620.955,
+        0,
+        0,
+        0,
+        569.695,
+        0,
+        0,
+        0,
+        48.02
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r2c1.glb"
+      },
+      "name": "env_r2c1",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r2c1",
+       "tile_id": "env/L1/r2c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1127.285,
+        -852.54,
+        68.735,
+        612.155,
+        0,
+        0,
+        0,
+        563.78,
+        0,
+        0,
+        0,
+        50.055
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r2c2.glb"
+      },
+      "name": "env_r2c2",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r2c2",
+       "tile_id": "env/L1/r2c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2365.585,
+        -853.86,
+        44.985,
+        651.855,
+        0,
+        0,
+        0,
+        562.31,
+        0,
+        0,
+        0,
+        26.285
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r2c3.glb"
+      },
+      "name": "env_r2c3",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r2c3",
+       "tile_id": "env/L1/r2c3.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1197.495,
+        -1981.48,
+        45.55,
+        585.335,
+        0,
+        0,
+        0,
+        593.55,
+        0,
+        0,
+        0,
+        19.05
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r3c0.glb"
+      },
+      "name": "env_r3c0",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r3c0",
+       "tile_id": "env/L1/r3c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -37.66,
+        -1980.185,
+        43.85,
+        595.64,
+        0,
+        0,
+        0,
+        594.865,
+        0,
+        0,
+        0,
+        19.23
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r3c1.glb"
+      },
+      "name": "env_r3c1",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r3c1",
+       "tile_id": "env/L1/r3c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1147.98,
+        -1981.98,
+        33.685,
+        591.66,
+        0,
+        0,
+        0,
+        593.06,
+        0,
+        0,
+        0,
+        14.985
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r3c2.glb"
+      },
+      "name": "env_r3c2",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r3c2",
+       "tile_id": "env/L1/r3c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2365.795,
+        -1981.74,
+        74.18,
+        651.975,
+        0,
+        0,
+        0,
+        593.18,
+        0,
+        0,
+        0,
+        55.5
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "env/L1/r3c3.glb"
+      },
+      "name": "env_r3c3",
+      "extras": {
+       "layer": "env",
+       "layerName": "env",
+       "lod": "L1",
+       "cell": "r3c3",
+       "tile_id": "env/L1/r3c3.glb"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "env",
+     "layerName": "env",
+     "rootName": "env_root",
+     "lod": "overview",
+     "tile_id": "env/root"
+    }
+   },
+   {
+    "name": "ctx_root",
+    "boundingVolume": {
+     "box": [
+      564.67,
+      -322.48,
+      89.715,
+      2291.3,
+      0,
+      0,
+      0,
+      2175.31,
+      0,
+      0,
+      0,
+      74.125
+     ]
+    },
+    "geometricError": 9000000.0,
+    "refine": "REPLACE",
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -1157.585,
+        1305.96,
+        72.54,
+        558.235,
+        0,
+        0,
+        0,
+        515.33,
+        0,
+        0,
+        0,
+        56.45
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r0c0.glb"
+      },
+      "name": "ctx_r0c0",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r0c0",
+       "tile_id": "ctx/L1/r0c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1441.76,
+          1526.01,
+          66.57,
+          273.56,
+          0,
+          0,
+          0,
+          218.15,
+          0,
+          0,
+          0,
+          47.03
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c0_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r0c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -916.835,
+          1583.915,
+          70.72,
+          314.425,
+          0,
+          0,
+          0,
+          236.875,
+          0,
+          0,
+          0,
+          44.94
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c0_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r0c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1441.43,
+          1069.395,
+          72.54,
+          266.77,
+          0,
+          0,
+          0,
+          278.265,
+          0,
+          0,
+          0,
+          55.95
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c0_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r0c0_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -916.8,
+          1077.39,
+          39.375,
+          316.95,
+          0,
+          0,
+          0,
+          252.9,
+          0,
+          0,
+          0,
+          16.875
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c0_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r0c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -78.05,
+        1489.19,
+        39.905,
+        574.88,
+        0,
+        0,
+        0,
+        363.14,
+        0,
+        0,
+        0,
+        19.655
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r0c1.glb"
+      },
+      "name": "ctx_r0c1",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r0c1",
+       "tile_id": "ctx/L1/r0c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -341.24,
+          1590.12,
+          42.25,
+          311.19,
+          0,
+          0,
+          0,
+          261.71,
+          0,
+          0,
+          0,
+          16.24
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c1_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r0c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          234.855,
+          1583.305,
+          40.41,
+          256.705,
+          0,
+          0,
+          0,
+          244.945,
+          0,
+          0,
+          0,
+          18.65
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c1_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r0c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -494.58,
+          1176.615,
+          32.61,
+          53.34,
+          0,
+          0,
+          0,
+          50.065,
+          0,
+          0,
+          0,
+          11.86
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c1_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r0c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          351.495,
+          1229.59,
+          38.825,
+          144.835,
+          0,
+          0,
+          0,
+          53.03,
+          0,
+          0,
+          0,
+          14.175
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c1_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r0c1_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        837.185,
+        1591.855,
+        33.285,
+        18.545,
+        0,
+        0,
+        0,
+        239.855,
+        0,
+        0,
+        0,
+        14.215
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r0c2.glb"
+      },
+      "name": "ctx_r0c2",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r0c2",
+       "tile_id": "ctx/L1/r0c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          837.185,
+          1591.855,
+          33.285,
+          18.045,
+          0,
+          0,
+          0,
+          239.355,
+          0,
+          0,
+          0,
+          13.715
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r0c2_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r0c2",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r0c2_s00.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1155.05,
+        249.32,
+        59.04,
+        558.83,
+        0,
+        0,
+        0,
+        557.64,
+        0,
+        0,
+        0,
+        40.67
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r1c0.glb"
+      },
+      "name": "ctx_r1c0",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r1c0",
+       "tile_id": "ctx/L1/r1c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1462.38,
+          524.215,
+          49.14,
+          251.0,
+          0,
+          0,
+          0,
+          282.245,
+          0,
+          0,
+          0,
+          23.22
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c0_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r1c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -913.43,
+          522.76,
+          39.715,
+          308.23,
+          0,
+          0,
+          0,
+          280.93,
+          0,
+          0,
+          0,
+          20.845
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c0_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r1c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1450.85,
+          -24.235,
+          50.37,
+          259.03,
+          0,
+          0,
+          0,
+          280.965,
+          0,
+          0,
+          0,
+          20.59
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c0_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r1c0_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -916.39,
+          -26.81,
+          60.785,
+          319.67,
+          0,
+          0,
+          0,
+          281.01,
+          0,
+          0,
+          0,
+          38.425
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c0_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r1c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -53.06,
+        123.055,
+        59.64,
+        623.19,
+        0,
+        0,
+        0,
+        452.055,
+        0,
+        0,
+        0,
+        37.95
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r1c1.glb"
+      },
+      "name": "ctx_r1c1",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r1c1",
+       "tile_id": "ctx/L1/r1c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -321.35,
+          401.1,
+          45.705,
+          311.96,
+          0,
+          0,
+          0,
+          173.51,
+          0,
+          0,
+          0,
+          19.825
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c1_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r1c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          244.895,
+          400.33,
+          45.965,
+          324.735,
+          0,
+          0,
+          0,
+          173.11,
+          0,
+          0,
+          0,
+          23.775
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c1_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r1c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -365.16,
+          -28.13,
+          54.55,
+          310.59,
+          0,
+          0,
+          0,
+          300.37,
+          0,
+          0,
+          0,
+          29.85
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c1_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r1c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          241.585,
+          -4.605,
+          63.43,
+          310.005,
+          0,
+          0,
+          0,
+          267.315,
+          0,
+          0,
+          0,
+          33.66
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c1_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r1c1_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        807.395,
+        19.815,
+        45.625,
+        299.295,
+        0,
+        0,
+        0,
+        325.015,
+        0,
+        0,
+        0,
+        25.085
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r1c2.glb"
+      },
+      "name": "ctx_r1c2",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r1c2",
+       "tile_id": "ctx/L1/r1c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          623.01,
+          282.72,
+          41.625,
+          100.76,
+          0,
+          0,
+          0,
+          61.61,
+          0,
+          0,
+          0,
+          18.235
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c2_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c2",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r1c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          807.395,
+          -21.87,
+          45.625,
+          298.795,
+          0,
+          0,
+          0,
+          282.83,
+          0,
+          0,
+          0,
+          24.585
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r1c2_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r1c2",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r1c2_s10.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1162.39,
+        -853.96,
+        93.385,
+        563.74,
+        0,
+        0,
+        0,
+        562.51,
+        0,
+        0,
+        0,
+        69.955
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r2c0.glb"
+      },
+      "name": "ctx_r2c0",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r2c0",
+       "tile_id": "ctx/L1/r2c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1480.4,
+          -571.84,
+          60.76,
+          245.23,
+          0,
+          0,
+          0,
+          279.89,
+          0,
+          0,
+          0,
+          22.92
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c0_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r2c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -929.19,
+          -584.625,
+          77.79,
+          306.91,
+          0,
+          0,
+          0,
+          289.595,
+          0,
+          0,
+          0,
+          53.86
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c0_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r2c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1463.98,
+          -1133.97,
+          97.025,
+          241.8,
+          0,
+          0,
+          0,
+          282.0,
+          0,
+          0,
+          0,
+          65.815
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c0_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r2c0_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -915.12,
+          -1125.585,
+          53.625,
+          315.97,
+          0,
+          0,
+          0,
+          279.555,
+          0,
+          0,
+          0,
+          26.225
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c0_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r2c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -42.125,
+        -868.575,
+        66.745,
+        615.005,
+        0,
+        0,
+        0,
+        552.565,
+        0,
+        0,
+        0,
+        45.475
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r2c1.glb"
+      },
+      "name": "ctx_r2c1",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r2c1",
+       "tile_id": "ctx/L1/r2c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -360.6,
+          -598.985,
+          50.825,
+          296.03,
+          0,
+          0,
+          0,
+          265.885,
+          0,
+          0,
+          0,
+          27.075
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c1_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r2c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          257.315,
+          -588.61,
+          71.745,
+          311.105,
+          0,
+          0,
+          0,
+          272.1,
+          0,
+          0,
+          0,
+          32.375
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c1_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r2c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -329.41,
+          -1123.43,
+          59.73,
+          311.04,
+          0,
+          0,
+          0,
+          297.21,
+          0,
+          0,
+          0,
+          33.74
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c1_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r2c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          253.775,
+          -1120.61,
+          66.745,
+          318.605,
+          0,
+          0,
+          0,
+          288.46,
+          0,
+          0,
+          0,
+          44.975
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c1_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r2c1_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        905.075,
+        -858.115,
+        74.985,
+        399.605,
+        0,
+        0,
+        0,
+        562.495,
+        0,
+        0,
+        0,
+        54.905
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r2c2.glb"
+      },
+      "name": "ctx_r2c2",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r2c2",
+       "tile_id": "ctx/L1/r2c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          831.61,
+          -577.92,
+          78.57,
+          325.64,
+          0,
+          0,
+          0,
+          281.8,
+          0,
+          0,
+          0,
+          50.82
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c2_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r2c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1212.97,
+          -575.01,
+          53.285,
+          91.21,
+          0,
+          0,
+          0,
+          276.56,
+          0,
+          0,
+          0,
+          32.705
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c2_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r2c2_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          861.505,
+          -1131.49,
+          62.425,
+          335.025,
+          0,
+          0,
+          0,
+          288.62,
+          0,
+          0,
+          0,
+          41.025
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c2_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r2c2_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1183.05,
+          -1049.245,
+          43.66,
+          60.67,
+          0,
+          0,
+          0,
+          188.675,
+          0,
+          0,
+          0,
+          18.26
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c2_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r2c2_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2283.765,
+        -933.6,
+        39.99,
+        488.645,
+        0,
+        0,
+        0,
+        457.63,
+        0,
+        0,
+        0,
+        21.8
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r2c3.glb"
+      },
+      "name": "ctx_r2c3",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r2c3",
+       "tile_id": "ctx/L1/r2c3.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          2103.795,
+          -665.97,
+          32.705,
+          220.495,
+          0,
+          0,
+          0,
+          189.5,
+          0,
+          0,
+          0,
+          13.545
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c3_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r2c3_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2531.975,
+          -674.585,
+          40.315,
+          239.935,
+          0,
+          0,
+          0,
+          188.785,
+          0,
+          0,
+          0,
+          17.415
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c3_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r2c3_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2014.045,
+          -1125.2,
+          30.04,
+          218.425,
+          0,
+          0,
+          0,
+          265.53,
+          0,
+          0,
+          0,
+          11.35
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c3_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r2c3_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2529.69,
+          -1041.4,
+          41.62,
+          200.49,
+          0,
+          0,
+          0,
+          200.7,
+          0,
+          0,
+          0,
+          19.67
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r2c3_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r2c3_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1166.855,
+        -1925.345,
+        80.835,
+        559.265,
+        0,
+        0,
+        0,
+        545.625,
+        0,
+        0,
+        0,
+        55.665
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r3c0.glb"
+      },
+      "name": "ctx_r3c0",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r3c0",
+       "tile_id": "ctx/L1/r3c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1466.975,
+          -1668.745,
+          78.525,
+          258.645,
+          0,
+          0,
+          0,
+          288.525,
+          0,
+          0,
+          0,
+          48.185
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c0_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r3c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -924.515,
+          -1681.095,
+          80.835,
+          314.895,
+          0,
+          0,
+          0,
+          296.685,
+          0,
+          0,
+          0,
+          55.165
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c0_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r3c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1483.425,
+          -2198.955,
+          54.17,
+          236.945,
+          0,
+          0,
+          0,
+          271.515,
+          0,
+          0,
+          0,
+          18.75
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c0_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r3c0_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -913.855,
+          -2202.59,
+          67.61,
+          305.765,
+          0,
+          0,
+          0,
+          261.72,
+          0,
+          0,
+          0,
+          31.74
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c0_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r3c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -33.285,
+        -1932.85,
+        79.255,
+        602.795,
+        0,
+        0,
+        0,
+        544.49,
+        0,
+        0,
+        0,
+        55.155
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r3c1.glb"
+      },
+      "name": "ctx_r3c1",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r3c1",
+       "tile_id": "ctx/L1/r3c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -322.27,
+          -1677.15,
+          73.4,
+          303.04,
+          0,
+          0,
+          0,
+          287.7,
+          0,
+          0,
+          0,
+          44.27
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c1_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r3c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          251.815,
+          -1696.295,
+          79.8,
+          314.055,
+          0,
+          0,
+          0,
+          307.435,
+          0,
+          0,
+          0,
+          54.11
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c1_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r3c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -330.775,
+          -2193.355,
+          66.435,
+          304.805,
+          0,
+          0,
+          0,
+          253.795,
+          0,
+          0,
+          0,
+          35.105
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c1_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r3c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          231.085,
+          -2196.595,
+          70.795,
+          337.925,
+          0,
+          0,
+          0,
+          280.245,
+          0,
+          0,
+          0,
+          46.195
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c1_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r3c1_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1147.51,
+        -1934.75,
+        45.915,
+        611.04,
+        0,
+        0,
+        0,
+        562.54,
+        0,
+        0,
+        0,
+        27.245
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r3c2.glb"
+      },
+      "name": "ctx_r3c2",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r3c2",
+       "tile_id": "ctx/L1/r3c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          783.13,
+          -1671.655,
+          44.225,
+          236.17,
+          0,
+          0,
+          0,
+          298.945,
+          0,
+          0,
+          0,
+          21.605
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c2_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r3c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1506.475,
+          -1876.91,
+          30.54,
+          201.845,
+          0,
+          0,
+          0,
+          78.76,
+          0,
+          0,
+          0,
+          11.37
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c2_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r3c2_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          846.43,
+          -2220.23,
+          46.275,
+          309.46,
+          0,
+          0,
+          0,
+          258.09,
+          0,
+          0,
+          0,
+          26.385
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c2_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r3c2_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1438.185,
+          -2212.325,
+          41.03,
+          319.865,
+          0,
+          0,
+          0,
+          284.465,
+          0,
+          0,
+          0,
+          20.17
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c2_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r3c2_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2275.93,
+        -1951.31,
+        45.345,
+        579.54,
+        0,
+        0,
+        0,
+        510.76,
+        0,
+        0,
+        0,
+        26.025
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "ctx/L1/r3c3.glb"
+      },
+      "name": "ctx_r3c3",
+      "extras": {
+       "layer": "ctx",
+       "layerName": "context",
+       "lod": "L1",
+       "cell": "r3c3",
+       "tile_id": "ctx/L1/r3c3.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          2160.46,
+          -1697.63,
+          31.34,
+          43.18,
+          0,
+          0,
+          0,
+          256.58,
+          0,
+          0,
+          0,
+          9.53
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c3_s00.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s00",
+         "tile_id": "ctx/L2/r3c3_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2711.125,
+          -1822.08,
+          62.29,
+          113.245,
+          0,
+          0,
+          0,
+          71.64,
+          0,
+          0,
+          0,
+          8.58
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c3_s01.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s01",
+         "tile_id": "ctx/L2/r3c3_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2008.57,
+          -2240.515,
+          39.645,
+          311.68,
+          0,
+          0,
+          0,
+          217.745,
+          0,
+          0,
+          0,
+          17.335
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c3_s10.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s10",
+         "tile_id": "ctx/L2/r3c3_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2577.545,
+          -2218.71,
+          42.26,
+          277.425,
+          0,
+          0,
+          0,
+          242.86,
+          0,
+          0,
+          0,
+          22.44
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "ctx/L2/r3c3_s11.glb"
+        },
+        "extras": {
+         "layer": "ctx",
+         "layerName": "context",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s11",
+         "tile_id": "ctx/L2/r3c3_s11.glb"
+        }
+       }
+      ]
+     }
+    ],
+    "extras": {
+     "layer": "ctx",
+     "layerName": "context",
+     "rootName": "ctx_root",
+     "lod": "overview",
+     "tile_id": "ctx/root"
+    }
+   },
+   {
+    "name": "forest_root",
+    "boundingVolume": {
+     "box": [
+      669.37,
+      -366.09,
+      83.88,
+      2235.71,
+      0,
+      0,
+      0,
+      2138.06,
+      0,
+      0,
+      0,
+      65.61
+     ]
+    },
+    "geometricError": 9000000.0,
+    "refine": "REPLACE",
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -1034.16,
+        1207.535,
+        40.005,
+        412.13,
+        0,
+        0,
+        0,
+        397.155,
+        0,
+        0,
+        0,
+        18.805
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r0c0.glb"
+      },
+      "name": "forest_r0c0",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r0c0",
+       "tile_id": "forest/L1/r0c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -869.26,
+          1475.145,
+          42.17,
+          199.45,
+          0,
+          0,
+          0,
+          128.595,
+          0,
+          0,
+          0,
+          16.14
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c0_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r0c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1348.64,
+          858.885,
+          43.89,
+          97.15,
+          0,
+          0,
+          0,
+          48.005,
+          0,
+          0,
+          0,
+          12.64
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c0_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r0c0_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -827.015,
+          1103.305,
+          34.99,
+          204.485,
+          0,
+          0,
+          0,
+          249.775,
+          0,
+          0,
+          0,
+          13.14
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c0_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c0",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r0c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -37.925,
+        1443.88,
+        34.875,
+        588.295,
+        0,
+        0,
+        0,
+        327.59,
+        0,
+        0,
+        0,
+        15.515
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r0c1.glb"
+      },
+      "name": "forest_r0c1",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r0c1",
+       "tile_id": "forest/L1/r0c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -534.175,
+          1401.755,
+          36.965,
+          62.735,
+          0,
+          0,
+          0,
+          52.535,
+          0,
+          0,
+          0,
+          12.925
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c1_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r0c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          495.015,
+          1763.155,
+          31.01,
+          54.645,
+          0,
+          0,
+          0,
+          7.815,
+          0,
+          0,
+          0,
+          11.0
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c1_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r0c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -560.07,
+          1233.51,
+          32.255,
+          65.65,
+          0,
+          0,
+          0,
+          116.72,
+          0,
+          0,
+          0,
+          10.675
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r0c1_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r0c1",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r0c1_s10.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1011.335,
+        282.98,
+        38.52,
+        375.675,
+        0,
+        0,
+        0,
+        516.46,
+        0,
+        0,
+        0,
+        16.61
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r1c0.glb"
+      },
+      "name": "forest_r1c0",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r1c0",
+       "tile_id": "forest/L1/r1c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1298.68,
+          547.0,
+          42.0,
+          87.83,
+          0,
+          0,
+          0,
+          251.94,
+          0,
+          0,
+          0,
+          12.63
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c0_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r1c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -1081.9,
+          437.755,
+          37.245,
+          132.11,
+          0,
+          0,
+          0,
+          180.855,
+          0,
+          0,
+          0,
+          14.685
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c0_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r1c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -893.68,
+          -49.765,
+          38.38,
+          257.52,
+          0,
+          0,
+          0,
+          183.215,
+          0,
+          0,
+          0,
+          13.64
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c0_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c0",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r1c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -30.285,
+        137.66,
+        56.335,
+        585.565,
+        0,
+        0,
+        0,
+        442.84,
+        0,
+        0,
+        0,
+        34.785
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r1c1.glb"
+      },
+      "name": "forest_r1c1",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r1c1",
+       "tile_id": "forest/L1/r1c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -232.11,
+          548.0,
+          33.965,
+          45.35,
+          0,
+          0,
+          0,
+          17.0,
+          0,
+          0,
+          0,
+          9.115
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s12.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s12",
+         "tile_id": "forest/L2/r1c1_s12.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -107.74,
+          543.72,
+          31.005,
+          68.01,
+          0,
+          0,
+          0,
+          17.07,
+          0,
+          0,
+          0,
+          7.325
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s13.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s13",
+         "tile_id": "forest/L2/r1c1_s13.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          51.115,
+          544.81,
+          34.485,
+          59.005,
+          0,
+          0,
+          0,
+          16.66,
+          0,
+          0,
+          0,
+          10.805
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s14.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s14",
+         "tile_id": "forest/L2/r1c1_s14.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          172.18,
+          565.45,
+          31.375,
+          55.76,
+          0,
+          0,
+          0,
+          13.99,
+          0,
+          0,
+          0,
+          8.965
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s15.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s15",
+         "tile_id": "forest/L2/r1c1_s15.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          279.95,
+          549.07,
+          32.53,
+          25.9,
+          0,
+          0,
+          0,
+          26.47,
+          0,
+          0,
+          0,
+          10.14
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s16.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s16",
+         "tile_id": "forest/L2/r1c1_s16.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -406.78,
+          430.46,
+          44.02,
+          65.82,
+          0,
+          0,
+          0,
+          43.02,
+          0,
+          0,
+          0,
+          11.85
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s21.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s21",
+         "tile_id": "forest/L2/r1c1_s21.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -250.06,
+          454.935,
+          41.15,
+          68.0,
+          0,
+          0,
+          0,
+          69.465,
+          0,
+          0,
+          0,
+          11.62
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s22.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s22",
+         "tile_id": "forest/L2/r1c1_s22.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -99.83,
+          468.375,
+          37.16,
+          35.34,
+          0,
+          0,
+          0,
+          26.755,
+          0,
+          0,
+          0,
+          9.26
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s23.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s23",
+         "tile_id": "forest/L2/r1c1_s23.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          37.375,
+          452.24,
+          39.94,
+          68.495,
+          0,
+          0,
+          0,
+          67.53,
+          0,
+          0,
+          0,
+          12.84
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s24.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s24",
+         "tile_id": "forest/L2/r1c1_s24.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          182.31,
+          453.61,
+          40.645,
+          73.81,
+          0,
+          0,
+          0,
+          67.15,
+          0,
+          0,
+          0,
+          11.825
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s25.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s25",
+         "tile_id": "forest/L2/r1c1_s25.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          317.045,
+          488.48,
+          35.485,
+          31.225,
+          0,
+          0,
+          0,
+          37.6,
+          0,
+          0,
+          0,
+          10.005
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s26.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s26",
+         "tile_id": "forest/L2/r1c1_s26.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          452.975,
+          454.245,
+          32.43,
+          45.445,
+          0,
+          0,
+          0,
+          22.315,
+          0,
+          0,
+          0,
+          10.23
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s27.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s27",
+         "tile_id": "forest/L2/r1c1_s27.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -542.455,
+          324.955,
+          43.48,
+          67.475,
+          0,
+          0,
+          0,
+          62.345,
+          0,
+          0,
+          0,
+          11.21
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s30.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s30",
+         "tile_id": "forest/L2/r1c1_s30.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -406.445,
+          322.31,
+          45.965,
+          71.865,
+          0,
+          0,
+          0,
+          68.9,
+          0,
+          0,
+          0,
+          10.415
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s31.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s31",
+         "tile_id": "forest/L2/r1c1_s31.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -256.495,
+          316.665,
+          48.745,
+          70.165,
+          0,
+          0,
+          0,
+          66.695,
+          0,
+          0,
+          0,
+          11.125
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s32.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s32",
+         "tile_id": "forest/L2/r1c1_s32.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -111.45,
+          321.07,
+          45.425,
+          75.45,
+          0,
+          0,
+          0,
+          45.84,
+          0,
+          0,
+          0,
+          9.925
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s33.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s33",
+         "tile_id": "forest/L2/r1c1_s33.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          35.585,
+          320.785,
+          44.5,
+          73.445,
+          0,
+          0,
+          0,
+          67.925,
+          0,
+          0,
+          0,
+          14.44
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s34.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s34",
+         "tile_id": "forest/L2/r1c1_s34.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          184.55,
+          327.075,
+          43.965,
+          75.49,
+          0,
+          0,
+          0,
+          62.265,
+          0,
+          0,
+          0,
+          13.765
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s35.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s35",
+         "tile_id": "forest/L2/r1c1_s35.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          326.59,
+          308.23,
+          39.06,
+          67.04,
+          0,
+          0,
+          0,
+          61.25,
+          0,
+          0,
+          0,
+          10.06
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s36.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s36",
+         "tile_id": "forest/L2/r1c1_s36.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          514.07,
+          296.1,
+          37.245,
+          34.61,
+          0,
+          0,
+          0,
+          44.8,
+          0,
+          0,
+          0,
+          12.045
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s37.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s37",
+         "tile_id": "forest/L2/r1c1_s37.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -565.915,
+          178.405,
+          40.22,
+          49.035,
+          0,
+          0,
+          0,
+          63.695,
+          0,
+          0,
+          0,
+          10.31
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s40.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s40",
+         "tile_id": "forest/L2/r1c1_s40.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -406.225,
+          179.855,
+          42.24,
+          73.695,
+          0,
+          0,
+          0,
+          64.375,
+          0,
+          0,
+          0,
+          11.17
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s41.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s41",
+         "tile_id": "forest/L2/r1c1_s41.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -253.23,
+          202.355,
+          45.79,
+          72.23,
+          0,
+          0,
+          0,
+          45.615,
+          0,
+          0,
+          0,
+          12.17
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s42.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s42",
+         "tile_id": "forest/L2/r1c1_s42.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -110.8,
+          189.77,
+          52.42,
+          73.5,
+          0,
+          0,
+          0,
+          56.8,
+          0,
+          0,
+          0,
+          14.2
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s43.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s43",
+         "tile_id": "forest/L2/r1c1_s43.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          34.995,
+          180.545,
+          54.13,
+          74.625,
+          0,
+          0,
+          0,
+          70.685,
+          0,
+          0,
+          0,
+          12.41
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s44.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s44",
+         "tile_id": "forest/L2/r1c1_s44.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          169.4,
+          174.395,
+          54.98,
+          61.46,
+          0,
+          0,
+          0,
+          55.385,
+          0,
+          0,
+          0,
+          12.27
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s45.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s45",
+         "tile_id": "forest/L2/r1c1_s45.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          331.47,
+          180.52,
+          44.145,
+          73.44,
+          0,
+          0,
+          0,
+          69.85,
+          0,
+          0,
+          0,
+          13.955
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s46.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s46",
+         "tile_id": "forest/L2/r1c1_s46.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          475.475,
+          179.63,
+          47.735,
+          75.375,
+          0,
+          0,
+          0,
+          66.99,
+          0,
+          0,
+          0,
+          14.605
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s47.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s47",
+         "tile_id": "forest/L2/r1c1_s47.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -544.16,
+          42.63,
+          35.16,
+          67.79,
+          0,
+          0,
+          0,
+          68.05,
+          0,
+          0,
+          0,
+          7.72
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s50.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s50",
+         "tile_id": "forest/L2/r1c1_s50.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -407.975,
+          40.445,
+          39.805,
+          72.995,
+          0,
+          0,
+          0,
+          64.915,
+          0,
+          0,
+          0,
+          12.225
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s51.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s51",
+         "tile_id": "forest/L2/r1c1_s51.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -256.13,
+          22.025,
+          55.07,
+          76.02,
+          0,
+          0,
+          0,
+          50.705,
+          0,
+          0,
+          0,
+          23.42
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s52.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s52",
+         "tile_id": "forest/L2/r1c1_s52.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -111.17,
+          39.54,
+          62.985,
+          79.46,
+          0,
+          0,
+          0,
+          66.56,
+          0,
+          0,
+          0,
+          23.735
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s53.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s53",
+         "tile_id": "forest/L2/r1c1_s53.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          36.44,
+          43.74,
+          66.875,
+          77.03,
+          0,
+          0,
+          0,
+          71.72,
+          0,
+          0,
+          0,
+          21.445
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s54.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s54",
+         "tile_id": "forest/L2/r1c1_s54.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          182.76,
+          43.215,
+          66.435,
+          76.69,
+          0,
+          0,
+          0,
+          70.225,
+          0,
+          0,
+          0,
+          19.055
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s55.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s55",
+         "tile_id": "forest/L2/r1c1_s55.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          330.425,
+          44.44,
+          57.24,
+          74.245,
+          0,
+          0,
+          0,
+          68.02,
+          0,
+          0,
+          0,
+          17.34
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s56.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s56",
+         "tile_id": "forest/L2/r1c1_s56.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          479.46,
+          44.515,
+          61.135,
+          75.32,
+          0,
+          0,
+          0,
+          72.165,
+          0,
+          0,
+          0,
+          15.505
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s57.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s57",
+         "tile_id": "forest/L2/r1c1_s57.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -526.28,
+          -93.215,
+          35.305,
+          50.12,
+          0,
+          0,
+          0,
+          69.875,
+          0,
+          0,
+          0,
+          9.415
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s60.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s60",
+         "tile_id": "forest/L2/r1c1_s60.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -404.255,
+          -90.465,
+          40.175,
+          74.825,
+          0,
+          0,
+          0,
+          62.525,
+          0,
+          0,
+          0,
+          13.085
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s61.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s61",
+         "tile_id": "forest/L2/r1c1_s61.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -256.68,
+          -93.435,
+          58.765,
+          76.15,
+          0,
+          0,
+          0,
+          71.305,
+          0,
+          0,
+          0,
+          21.665
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s62.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s62",
+         "tile_id": "forest/L2/r1c1_s62.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -110.68,
+          -93.465,
+          71.57,
+          77.31,
+          0,
+          0,
+          0,
+          73.125,
+          0,
+          0,
+          0,
+          19.05
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s63.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s63",
+         "tile_id": "forest/L2/r1c1_s63.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          37.07,
+          -94.91,
+          66.305,
+          78.33,
+          0,
+          0,
+          0,
+          71.71,
+          0,
+          0,
+          0,
+          16.555
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s64.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s64",
+         "tile_id": "forest/L2/r1c1_s64.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          182.115,
+          -93.08,
+          67.685,
+          77.715,
+          0,
+          0,
+          0,
+          70.76,
+          0,
+          0,
+          0,
+          20.105
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s65.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s65",
+         "tile_id": "forest/L2/r1c1_s65.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          329.945,
+          -92.93,
+          62.755,
+          71.575,
+          0,
+          0,
+          0,
+          70.27,
+          0,
+          0,
+          0,
+          14.225
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s66.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s66",
+         "tile_id": "forest/L2/r1c1_s66.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          477.55,
+          -94.735,
+          59.525,
+          74.84,
+          0,
+          0,
+          0,
+          70.675,
+          0,
+          0,
+          0,
+          14.305
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s67.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s67",
+         "tile_id": "forest/L2/r1c1_s67.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -541.88,
+          -232.07,
+          34.55,
+          65.22,
+          0,
+          0,
+          0,
+          52.28,
+          0,
+          0,
+          0,
+          9.61
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s70.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s70",
+         "tile_id": "forest/L2/r1c1_s70.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -419.895,
+          -246.64,
+          38.05,
+          56.075,
+          0,
+          0,
+          0,
+          51.38,
+          0,
+          0,
+          0,
+          10.36
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s71.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s71",
+         "tile_id": "forest/L2/r1c1_s71.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -208.905,
+          -233.43,
+          46.59,
+          25.425,
+          0,
+          0,
+          0,
+          69.51,
+          0,
+          0,
+          0,
+          11.34
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s72.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s72",
+         "tile_id": "forest/L2/r1c1_s72.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -110.76,
+          -230.515,
+          55.205,
+          77.06,
+          0,
+          0,
+          0,
+          71.745,
+          0,
+          0,
+          0,
+          17.585
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s73.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s73",
+         "tile_id": "forest/L2/r1c1_s73.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          36.155,
+          -230.685,
+          57.495,
+          78.085,
+          0,
+          0,
+          0,
+          73.995,
+          0,
+          0,
+          0,
+          16.735
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s74.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s74",
+         "tile_id": "forest/L2/r1c1_s74.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          182.225,
+          -248.79,
+          62.235,
+          75.625,
+          0,
+          0,
+          0,
+          55.54,
+          0,
+          0,
+          0,
+          14.695
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s75.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s75",
+         "tile_id": "forest/L2/r1c1_s75.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          339.22,
+          -228.55,
+          62.08,
+          57.75,
+          0,
+          0,
+          0,
+          67.21,
+          0,
+          0,
+          0,
+          13.59
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s76.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s76",
+         "tile_id": "forest/L2/r1c1_s76.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          476.765,
+          -232.27,
+          65.02,
+          75.755,
+          0,
+          0,
+          0,
+          70.44,
+          0,
+          0,
+          0,
+          16.08
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c1_s77.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c1",
+         "subcell": "s77",
+         "tile_id": "forest/L2/r1c1_s77.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        794.77,
+        49.115,
+        49.85,
+        249.04,
+        0,
+        0,
+        0,
+        352.525,
+        0,
+        0,
+        0,
+        27.35
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r1c2.glb"
+      },
+      "name": "forest_r1c2",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r1c2",
+       "tile_id": "forest/L1/r1c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          609.5,
+          332.75,
+          36.9,
+          59.78,
+          0,
+          0,
+          0,
+          67.58,
+          0,
+          0,
+          0,
+          11.13
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c2_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c2",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r1c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          795.0,
+          -27.51,
+          51.3,
+          248.31,
+          0,
+          0,
+          0,
+          274.62,
+          0,
+          0,
+          0,
+          25.4
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r1c2_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r1c2",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r1c2_s10.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1094.285,
+        -817.05,
+        47.875,
+        471.555,
+        0,
+        0,
+        0,
+        502.26,
+        0,
+        0,
+        0,
+        24.055
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r2c0.glb"
+      },
+      "name": "forest_r2c0",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r2c0",
+       "tile_id": "forest/L1/r2c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1501.56,
+          -475.935,
+          61.545,
+          62.85,
+          0,
+          0,
+          0,
+          16.635,
+          0,
+          0,
+          0,
+          9.885
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c0_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r2c0_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -695.72,
+          -524.005,
+          36.25,
+          72.49,
+          0,
+          0,
+          0,
+          208.715,
+          0,
+          0,
+          0,
+          11.78
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c0_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r2c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -670.28,
+          -1108.215,
+          41.725,
+          45.81,
+          0,
+          0,
+          0,
+          210.595,
+          0,
+          0,
+          0,
+          10.455
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c0_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c0",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r2c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -36.995,
+        -848.88,
+        80.705,
+        590.275,
+        0,
+        0,
+        0,
+        554.33,
+        0,
+        0,
+        0,
+        56.675
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r2c1.glb"
+      },
+      "name": "forest_r2c1",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r2c1",
+       "tile_id": "forest/L1/r2c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -476.73,
+          -438.19,
+          40.13,
+          147.51,
+          0,
+          0,
+          0,
+          136.83,
+          0,
+          0,
+          0,
+          15.19
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r2c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -182.585,
+          -436.53,
+          44.77,
+          148.425,
+          0,
+          0,
+          0,
+          138.22,
+          0,
+          0,
+          0,
+          15.17
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r2c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          110.28,
+          -436.045,
+          71.165,
+          149.32,
+          0,
+          0,
+          0,
+          140.995,
+          0,
+          0,
+          0,
+          35.975
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s02.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s02",
+         "tile_id": "forest/L2/r2c1_s02.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          403.5,
+          -437.845,
+          90.595,
+          148.52,
+          0,
+          0,
+          0,
+          140.415,
+          0,
+          0,
+          0,
+          34.055
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s03.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s03",
+         "tile_id": "forest/L2/r2c1_s03.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -479.455,
+          -713.44,
+          38.885,
+          147.315,
+          0,
+          0,
+          0,
+          140.02,
+          0,
+          0,
+          0,
+          14.205
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r2c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -181.04,
+          -717.915,
+          46.04,
+          146.74,
+          0,
+          0,
+          0,
+          132.155,
+          0,
+          0,
+          0,
+          17.08
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r2c1_s11.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          110.795,
+          -712.065,
+          83.74,
+          149.275,
+          0,
+          0,
+          0,
+          141.115,
+          0,
+          0,
+          0,
+          42.63
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s12.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s12",
+         "tile_id": "forest/L2/r2c1_s12.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          403.1,
+          -711.71,
+          97.32,
+          149.68,
+          0,
+          0,
+          0,
+          140.13,
+          0,
+          0,
+          0,
+          39.56
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s13.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s13",
+         "tile_id": "forest/L2/r2c1_s13.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -485.345,
+          -980.365,
+          40.94,
+          133.765,
+          0,
+          0,
+          0,
+          132.365,
+          0,
+          0,
+          0,
+          14.8
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s20.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s20",
+         "tile_id": "forest/L2/r2c1_s20.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -189.315,
+          -967.37,
+          43.09,
+          145.305,
+          0,
+          0,
+          0,
+          115.15,
+          0,
+          0,
+          0,
+          15.59
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s21.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s21",
+         "tile_id": "forest/L2/r2c1_s21.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          119.595,
+          -902.315,
+          56.1,
+          135.595,
+          0,
+          0,
+          0,
+          52.125,
+          0,
+          0,
+          0,
+          14.34
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s22.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s22",
+         "tile_id": "forest/L2/r2c1_s22.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          384.705,
+          -955.19,
+          55.565,
+          130.925,
+          0,
+          0,
+          0,
+          103.82,
+          0,
+          0,
+          0,
+          17.455
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s23.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s23",
+         "tile_id": "forest/L2/r2c1_s23.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -395.715,
+          -1344.25,
+          49.315,
+          65.325,
+          0,
+          0,
+          0,
+          57.79,
+          0,
+          0,
+          0,
+          14.535
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s30.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s30",
+         "tile_id": "forest/L2/r2c1_s30.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -201.895,
+          -1280.14,
+          48.525,
+          132.475,
+          0,
+          0,
+          0,
+          121.37,
+          0,
+          0,
+          0,
+          11.675
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s31.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s31",
+         "tile_id": "forest/L2/r2c1_s31.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          159.505,
+          -1249.9,
+          42.23,
+          97.195,
+          0,
+          0,
+          0,
+          113.23,
+          0,
+          0,
+          0,
+          11.83
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s32.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s32",
+         "tile_id": "forest/L2/r2c1_s32.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          352.115,
+          -1379.46,
+          38.67,
+          82.295,
+          0,
+          0,
+          0,
+          14.99,
+          0,
+          0,
+          0,
+          6.1
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c1_s33.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c1",
+         "subcell": "s33",
+         "tile_id": "forest/L2/r2c1_s33.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        912.405,
+        -751.94,
+        82.715,
+        366.305,
+        0,
+        0,
+        0,
+        455.5,
+        0,
+        0,
+        0,
+        56.455
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r2c2.glb"
+      },
+      "name": "forest_r2c2",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r2c2",
+       "tile_id": "forest/L1/r2c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          844.495,
+          -554.05,
+          84.35,
+          297.445,
+          0,
+          0,
+          0,
+          257.11,
+          0,
+          0,
+          0,
+          54.32
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c2_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r2c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1209.24,
+          -499.095,
+          54.705,
+          68.97,
+          0,
+          0,
+          0,
+          136.645,
+          0,
+          0,
+          0,
+          25.575
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c2_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r2c2_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          837.89,
+          -1039.21,
+          47.135,
+          249.14,
+          0,
+          0,
+          0,
+          167.73,
+          0,
+          0,
+          0,
+          18.535
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c2_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c2",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r2c2_s10.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2359.46,
+        -880.61,
+        52.34,
+        543.04,
+        0,
+        0,
+        0,
+        505.41,
+        0,
+        0,
+        0,
+        32.53
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r2c3.glb"
+      },
+      "name": "forest_r2c3",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r2c3",
+       "tile_id": "forest/L1/r2c3.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          2116.7,
+          -500.81,
+          48.035,
+          198.06,
+          0,
+          0,
+          0,
+          100.12,
+          0,
+          0,
+          0,
+          24.345
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c3_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r2c3_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2606.125,
+          -506.03,
+          55.125,
+          295.875,
+          0,
+          0,
+          0,
+          130.15,
+          0,
+          0,
+          0,
+          29.245
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c3_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r2c3_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2067.035,
+          -1234.075,
+          36.195,
+          249.745,
+          0,
+          0,
+          0,
+          151.145,
+          0,
+          0,
+          0,
+          15.735
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c3_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r2c3_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2408.44,
+          -1178.925,
+          40.88,
+          94.35,
+          0,
+          0,
+          0,
+          118.745,
+          0,
+          0,
+          0,
+          18.27
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r2c3_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r2c3",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r2c3_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -732.885,
+        -1938.365,
+        63.34,
+        35.475,
+        0,
+        0,
+        0,
+        36.775,
+        0,
+        0,
+        0,
+        14.03
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r3c0.glb"
+      },
+      "name": "forest_r3c0",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r3c0",
+       "tile_id": "forest/L1/r3c0.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -721.455,
+          -1926.165,
+          64.72,
+          23.545,
+          0,
+          0,
+          0,
+          24.075,
+          0,
+          0,
+          0,
+          12.15
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c0_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r3c0_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -745.875,
+          -1963.21,
+          58.81,
+          21.985,
+          0,
+          0,
+          0,
+          11.43,
+          0,
+          0,
+          0,
+          8.85
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c0_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c0",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r3c0_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -7.475,
+        -1948.255,
+        53.81,
+        559.005,
+        0,
+        0,
+        0,
+        552.475,
+        0,
+        0,
+        0,
+        27.03
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r3c1.glb"
+      },
+      "name": "forest_r3c1",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r3c1",
+       "tile_id": "forest/L1/r3c1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -299.735,
+          -1674.54,
+          50.98,
+          220.425,
+          0,
+          0,
+          0,
+          277.68,
+          0,
+          0,
+          0,
+          18.53
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c1_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r3c1_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          322.495,
+          -1669.15,
+          41.26,
+          228.535,
+          0,
+          0,
+          0,
+          272.01,
+          0,
+          0,
+          0,
+          13.83
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c1_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r3c1_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          -306.56,
+          -2225.25,
+          56.215,
+          259.42,
+          0,
+          0,
+          0,
+          274.98,
+          0,
+          0,
+          0,
+          24.125
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c1_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r3c1_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          236.255,
+          -2207.695,
+          53.49,
+          276.775,
+          0,
+          0,
+          0,
+          259.825,
+          0,
+          0,
+          0,
+          25.21
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c1_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c1",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r3c1_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1125.075,
+        -1940.735,
+        37.175,
+        578.925,
+        0,
+        0,
+        0,
+        542.985,
+        0,
+        0,
+        0,
+        17.395
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r3c2.glb"
+      },
+      "name": "forest_r3c2",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r3c2",
+       "tile_id": "forest/L1/r3c2.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          750.19,
+          -1637.91,
+          40.555,
+          203.33,
+          0,
+          0,
+          0,
+          239.45,
+          0,
+          0,
+          0,
+          13.515
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c2_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r3c2_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1467.13,
+          -1922.39,
+          31.36,
+          235.82,
+          0,
+          0,
+          0,
+          29.2,
+          0,
+          0,
+          0,
+          10.36
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c2_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r3c2_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          902.19,
+          -2231.62,
+          33.505,
+          224.36,
+          0,
+          0,
+          0,
+          251.6,
+          0,
+          0,
+          0,
+          13.075
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c2_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r3c2_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1360.86,
+          -2069.645,
+          35.8,
+          221.06,
+          0,
+          0,
+          0,
+          122.625,
+          0,
+          0,
+          0,
+          15.15
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c2_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c2",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r3c2_s11.glb"
+        }
+       }
+      ]
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2315.175,
+        -1976.185,
+        83.88,
+        589.405,
+        0,
+        0,
+        0,
+        527.465,
+        0,
+        0,
+        0,
+        65.11
+       ]
+      },
+      "geometricError": 0.65,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "forest/L1/r3c3.glb"
+      },
+      "name": "forest_r3c3",
+      "extras": {
+       "layer": "forest",
+       "layerName": "forest",
+       "lod": "L1",
+       "cell": "r3c3",
+       "tile_id": "forest/L1/r3c3.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          2019.535,
+          -1707.135,
+          41.57,
+          292.835,
+          0,
+          0,
+          0,
+          245.245,
+          0,
+          0,
+          0,
+          20.55
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c3_s00.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s00",
+         "tile_id": "forest/L2/r3c3_s00.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2608.525,
+          -1638.055,
+          92.23,
+          295.355,
+          0,
+          0,
+          0,
+          188.475,
+          0,
+          0,
+          0,
+          56.26
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c3_s01.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s01",
+         "tile_id": "forest/L2/r3c3_s01.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          1991.615,
+          -2136.85,
+          31.8,
+          240.495,
+          0,
+          0,
+          0,
+          181.09,
+          0,
+          0,
+          0,
+          12.38
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c3_s10.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s10",
+         "tile_id": "forest/L2/r3c3_s10.glb"
+        }
+       },
+       {
+        "boundingVolume": {
+         "box": [
+          2541.205,
+          -2448.265,
+          31.315,
+          45.755,
+          0,
+          0,
+          0,
+          54.885,
+          0,
+          0,
+          0,
+          11.055
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "forest/L2/r3c3_s11.glb"
+        },
+        "extras": {
+         "layer": "forest",
+         "layerName": "forest",
+         "lod": "L2",
+         "cell": "r3c3",
+         "subcell": "s11",
+         "tile_id": "forest/L2/r3c3_s11.glb"
+        }
+       }
+      ]
+     }
+    ],
+    "extras": {
+     "layer": "forest",
+     "layerName": "forest",
+     "rootName": "forest_root",
+     "lod": "overview",
+     "tile_id": "forest/root"
+    }
+   },
+   {
+    "name": "traffic_root",
+    "boundingVolume": {
+     "box": [
+      616.43,
+      -297.145,
+      69.015,
+      2396.98,
+      0,
+      0,
+      0,
+      2280.785,
+      0,
+      0,
+      0,
+      56.465
+     ]
+    },
+    "geometricError": 9000000.0,
+    "refine": "REPLACE",
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -1197.99,
+        1389.515,
+        25.085,
+        582.0,
+        0,
+        0,
+        0,
+        593.625,
+        0,
+        0,
+        0,
+        12.035
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r0c0.glb"
+      },
+      "name": "traffic_r0c0",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r0c0",
+       "tile_id": "traffic/L1/r0c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -40.125,
+        1513.2,
+        27.465,
+        592.655,
+        0,
+        0,
+        0,
+        469.07,
+        0,
+        0,
+        0,
+        14.135
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r0c1.glb"
+      },
+      "name": "traffic_r0c1",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r0c1",
+       "tile_id": "traffic/L1/r0c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        775.585,
+        1736.055,
+        29.75,
+        229.105,
+        0,
+        0,
+        0,
+        243.935,
+        0,
+        0,
+        0,
+        9.7
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r0c2.glb"
+      },
+      "name": "traffic_r0c2",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r0c2",
+       "tile_id": "traffic/L1/r0c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1283.07,
+        248.425,
+        28.725,
+        496.98,
+        0,
+        0,
+        0,
+        555.035,
+        0,
+        0,
+        0,
+        15.645
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r1c0.glb"
+      },
+      "name": "traffic_r1c0",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r1c0",
+       "tile_id": "traffic/L1/r1c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1199.99,
+        -850.35,
+        43.49,
+        578.55,
+        0,
+        0,
+        0,
+        555.65,
+        0,
+        0,
+        0,
+        23.48
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r2c0.glb"
+      },
+      "name": "traffic_r2c0",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r2c0",
+       "tile_id": "traffic/L1/r2c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -36.68,
+        -899.33,
+        47.535,
+        590.93,
+        0,
+        0,
+        0,
+        503.88,
+        0,
+        0,
+        0,
+        28.715
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r2c1.glb"
+      },
+      "name": "traffic_r2c1",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r2c1",
+       "tile_id": "traffic/L1/r2c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1136.335,
+        -857.54,
+        47.055,
+        589.585,
+        0,
+        0,
+        0,
+        547.43,
+        0,
+        0,
+        0,
+        26.955
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r2c2.glb"
+      },
+      "name": "traffic_r2c2",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r2c2",
+       "tile_id": "traffic/L1/r2c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2367.805,
+        -883.48,
+        34.35,
+        645.105,
+        0,
+        0,
+        0,
+        522.0,
+        0,
+        0,
+        0,
+        15.18
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r2c3.glb"
+      },
+      "name": "traffic_r2c3",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r2c3",
+       "tile_id": "traffic/L1/r2c3.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -1199.74,
+        -1984.295,
+        41.57,
+        580.02,
+        0,
+        0,
+        0,
+        590.995,
+        0,
+        0,
+        0,
+        19.69
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r3c0.glb"
+      },
+      "name": "traffic_r3c0",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r3c0",
+       "tile_id": "traffic/L1/r3c0.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        -37.175,
+        -1984.225,
+        44.565,
+        593.105,
+        0,
+        0,
+        0,
+        588.265,
+        0,
+        0,
+        0,
+        18.755
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r3c1.glb"
+      },
+      "name": "traffic_r3c1",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r3c1",
+       "tile_id": "traffic/L1/r3c1.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        1134.375,
+        -1986.005,
+        33.33,
+        590.985,
+        0,
+        0,
+        0,
+        591.425,
+        0,
+        0,
+        0,
+        12.45
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r3c2.glb"
+      },
+      "name": "traffic_r3c2",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r3c2",
+       "tile_id": "traffic/L1/r3c2.glb"
+      }
+     },
+     {
+      "boundingVolume": {
+       "box": [
+        2366.815,
+        -1983.095,
+        72.145,
+        644.075,
+        0,
+        0,
+        0,
+        588.805,
+        0,
+        0,
+        0,
+        52.835
+       ]
+      },
+      "geometricError": 0.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "traffic/L1/r3c3.glb"
+      },
+      "name": "traffic_r3c3",
+      "extras": {
+       "layer": "traffic",
+       "layerName": "traffic",
+       "lod": "L1",
+       "cell": "r3c3",
+       "tile_id": "traffic/L1/r3c3.glb"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "traffic",
+     "layerName": "traffic",
+     "rootName": "traffic_root",
+     "lod": "overview",
+     "tile_id": "traffic/root"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -3.351,
+      16.915,
+      25.999,
+      0,
+      0,
+      0,
+      23.349,
+      0,
+      0,
+      0,
+      17.715
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/old_library/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -3.351,
+        16.915,
+        25.999,
+        0,
+        0,
+        0,
+        23.349,
+        0,
+        0,
+        0,
+        17.715
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/old_library/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -3.351,
+          16.915,
+          25.999,
+          0,
+          0,
+          0,
+          23.349,
+          0,
+          0,
+          0,
+          17.715
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/old_library/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "old_library",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "old_library",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "old_library",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9774158943,
+     0.2113247965,
+     0,
+     0,
+     -0.2113247965,
+     0.9774158943,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     82.02,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -1.075,
+      12.415,
+      100.2,
+      0,
+      0,
+      0,
+      13.275,
+      0,
+      0,
+      0,
+      13.215
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/old_dorm/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -1.075,
+        12.415,
+        100.2,
+        0,
+        0,
+        0,
+        13.275,
+        0,
+        0,
+        0,
+        13.215
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/old_dorm/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -1.075,
+          12.415,
+          100.2,
+          0,
+          0,
+          0,
+          13.275,
+          0,
+          0,
+          0,
+          13.215
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/old_dorm/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "old_dorm",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "old_dorm",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "old_dorm",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9799247046,
+     0.1993679344,
+     0,
+     0,
+     -0.1993679344,
+     0.9799247046,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     15.5,
+     -66.5,
+     64.89,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -0.289,
+      10.85,
+      20.392,
+      0,
+      0,
+      0,
+      19.081,
+      0,
+      0,
+      0,
+      11.65
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/wenxueyuan/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -0.289,
+        10.85,
+        20.392,
+        0,
+        0,
+        0,
+        19.081,
+        0,
+        0,
+        0,
+        11.65
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/wenxueyuan/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -0.289,
+          10.85,
+          20.392,
+          0,
+          0,
+          0,
+          19.081,
+          0,
+          0,
+          0,
+          11.65
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/wenxueyuan/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "wenxueyuan",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "wenxueyuan",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "wenxueyuan",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9799247046,
+     0.1993679344,
+     0,
+     0,
+     -0.1993679344,
+     0.9799247046,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     89.53,
+     -2,
+     82.03,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -0.719,
+      10.838,
+      19.491,
+      0,
+      0,
+      0,
+      19.221,
+      0,
+      0,
+      0,
+      11.638
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/faxueyuan/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -0.719,
+        10.838,
+        19.491,
+        0,
+        0,
+        0,
+        19.221,
+        0,
+        0,
+        0,
+        11.638
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/faxueyuan/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -0.719,
+          10.838,
+          19.491,
+          0,
+          0,
+          0,
+          19.221,
+          0,
+          0,
+          0,
+          11.638
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/faxueyuan/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "faxueyuan",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "faxueyuan",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "faxueyuan",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9799247046,
+     0.1993679344,
+     0,
+     0,
+     -0.1993679344,
+     0.9799247046,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -61.8,
+     -31.82,
+     82.03,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -4.259,
+      17.19,
+      46.9,
+      0,
+      0,
+      0,
+      30.561,
+      0,
+      0,
+      0,
+      17.99
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/admin_building/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -4.259,
+        17.19,
+        46.9,
+        0,
+        0,
+        0,
+        30.561,
+        0,
+        0,
+        0,
+        17.99
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/admin_building/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -4.259,
+          17.19,
+          46.9,
+          0,
+          0,
+          0,
+          30.561,
+          0,
+          0,
+          0,
+          17.99
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/admin_building/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "admin_building",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "admin_building",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "admin_building",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     -0.994150964,
+     -0.1079993557,
+     0,
+     0,
+     0.1079993557,
+     -0.994150964,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     268.69,
+     -311.19,
+     54.6,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -0.025,
+      9.475,
+      24.46,
+      0,
+      0,
+      0,
+      16.425,
+      0,
+      0,
+      0,
+      10.275
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/songqing_gym/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -0.025,
+        9.475,
+        24.46,
+        0,
+        0,
+        0,
+        16.425,
+        0,
+        0,
+        0,
+        10.275
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/songqing_gym/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -0.025,
+          9.475,
+          24.46,
+          0,
+          0,
+          0,
+          16.425,
+          0,
+          0,
+          0,
+          10.275
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/songqing_gym/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "songqing_gym",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "songqing_gym",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "songqing_gym",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.1305261922,
+     -0.9914448614,
+     0,
+     0,
+     0.9914448614,
+     0.1305261922,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -187.4,
+     -215.8,
+     39.06,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      0,
+      14.009,
+      41.98,
+      0,
+      0,
+      0,
+      33.98,
+      0,
+      0,
+      0,
+      14.809
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/wanlin_museum/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        0,
+        14.009,
+        41.98,
+        0,
+        0,
+        0,
+        33.98,
+        0,
+        0,
+        0,
+        14.809
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/wanlin_museum/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          0,
+          14.009,
+          41.98,
+          0,
+          0,
+          0,
+          33.98,
+          0,
+          0,
+          0,
+          14.809
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/wanlin_museum/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "wanlin_museum",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "wanlin_museum",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "wanlin_museum",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     -0.1218693434,
+     -0.9925461516,
+     0,
+     0,
+     0.9925461516,
+     -0.1218693434,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -57.1,
+     -398.8,
+     34.17,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      0,
+      14.77,
+      32.218,
+      0,
+      0,
+      0,
+      23.45,
+      0,
+      0,
+      0,
+      15.57
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/library_science/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        0,
+        14.77,
+        32.218,
+        0,
+        0,
+        0,
+        23.45,
+        0,
+        0,
+        0,
+        15.57
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/library_science/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          0,
+          14.77,
+          32.218,
+          0,
+          0,
+          0,
+          23.45,
+          0,
+          0,
+          0,
+          15.57
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/library_science/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "library_science",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "library_science",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "library_science",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9905094632,
+     0.137444546,
+     0,
+     0,
+     -0.137444546,
+     0.9905094632,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     227.32,
+     -7.87,
+     55.96,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      0,
+      4.2,
+      8.05,
+      0,
+      0,
+      0,
+      2.55,
+      0,
+      0,
+      0,
+      5
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/luojia_gate/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        0,
+        4.2,
+        8.05,
+        0,
+        0,
+        0,
+        2.55,
+        0,
+        0,
+        0,
+        5
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/luojia_gate/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          0,
+          4.2,
+          8.05,
+          0,
+          0,
+          0,
+          2.55,
+          0,
+          0,
+          0,
+          5
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/luojia_gate/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "luojia_gate",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "luojia_gate",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "luojia_gate",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.6374239897,
+     -0.7705132428,
+     0,
+     0,
+     0.7705132428,
+     0.6374239897,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -524.3,
+     -756.5,
+     25.96,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0.919,
+      -4.5,
+      42.05,
+      27.982,
+      0,
+      0,
+      0,
+      27.5,
+      0,
+      0,
+      0,
+      42.85
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/xinghu_lab/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0.919,
+        -4.5,
+        42.05,
+        27.982,
+        0,
+        0,
+        0,
+        27.5,
+        0,
+        0,
+        0,
+        42.85
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/xinghu_lab/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0.919,
+          -4.5,
+          42.05,
+          27.982,
+          0,
+          0,
+          0,
+          27.5,
+          0,
+          0,
+          0,
+          42.85
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/xinghu_lab/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "xinghu_lab",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "xinghu_lab",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "xinghu_lab",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0,
+     1,
+     0,
+     0,
+     -1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -752,
+     -1426,
+     32.54,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      0,
+      11.515,
+      44.005,
+      0,
+      0,
+      0,
+      17.66,
+      0,
+      0,
+      0,
+      12.315
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/water_lab/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        0,
+        11.515,
+        44.005,
+        0,
+        0,
+        0,
+        17.66,
+        0,
+        0,
+        0,
+        12.315
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/water_lab/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          0,
+          11.515,
+          44.005,
+          0,
+          0,
+          0,
+          17.66,
+          0,
+          0,
+          0,
+          12.315
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/water_lab/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "water_lab",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "water_lab",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "water_lab",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.994150964,
+     0.1079993557,
+     0,
+     0,
+     -0.1079993557,
+     0.994150964,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -117,
+     221,
+     43.79,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      0,
+      -3.5,
+      46.8,
+      39.8,
+      0,
+      0,
+      0,
+      26.8,
+      0,
+      0,
+      0,
+      47.6
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/taikang_biomed/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        0,
+        -3.5,
+        46.8,
+        39.8,
+        0,
+        0,
+        0,
+        26.8,
+        0,
+        0,
+        0,
+        47.6
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/taikang_biomed/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          0,
+          -3.5,
+          46.8,
+          39.8,
+          0,
+          0,
+          0,
+          26.8,
+          0,
+          0,
+          0,
+          47.6
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/taikang_biomed/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "taikang_biomed",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "taikang_biomed",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "taikang_biomed",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     0.9987193572,
+     0.0505929401,
+     0,
+     0,
+     -0.0505929401,
+     0.9987193572,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -770,
+     1633,
+     32.59,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -10.295,
+      -3.475,
+      27.5,
+      86.435,
+      0,
+      0,
+      0,
+      94.975,
+      0,
+      0,
+      0,
+      28.3
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/library_main/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -10.295,
+        -3.475,
+        27.5,
+        86.435,
+        0,
+        0,
+        0,
+        94.975,
+        0,
+        0,
+        0,
+        28.3
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/library_main/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -10.295,
+          -3.475,
+          27.5,
+          86.435,
+          0,
+          0,
+          0,
+          94.975,
+          0,
+          0,
+          0,
+          28.3
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/library_main/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "library_main",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "library_main",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "library_main",
+     "lod": "L0",
+     "kind": "legacy"
+    },
+    "transform": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     -72,
+     -550,
+     40.6,
+     1
+    ]
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      760.69,
+      266.76,
+      32.645,
+      250.85,
+      0,
+      0,
+      0,
+      182.09,
+      0,
+      0,
+      0,
+      14.525
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/lakefront/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        760.69,
+        266.76,
+        32.645,
+        250.85,
+        0,
+        0,
+        0,
+        182.09,
+        0,
+        0,
+        0,
+        14.525
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/lakefront/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          760.69,
+          266.76,
+          32.645,
+          250.85,
+          0,
+          0,
+          0,
+          182.09,
+          0,
+          0,
+          0,
+          14.525
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/lakefront/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "lakefront",
+         "lod": "L2",
+         "kind": "legacy"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "lakefront",
+       "lod": "L1",
+       "kind": "legacy"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "lakefront",
+     "lod": "L0",
+     "kind": "legacy"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -18.605,
+      -1011.505,
+      42.54,
+      44.005,
+      0,
+      0,
+      0,
+      26.385,
+      0,
+      0,
+      0,
+      6.45
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/bayi_market/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -18.605,
+        -1011.505,
+        42.54,
+        44.005,
+        0,
+        0,
+        0,
+        26.385,
+        0,
+        0,
+        0,
+        6.45
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/bayi_market/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -18.605,
+          -1011.505,
+          42.54,
+          44.005,
+          0,
+          0,
+          0,
+          26.385,
+          0,
+          0,
+          0,
+          6.45
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/bayi_market/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "bayi_market",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "bayi_market",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "bayi_market",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -1079.375,
+      -1378.975,
+      81.1,
+      98.465,
+      0,
+      0,
+      0,
+      60.745,
+      0,
+      0,
+      0,
+      53.4
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/ext_hospital/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -1079.375,
+        -1378.975,
+        81.1,
+        98.465,
+        0,
+        0,
+        0,
+        60.745,
+        0,
+        0,
+        0,
+        53.4
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/ext_hospital/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -1079.375,
+          -1378.975,
+          81.1,
+          98.465,
+          0,
+          0,
+          0,
+          60.745,
+          0,
+          0,
+          0,
+          53.4
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/ext_hospital/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "ext_hospital",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "ext_hospital",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "ext_hospital",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -698.415,
+      -1562.43,
+      77.625,
+      92.015,
+      0,
+      0,
+      0,
+      76.81,
+      0,
+      0,
+      0,
+      49.825
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/ext_retail_a/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -698.415,
+        -1562.43,
+        77.625,
+        92.015,
+        0,
+        0,
+        0,
+        76.81,
+        0,
+        0,
+        0,
+        49.825
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/ext_retail_a/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -698.415,
+          -1562.43,
+          77.625,
+          92.015,
+          0,
+          0,
+          0,
+          76.81,
+          0,
+          0,
+          0,
+          49.825
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/ext_retail_a/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "ext_retail_a",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "ext_retail_a",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "ext_retail_a",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -804.07,
+      -1656.44,
+      51.61,
+      63.72,
+      0,
+      0,
+      0,
+      60.25,
+      0,
+      0,
+      0,
+      23.71
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/ext_retail_b/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -804.07,
+        -1656.44,
+        51.61,
+        63.72,
+        0,
+        0,
+        0,
+        60.25,
+        0,
+        0,
+        0,
+        23.71
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/ext_retail_b/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -804.07,
+          -1656.44,
+          51.61,
+          63.72,
+          0,
+          0,
+          0,
+          60.25,
+          0,
+          0,
+          0,
+          23.71
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/ext_retail_b/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "ext_retail_b",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "ext_retail_b",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "ext_retail_b",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -646.425,
+      12.125,
+      31.48,
+      34.875,
+      0,
+      0,
+      0,
+      36.525,
+      0,
+      0,
+      0,
+      6.45
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/gongxuebu_market/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -646.425,
+        12.125,
+        31.48,
+        34.875,
+        0,
+        0,
+        0,
+        36.525,
+        0,
+        0,
+        0,
+        6.45
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/gongxuebu_market/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -646.425,
+          12.125,
+          31.48,
+          34.875,
+          0,
+          0,
+          0,
+          36.525,
+          0,
+          0,
+          0,
+          6.45
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/gongxuebu_market/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "gongxuebu_market",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "gongxuebu_market",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "gongxuebu_market",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -234.95,
+      -1236.75,
+      53.465,
+      48.26,
+      0,
+      0,
+      0,
+      30.35,
+      0,
+      0,
+      0,
+      15.765
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/info_library/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -234.95,
+        -1236.75,
+        53.465,
+        48.26,
+        0,
+        0,
+        0,
+        30.35,
+        0,
+        0,
+        0,
+        15.765
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/info_library/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -234.95,
+          -1236.75,
+          53.465,
+          48.26,
+          0,
+          0,
+          0,
+          30.35,
+          0,
+          0,
+          0,
+          15.765
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/info_library/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "info_library",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "info_library",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "info_library",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -235.0,
+      -1531.53,
+      58.555,
+      65.37,
+      0,
+      0,
+      0,
+      26.83,
+      0,
+      0,
+      0,
+      21.855
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/info_teaching_1/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -235.0,
+        -1531.53,
+        58.555,
+        65.37,
+        0,
+        0,
+        0,
+        26.83,
+        0,
+        0,
+        0,
+        21.855
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/info_teaching_1/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -235.0,
+          -1531.53,
+          58.555,
+          65.37,
+          0,
+          0,
+          0,
+          26.83,
+          0,
+          0,
+          0,
+          21.855
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/info_teaching_1/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "info_teaching_1",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "info_teaching_1",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "info_teaching_1",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -136.75,
+      -1629.85,
+      63.225,
+      19.21,
+      0,
+      0,
+      0,
+      13.02,
+      0,
+      0,
+      0,
+      26.275
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/info_teaching_lab/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -136.75,
+        -1629.85,
+        63.225,
+        19.21,
+        0,
+        0,
+        0,
+        13.02,
+        0,
+        0,
+        0,
+        26.275
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/info_teaching_lab/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -136.75,
+          -1629.85,
+          63.225,
+          19.21,
+          0,
+          0,
+          0,
+          13.02,
+          0,
+          0,
+          0,
+          26.275
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/info_teaching_lab/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "info_teaching_lab",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "info_teaching_lab",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "info_teaching_lab",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      195.23,
+      -891.385,
+      52.35,
+      28.15,
+      0,
+      0,
+      0,
+      23.145,
+      0,
+      0,
+      0,
+      5.79
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/kg_1/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        195.23,
+        -891.385,
+        52.35,
+        28.15,
+        0,
+        0,
+        0,
+        23.145,
+        0,
+        0,
+        0,
+        5.79
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/kg_1/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          195.23,
+          -891.385,
+          52.35,
+          28.15,
+          0,
+          0,
+          0,
+          23.145,
+          0,
+          0,
+          0,
+          5.79
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/kg_1/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "kg_1",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "kg_1",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "kg_1",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -547.19,
+      367.11,
+      39.02,
+      32.09,
+      0,
+      0,
+      0,
+      27.93,
+      0,
+      0,
+      0,
+      5.79
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/kg_2/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -547.19,
+        367.11,
+        39.02,
+        32.09,
+        0,
+        0,
+        0,
+        27.93,
+        0,
+        0,
+        0,
+        5.79
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/kg_2/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -547.19,
+          367.11,
+          39.02,
+          32.09,
+          0,
+          0,
+          0,
+          27.93,
+          0,
+          0,
+          0,
+          5.79
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/kg_2/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "kg_2",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "kg_2",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "kg_2",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -106.45,
+      -1102.55,
+      41.48,
+      30.91,
+      0,
+      0,
+      0,
+      26.31,
+      0,
+      0,
+      0,
+      5.79
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/kg_3/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -106.45,
+        -1102.55,
+        41.48,
+        30.91,
+        0,
+        0,
+        0,
+        26.31,
+        0,
+        0,
+        0,
+        5.79
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/kg_3/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -106.45,
+          -1102.55,
+          41.48,
+          30.91,
+          0,
+          0,
+          0,
+          26.31,
+          0,
+          0,
+          0,
+          5.79
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/kg_3/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "kg_3",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "kg_3",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "kg_3",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -322.91,
+      -1452.4,
+      44.15,
+      25.43,
+      0,
+      0,
+      0,
+      33.44,
+      0,
+      0,
+      0,
+      9.65
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/liesmars_main/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -322.91,
+        -1452.4,
+        44.15,
+        25.43,
+        0,
+        0,
+        0,
+        33.44,
+        0,
+        0,
+        0,
+        9.65
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/liesmars_main/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -322.91,
+          -1452.4,
+          44.15,
+          25.43,
+          0,
+          0,
+          0,
+          33.44,
+          0,
+          0,
+          0,
+          9.65
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/liesmars_main/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "liesmars_main",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "liesmars_main",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "liesmars_main",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -22.24,
+      -1204.12,
+      50.345,
+      46.6,
+      0,
+      0,
+      0,
+      49.47,
+      0,
+      0,
+      0,
+      13.145
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/middle/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -22.24,
+        -1204.12,
+        50.345,
+        46.6,
+        0,
+        0,
+        0,
+        49.47,
+        0,
+        0,
+        0,
+        13.145
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/middle/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -22.24,
+          -1204.12,
+          50.345,
+          46.6,
+          0,
+          0,
+          0,
+          49.47,
+          0,
+          0,
+          0,
+          13.145
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/middle/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "middle",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "middle",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "middle",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -98.89,
+      -691.525,
+      44.05,
+      65.39,
+      0,
+      0,
+      0,
+      54.375,
+      0,
+      0,
+      0,
+      12.85
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/physics_school/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -98.89,
+        -691.525,
+        44.05,
+        65.39,
+        0,
+        0,
+        0,
+        54.375,
+        0,
+        0,
+        0,
+        12.85
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/physics_school/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -98.89,
+          -691.525,
+          44.05,
+          65.39,
+          0,
+          0,
+          0,
+          54.375,
+          0,
+          0,
+          0,
+          12.85
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/physics_school/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "physics_school",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "physics_school",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "physics_school",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -178.525,
+      -908.96,
+      42.91,
+      58.205,
+      0,
+      0,
+      0,
+      57.34,
+      0,
+      0,
+      0,
+      9.87
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/primary_1/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -178.525,
+        -908.96,
+        42.91,
+        58.205,
+        0,
+        0,
+        0,
+        57.34,
+        0,
+        0,
+        0,
+        9.87
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/primary_1/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -178.525,
+          -908.96,
+          42.91,
+          58.205,
+          0,
+          0,
+          0,
+          57.34,
+          0,
+          0,
+          0,
+          9.87
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/primary_1/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "primary_1",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "primary_1",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "primary_1",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -527.885,
+      18.845,
+      35.905,
+      55.245,
+      0,
+      0,
+      0,
+      54.235,
+      0,
+      0,
+      0,
+      9.745
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/primary_2/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -527.885,
+        18.845,
+        35.905,
+        55.245,
+        0,
+        0,
+        0,
+        54.235,
+        0,
+        0,
+        0,
+        9.745
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/primary_2/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -527.885,
+          18.845,
+          35.905,
+          55.245,
+          0,
+          0,
+          0,
+          54.235,
+          0,
+          0,
+          0,
+          9.745
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/primary_2/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "primary_2",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "primary_2",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "primary_2",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -234.6,
+      -1639.84,
+      38.09,
+      52.2,
+      0,
+      0,
+      0,
+      39.36,
+      0,
+      0,
+      0,
+      6.09
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/youyi_plaza/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -234.6,
+        -1639.84,
+        38.09,
+        52.2,
+        0,
+        0,
+        0,
+        39.36,
+        0,
+        0,
+        0,
+        6.09
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/youyi_plaza/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -234.6,
+          -1639.84,
+          38.09,
+          52.2,
+          0,
+          0,
+          0,
+          39.36,
+          0,
+          0,
+          0,
+          6.09
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/youyi_plaza/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "youyi_plaza",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "youyi_plaza",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "youyi_plaza",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -120.475,
+      -1455.595,
+      44.26,
+      33.095,
+      0,
+      0,
+      0,
+      27.565,
+      0,
+      0,
+      0,
+      9.96
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/zhihua_guan/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -120.475,
+        -1455.595,
+        44.26,
+        33.095,
+        0,
+        0,
+        0,
+        27.565,
+        0,
+        0,
+        0,
+        9.96
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/zhihua_guan/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -120.475,
+          -1455.595,
+          44.26,
+          33.095,
+          0,
+          0,
+          0,
+          27.565,
+          0,
+          0,
+          0,
+          9.96
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/zhihua_guan/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "zhihua_guan",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "zhihua_guan",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "zhihua_guan",
+     "lod": "L0",
+     "kind": "new"
+    }
+   },
+   {
+    "boundingVolume": {
+     "box": [
+      -610.66,
+      -347.96,
+      39.57,
+      62.36,
+      0,
+      0,
+      0,
+      108.86,
+      0,
+      0,
+      0,
+      15.92
+     ]
+    },
+    "geometricError": 8.0,
+    "refine": "REPLACE",
+    "content": {
+     "uri": "heroes/zhuoer_gym/model_L0.glb"
+    },
+    "children": [
+     {
+      "boundingVolume": {
+       "box": [
+        -610.66,
+        -347.96,
+        39.57,
+        62.36,
+        0,
+        0,
+        0,
+        108.86,
+        0,
+        0,
+        0,
+        15.92
+       ]
+      },
+      "geometricError": 2.0,
+      "refine": "REPLACE",
+      "content": {
+       "uri": "heroes/zhuoer_gym/model_L1.glb"
+      },
+      "children": [
+       {
+        "boundingVolume": {
+         "box": [
+          -610.66,
+          -347.96,
+          39.57,
+          62.36,
+          0,
+          0,
+          0,
+          108.86,
+          0,
+          0,
+          0,
+          15.92
+         ]
+        },
+        "geometricError": 0.0,
+        "refine": "REPLACE",
+        "content": {
+         "uri": "heroes/zhuoer_gym/model_L2.glb"
+        },
+        "extras": {
+         "layer": "hero",
+         "hero": "zhuoer_gym",
+         "lod": "L2",
+         "kind": "new"
+        }
+       }
+      ],
+      "extras": {
+       "layer": "hero",
+       "hero": "zhuoer_gym",
+       "lod": "L1",
+       "kind": "new"
+      }
+     }
+    ],
+    "extras": {
+     "layer": "hero",
+     "hero": "zhuoer_gym",
+     "lod": "L0",
+     "kind": "new"
+    }
+   }
+  ],
+  "extras": {
+   "tile_id": "root",
+   "layers": [
+    "env",
+    "context",
+    "forest",
+    "traffic",
+    "heroes"
+   ],
+   "layerRoots": [
+    "env_root",
+    "ctx_root",
+    "forest_root",
+    "traffic_root"
+   ]
+  }
+ },
+ "extras": {
+  "build_id": "20261217T013535-v10",
+  "pipeline_version": "10.0.0",
+  "content_tiles": 308
+ }
+}

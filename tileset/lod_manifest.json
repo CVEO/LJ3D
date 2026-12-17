@@ -1,0 +1,9067 @@
+{
+ "schema": "whu3d-lod-manifest-1",
+ "build_id": "20261217T013535-v10",
+ "version": "10.0.0",
+ "generated_at": "2026-12-17 01:36:11",
+ "tileset_sha256": "65821435bf6240a62b65c36050f49eb081a2e5ca98439e2672d632edd53d657a",
+ "tileset_bytes": 190448,
+ "content_tiles": 308,
+ "total_bytes": 53445156,
+ "total_tris": 10139357,
+ "heroes": {
+  "legacy": [
+   "admin_building",
+   "faxueyuan",
+   "lakefront",
+   "library_main",
+   "library_science",
+   "luojia_gate",
+   "old_dorm",
+   "old_library",
+   "songqing_gym",
+   "taikang_biomed",
+   "wanlin_museum",
+   "water_lab",
+   "wenxueyuan",
+   "xinghu_lab"
+  ],
+  "new": [
+   "bayi_market",
+   "ext_hospital",
+   "ext_retail_a",
+   "ext_retail_b",
+   "gongxuebu_market",
+   "info_library",
+   "info_teaching_1",
+   "info_teaching_lab",
+   "kg_1",
+   "kg_2",
+   "kg_3",
+   "liesmars_main",
+   "middle",
+   "physics_school",
+   "primary_1",
+   "primary_2",
+   "youyi_plaza",
+   "zhihua_guan",
+   "zhuoer_gym"
+  ]
+ },
+ "layers": {
+  "env": {
+   "files": 16,
+   "bytes": 3192136,
+   "tris": 546087,
+   "by_lod": {
+    "L1": {
+     "count": 16,
+     "bytes": 3192136,
+     "tris": 546087
+    }
+   }
+  },
+  "ctx": {
+   "files": 65,
+   "bytes": 22575292,
+   "tris": 4075183,
+   "by_lod": {
+    "L1": {
+     "count": 14,
+     "bytes": 5752452,
+     "tris": 948174
+    },
+    "L2": {
+     "count": 51,
+     "bytes": 16822840,
+     "tris": 3127009
+    }
+   }
+  },
+  "forest": {
+   "files": 116,
+   "bytes": 7607648,
+   "tris": 1527128,
+   "by_lod": {
+    "L1": {
+     "count": 13,
+     "bytes": 3004552,
+     "tris": 649148
+    },
+    "L2": {
+     "count": 103,
+     "bytes": 4603096,
+     "tris": 877980
+    }
+   }
+  },
+  "traffic": {
+   "files": 12,
+   "bytes": 879644,
+   "tris": 318692,
+   "by_lod": {
+    "L1": {
+     "count": 12,
+     "bytes": 879644,
+     "tris": 318692
+    }
+   }
+  },
+  "hero": {
+   "files": 99,
+   "bytes": 19190436,
+   "tris": 3672267,
+   "by_lod": {
+    "L0": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    },
+    "L1": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    },
+    "L2": {
+     "count": 33,
+     "bytes": 6396812,
+     "tris": 1224089
+    }
+   }
+  }
+ },
+ "tex_files": [],
+ "tiles": [
+  {
+   "uri": "env/L1/r0c0.glb",
+   "path": "root/0/0",
+   "bytes": 204668,
+   "tris": 35050,
+   "prims": 20,
+   "materials": 16,
+   "images": 0,
+   "sha256": "83cca1d6ead6c0dcaa7acab98fdb6fcb22d3ae0805bdc2608b9fa86270483dc6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -1781.47,
+    798.95,
+    19.5
+   ],
+   "bbox_enu_max": [
+    -604.32,
+    1983.54,
+    43.31
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r0c1.glb",
+   "path": "root/0/1",
+   "bytes": 88272,
+   "tris": 13935,
+   "prims": 3,
+   "materials": 2,
+   "images": 0,
+   "sha256": "b0f61f1f803ac6f755cffa71e7dfe05462c016c65bfaff69e0c3c127b038c9fe",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -643.36,
+    1062.58,
+    19.5
+   ],
+   "bbox_enu_max": [
+    556.96,
+    1983.41,
+    42.12
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r0c2.glb",
+   "path": "root/0/2",
+   "bytes": 6564,
+   "tris": 821,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "6a726f8f66a9bd71611ed6436ad7faee50ee0b3b582a4072470d272d92e70802",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r0c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    556.18,
+    1328.0,
+    19.5
+   ],
+   "bbox_enu_max": [
+    1738.11,
+    1983.53,
+    39.22
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r0c3.glb",
+   "path": "root/0/3",
+   "bytes": 3424,
+   "tris": 293,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "08331843e2b918750d4d445fd46968ec79218c651a0233b741cb665730b3b68d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r0c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    1714.01,
+    799.34,
+    19.5
+   ],
+   "bbox_enu_max": [
+    3016.03,
+    1983.81,
+    19.5
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r1c0.glb",
+   "path": "root/0/4",
+   "bytes": 195324,
+   "tris": 29735,
+   "prims": 14,
+   "materials": 11,
+   "images": 0,
+   "sha256": "05dcfd68297c0ceaba7634e4a8b9f407fbe93e778c7005c467f282ba43013e08",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -1781.65,
+    -314.64,
+    19.5
+   ],
+   "bbox_enu_max": [
+    -605.98,
+    800.32,
+    43.21
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r1c1.glb",
+   "path": "root/0/5",
+   "bytes": 824964,
+   "tris": 152154,
+   "prims": 40,
+   "materials": 31,
+   "images": 0,
+   "sha256": "546b2009b402b1976104058cb80e7560ef628c30ff8f0041a1e2a89aaf964b03",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -642.68,
+    -342.18,
+    19.5
+   ],
+   "bbox_enu_max": [
+    572.99,
+    675.38,
+    88.64
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r1c2.glb",
+   "path": "root/0/6",
+   "bytes": 139064,
+   "tris": 19797,
+   "prims": 11,
+   "materials": 9,
+   "images": 0,
+   "sha256": "b6f18636b79b381cb0d651fad3733aed84ea99b449ee07c29087ac7e2482ab60",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    532.0,
+    -320.84,
+    19.5
+   ],
+   "bbox_enu_max": [
+    1208.05,
+    452.53,
+    55.77
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r1c3.glb",
+   "path": "root/0/7",
+   "bytes": 2328,
+   "tris": 133,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "8543fb4a1ecf431106ff23b0502cec518bc4a36e263099c15e31ff7ddeeed100",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r1c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    2998.4,
+    -307.89,
+    19.5
+   ],
+   "bbox_enu_max": [
+    3016.34,
+    799.34,
+    20.65
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r2c0.glb",
+   "path": "root/0/8",
+   "bytes": 250124,
+   "tris": 39824,
+   "prims": 11,
+   "materials": 9,
+   "images": 0,
+   "sha256": "400e1b5f1857a2da0ccfa645e757627ba1bd6e08927889570d228fcf393005ff",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -1781.84,
+    -1415.51,
+    25.14
+   ],
+   "bbox_enu_max": [
+    -599.07,
+    -280.46,
+    109.56
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r2c1.glb",
+   "path": "root/0/9",
+   "bytes": 884192,
+   "tris": 156971,
+   "prims": 26,
+   "materials": 16,
+   "images": 0,
+   "sha256": "4b47baf2127a091ac94036d3cec80d5a8428f91a87726edfaddc93a2075063ae",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -660.64,
+    -1419.9,
+    22.35
+   ],
+   "bbox_enu_max": [
+    579.67,
+    -282.11,
+    116.79
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r2c2.glb",
+   "path": "root/0/10",
+   "bytes": 170868,
+   "tris": 23832,
+   "prims": 11,
+   "materials": 9,
+   "images": 0,
+   "sha256": "7eab63eab3846e24ceda5f6496609bc0e7cbeb16d3998eb4e10fb388edd7bdc0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    515.93,
+    -1415.52,
+    19.48
+   ],
+   "bbox_enu_max": [
+    1738.64,
+    -289.56,
+    117.99
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r2c3.glb",
+   "path": "root/0/11",
+   "bytes": 24480,
+   "tris": 4331,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "2896d75551118901732eeae92656cc7a9ddbff407ab4869b92c93e623fc05c8c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    1714.53,
+    -1415.37,
+    19.5
+   ],
+   "bbox_enu_max": [
+    3016.64,
+    -292.35,
+    70.47
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r3c0.glb",
+   "path": "root/0/12",
+   "bytes": 115596,
+   "tris": 18205,
+   "prims": 4,
+   "materials": 2,
+   "images": 0,
+   "sha256": "dfdc0870ad43e959587e52e571ac6c8044d1de80750f989142ed180856889bd0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -1782.03,
+    -2574.23,
+    27.3
+   ],
+   "bbox_enu_max": [
+    -612.96,
+    -1388.73,
+    63.8
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r3c1.glb",
+   "path": "root/0/13",
+   "bytes": 224028,
+   "tris": 41058,
+   "prims": 24,
+   "materials": 16,
+   "images": 0,
+   "sha256": "0cb53003c7469e699be68a66cc7926e0b01026307f6f9efc616d4cbfd0a4b376",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    -632.5,
+    -2574.25,
+    25.42
+   ],
+   "bbox_enu_max": [
+    557.18,
+    -1386.12,
+    62.28
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r3c2.glb",
+   "path": "root/0/14",
+   "bytes": 35344,
+   "tris": 5713,
+   "prims": 8,
+   "materials": 8,
+   "images": 0,
+   "sha256": "91c3e5f3412573e78d86601fcae4dc42dc67e9addbce5cd768163da46e5fe25e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    557.12,
+    -2574.24,
+    19.5
+   ],
+   "bbox_enu_max": [
+    1738.84,
+    -1389.72,
+    47.87
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "env/L1/r3c3.glb",
+   "path": "root/0/15",
+   "bytes": 22896,
+   "tris": 4235,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "daaed2e110cc009c43676a6a3e613f02780c0fa04a10d3742a9d4f078c112bb9",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "env",
+   "lod": "L1",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 18,
+   "bbox_enu_min": [
+    1714.62,
+    -2574.12,
+    19.48
+   ],
+   "bbox_enu_max": [
+    3016.97,
+    -1389.36,
+    128.88
+   ],
+   "parent": "env/root"
+  },
+  {
+   "uri": "ctx/L1/r0c0.glb",
+   "path": "root/1/0",
+   "bytes": 488792,
+   "tris": 78086,
+   "prims": 37,
+   "materials": 37,
+   "images": 0,
+   "sha256": "2c7a1f2062c4efdbbe4e5a4cfec79c408df08458ec746375d693568278657dbe",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1715.01,
+    791.43,
+    16.89
+   ],
+   "bbox_enu_max": [
+    -600.15,
+    1820.49,
+    127.99
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r0c0_s00.glb",
+   "path": "root/1/0/0",
+   "bytes": 234176,
+   "tris": 38538,
+   "prims": 30,
+   "materials": 30,
+   "images": 0,
+   "sha256": "f463fa9e6d48fe79bc8274d0ba83d477c6f7d3fe745b8a716ff9647af11e73da",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1715.02,
+    1308.16,
+    19.84
+   ],
+   "bbox_enu_max": [
+    -1168.5,
+    1743.86,
+    113.3
+   ],
+   "parent": "ctx/L1/r0c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c0_s01.glb",
+   "path": "root/1/0/1",
+   "bytes": 775688,
+   "tris": 166523,
+   "prims": 52,
+   "materials": 52,
+   "images": 0,
+   "sha256": "454bd757c6153c97aefee83f10954da1b8242b55fc91b4be4e39ae5c12f80a2c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1230.96,
+    1347.34,
+    26.08
+   ],
+   "bbox_enu_max": [
+    -602.71,
+    1820.49,
+    115.36
+   ],
+   "parent": "ctx/L1/r0c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c0_s10.glb",
+   "path": "root/1/0/2",
+   "bytes": 198312,
+   "tris": 31187,
+   "prims": 26,
+   "materials": 26,
+   "images": 0,
+   "sha256": "d2278392c2c76e5c4c680609138d4170d6d1dba66a572c5ceae49a40f57e9c48",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1707.9,
+    791.43,
+    16.89
+   ],
+   "bbox_enu_max": [
+    -1174.96,
+    1347.36,
+    128.19
+   ],
+   "parent": "ctx/L1/r0c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c0_s11.glb",
+   "path": "root/1/0/3",
+   "bytes": 92384,
+   "tris": 13735,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "83f168517326a1d4d53d579dfaed3940adf6201e7c35fd26a1cabc407eb591df",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1233.45,
+    824.79,
+    22.8
+   ],
+   "bbox_enu_max": [
+    -600.15,
+    1329.99,
+    55.95
+   ],
+   "parent": "ctx/L1/r0c0.glb"
+  },
+  {
+   "uri": "ctx/L1/r0c1.glb",
+   "path": "root/1/1",
+   "bytes": 92520,
+   "tris": 11816,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "141bca568b17b8a7368cb0fb4afa090a51d43df1bdd6ec0fe08dc8ac62ef6af5",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -652.13,
+    1126.85,
+    21.05
+   ],
+   "bbox_enu_max": [
+    496.02,
+    1851.52,
+    58.14
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r0c1_s00.glb",
+   "path": "root/1/1/0",
+   "bytes": 151076,
+   "tris": 25811,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "0081bca5b42440cccf19b4a564c931865e724f1183e6cb4e15435f4c2d281fa9",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -652.13,
+    1328.71,
+    26.31
+   ],
+   "bbox_enu_max": [
+    -30.35,
+    1851.53,
+    58.19
+   ],
+   "parent": "ctx/L1/r0c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c1_s01.glb",
+   "path": "root/1/1/1",
+   "bytes": 58204,
+   "tris": 5827,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "67a9ff10600b057fc3b8a18d7434f8a05a495a1a24d55d9ea1f38090ca9acb64",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -21.55,
+    1338.66,
+    22.06
+   ],
+   "bbox_enu_max": [
+    491.26,
+    1827.95,
+    58.76
+   ],
+   "parent": "ctx/L1/r0c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c1_s10.glb",
+   "path": "root/1/1/2",
+   "bytes": 25572,
+   "tris": 1621,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "c8de2765eba682edb89d6c3e75112e0f6e3b3505f92e052ee47bcde1cea6a602",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -547.62,
+    1126.85,
+    21.05
+   ],
+   "bbox_enu_max": [
+    -441.54,
+    1226.38,
+    44.17
+   ],
+   "parent": "ctx/L1/r0c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r0c1_s11.glb",
+   "path": "root/1/1/3",
+   "bytes": 22716,
+   "tris": 1221,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "31f681698b893d71d2158db344c0d38a5659bf3ecfcb45d81f2240fd8b48f7d6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    206.96,
+    1176.86,
+    24.95
+   ],
+   "bbox_enu_max": [
+    496.03,
+    1282.32,
+    52.7
+   ],
+   "parent": "ctx/L1/r0c1.glb"
+  },
+  {
+   "uri": "ctx/L1/r0c2.glb",
+   "path": "root/1/2",
+   "bytes": 17368,
+   "tris": 732,
+   "prims": 15,
+   "materials": 15,
+   "images": 0,
+   "sha256": "ea9561a7fe5b441a7f85f2447d0e87d379c4fbc4099631211fd4e1505a5e4d45",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r0c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    819.44,
+    1352.8,
+    19.87
+   ],
+   "bbox_enu_max": [
+    854.93,
+    1830.91,
+    46.65
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r0c2_s00.glb",
+   "path": "root/1/2/0",
+   "bytes": 23952,
+   "tris": 1278,
+   "prims": 19,
+   "materials": 19,
+   "images": 0,
+   "sha256": "b9c7b39eef7222f6fc8564a3bcfbb1015557d736edda587042022290fcaf5cd8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r0c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    819.44,
+    1352.8,
+    19.87
+   ],
+   "bbox_enu_max": [
+    854.93,
+    1830.91,
+    46.7
+   ],
+   "parent": "ctx/L1/r0c2.glb"
+  },
+  {
+   "uri": "ctx/L1/r1c0.glb",
+   "path": "root/1/3",
+   "bytes": 610408,
+   "tris": 103387,
+   "prims": 33,
+   "materials": 33,
+   "images": 0,
+   "sha256": "af011ac9419067d09c411c829220983acbcb73d31a15715d24ec6c43f4164af3",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1713.08,
+    -307.41,
+    19.17
+   ],
+   "bbox_enu_max": [
+    -597.03,
+    806.16,
+    98.71
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r1c0_s00.glb",
+   "path": "root/1/3/0",
+   "bytes": 238180,
+   "tris": 38421,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "a49c23b6bfd7748f863e6056a447a5bcf75b6175c3e4fe07443a72badb18e59d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1713.08,
+    242.27,
+    26.22
+   ],
+   "bbox_enu_max": [
+    -1211.68,
+    806.16,
+    72.06
+   ],
+   "parent": "ctx/L1/r1c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c0_s01.glb",
+   "path": "root/1/3/1",
+   "bytes": 348704,
+   "tris": 62649,
+   "prims": 38,
+   "materials": 38,
+   "images": 0,
+   "sha256": "d15f77c729abf6ccc9c4d7d9247d0200b9539f5c20e160e718663c50d11353b8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1221.36,
+    242.13,
+    19.17
+   ],
+   "bbox_enu_max": [
+    -605.5,
+    803.39,
+    60.26
+   ],
+   "parent": "ctx/L1/r1c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c0_s10.glb",
+   "path": "root/1/3/2",
+   "bytes": 266228,
+   "tris": 45231,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "9f9686daa34f37e2c14eb92ae6f4830362ce878d1cb2639543b3f7fb8a727d51",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1709.58,
+    -304.9,
+    30.08
+   ],
+   "bbox_enu_max": [
+    -1192.12,
+    256.43,
+    70.66
+   ],
+   "parent": "ctx/L1/r1c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c0_s11.glb",
+   "path": "root/1/3/3",
+   "bytes": 612128,
+   "tris": 116690,
+   "prims": 47,
+   "materials": 47,
+   "images": 0,
+   "sha256": "7a4cd36d71771e26a890b1199ddec3215e7d0eb66f1522f4d03c399874bf8434",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1235.76,
+    -307.52,
+    22.66
+   ],
+   "bbox_enu_max": [
+    -597.02,
+    253.9,
+    98.91
+   ],
+   "parent": "ctx/L1/r1c0.glb"
+  },
+  {
+   "uri": "ctx/L1/r1c1.glb",
+   "path": "root/1/4",
+   "bytes": 515384,
+   "tris": 87379,
+   "prims": 48,
+   "materials": 48,
+   "images": 0,
+   "sha256": "b856e35365243468b0014a134f9224c197183472abeaff1a5fa5cc3462ef5c36",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -675.4,
+    -328.07,
+    22.49
+   ],
+   "bbox_enu_max": [
+    569.33,
+    574.22,
+    96.68
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r1c1_s00.glb",
+   "path": "root/1/4/0",
+   "bytes": 736112,
+   "tris": 150120,
+   "prims": 47,
+   "materials": 47,
+   "images": 0,
+   "sha256": "b9087b6a5749da5b998cefc505e1431941c776d94e2bd79dcea90eaa88f588a6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -633.01,
+    227.89,
+    26.18
+   ],
+   "bbox_enu_max": [
+    -9.69,
+    574.31,
+    65.23
+   ],
+   "parent": "ctx/L1/r1c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c1_s01.glb",
+   "path": "root/1/4/1",
+   "bytes": 543244,
+   "tris": 108700,
+   "prims": 41,
+   "materials": 41,
+   "images": 0,
+   "sha256": "e7906a548eebcff8711b8d372a4de77071d95463f5176a46a2acd73069747dc2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -79.54,
+    227.52,
+    22.49
+   ],
+   "bbox_enu_max": [
+    569.33,
+    573.14,
+    69.44
+   ],
+   "parent": "ctx/L1/r1c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c1_s10.glb",
+   "path": "root/1/4/2",
+   "bytes": 900548,
+   "tris": 179614,
+   "prims": 54,
+   "materials": 54,
+   "images": 0,
+   "sha256": "3e6f0e5789c7003cc5fb1a46dab7769e5034306f0e2ead06c609f495cb190e62",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -675.45,
+    -328.2,
+    25.0
+   ],
+   "bbox_enu_max": [
+    -54.87,
+    271.94,
+    84.1
+   ],
+   "parent": "ctx/L1/r1c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c1_s11.glb",
+   "path": "root/1/4/3",
+   "bytes": 669964,
+   "tris": 136170,
+   "prims": 47,
+   "materials": 47,
+   "images": 0,
+   "sha256": "a9071ac40326d17a5366f87ce71615c7f77171990dc9804658d7f1fde5d157c8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -68.12,
+    -271.62,
+    30.07
+   ],
+   "bbox_enu_max": [
+    551.29,
+    262.41,
+    96.79
+   ],
+   "parent": "ctx/L1/r1c1.glb"
+  },
+  {
+   "uri": "ctx/L1/r1c2.glb",
+   "path": "root/1/5",
+   "bytes": 152212,
+   "tris": 21683,
+   "prims": 33,
+   "materials": 33,
+   "images": 0,
+   "sha256": "3077332158dfe6814f48f42865fde5c5ea306f3c538409e8bda3c238e6971f29",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    509.09,
+    -304.31,
+    21.34
+   ],
+   "bbox_enu_max": [
+    1105.88,
+    344.02,
+    69.8
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r1c2_s00.glb",
+   "path": "root/1/5/0",
+   "bytes": 152832,
+   "tris": 27878,
+   "prims": 24,
+   "materials": 24,
+   "images": 0,
+   "sha256": "0fda3dab4806812080dd3d2a47e7bf93dcf6d422d6284118c4265562ad4932ab",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    522.55,
+    221.41,
+    23.69
+   ],
+   "bbox_enu_max": [
+    723.47,
+    344.03,
+    59.56
+   ],
+   "parent": "ctx/L1/r1c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r1c2_s10.glb",
+   "path": "root/1/5/1",
+   "bytes": 742908,
+   "tris": 155477,
+   "prims": 46,
+   "materials": 46,
+   "images": 0,
+   "sha256": "26745a7bc0b3007505536e95aabce2558b8729a0fc0be444864439745ef46a7f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    508.9,
+    -304.4,
+    21.34
+   ],
+   "bbox_enu_max": [
+    1105.89,
+    260.66,
+    69.91
+   ],
+   "parent": "ctx/L1/r1c2.glb"
+  },
+  {
+   "uri": "ctx/L1/r2c0.glb",
+   "path": "root/1/6",
+   "bytes": 570516,
+   "tris": 92096,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "8f23a1f5b90d95f4c7cf9a66256486297cb2c17080643de636d370208b45bf44",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1725.32,
+    -1415.67,
+    24.23
+   ],
+   "bbox_enu_max": [
+    -599.46,
+    -292.26,
+    162.34
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r2c0_s00.glb",
+   "path": "root/1/6/0",
+   "bytes": 61324,
+   "tris": 7441,
+   "prims": 22,
+   "materials": 22,
+   "images": 0,
+   "sha256": "fc400d4af11de6db7311ac4f1fa597e332a0d113b19cb5497b70f36f663297bd",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1725.33,
+    -851.43,
+    38.14
+   ],
+   "bbox_enu_max": [
+    -1235.47,
+    -292.25,
+    83.38
+   ],
+   "parent": "ctx/L1/r2c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c0_s01.glb",
+   "path": "root/1/6/1",
+   "bytes": 425488,
+   "tris": 73100,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "f28c6d797681f4d7cbeccd5c872ef18ceb8ffab16ba994f1c2e192010f44ab4d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1235.8,
+    -873.92,
+    24.23
+   ],
+   "bbox_enu_max": [
+    -622.58,
+    -295.33,
+    131.35
+   ],
+   "parent": "ctx/L1/r2c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c0_s10.glb",
+   "path": "root/1/6/2",
+   "bytes": 107684,
+   "tris": 12950,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "bd32cada945498f7faa106ec6083196447e1da392d5016a930e1c883b2714a65",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1705.48,
+    -1415.67,
+    31.51
+   ],
+   "bbox_enu_max": [
+    -1222.48,
+    -852.27,
+    162.54
+   ],
+   "parent": "ctx/L1/r2c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c0_s11.glb",
+   "path": "root/1/6/3",
+   "bytes": 517228,
+   "tris": 94206,
+   "prims": 39,
+   "materials": 39,
+   "images": 0,
+   "sha256": "0a97a547ccdbad15de46129b93d364ef6c4a4e06162c4adac94a9c1c17dd8200",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1230.79,
+    -1404.84,
+    27.7
+   ],
+   "bbox_enu_max": [
+    -599.45,
+    -846.33,
+    79.55
+   ],
+   "parent": "ctx/L1/r2c0.glb"
+  },
+  {
+   "uri": "ctx/L1/r2c1.glb",
+   "path": "root/1/7",
+   "bytes": 743284,
+   "tris": 136406,
+   "prims": 50,
+   "materials": 50,
+   "images": 0,
+   "sha256": "ef102249debf0356eb0d1015d01093b074e490c8156644be3029f2e0f0fd14f9",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -656.21,
+    -1420.34,
+    22.07
+   ],
+   "bbox_enu_max": [
+    571.99,
+    -317.77,
+    111.22
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r2c1_s00.glb",
+   "path": "root/1/7/0",
+   "bytes": 692836,
+   "tris": 139205,
+   "prims": 43,
+   "materials": 43,
+   "images": 0,
+   "sha256": "660f0b91f161b7b149361fe9e3f380c1985f1e2a1bc1c9758d9ffac7437ad34e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -656.33,
+    -864.57,
+    24.05
+   ],
+   "bbox_enu_max": [
+    -64.87,
+    -333.4,
+    77.6
+   ],
+   "parent": "ctx/L1/r2c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c1_s01.glb",
+   "path": "root/1/7/1",
+   "bytes": 721832,
+   "tris": 140408,
+   "prims": 54,
+   "materials": 54,
+   "images": 0,
+   "sha256": "b75ec2afb6ca3b325773299766c3be758423f9d77dff034c6c3248200fa39c45",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -53.49,
+    -860.41,
+    39.67
+   ],
+   "bbox_enu_max": [
+    568.12,
+    -316.81,
+    103.82
+   ],
+   "parent": "ctx/L1/r2c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c1_s10.glb",
+   "path": "root/1/7/2",
+   "bytes": 826096,
+   "tris": 177638,
+   "prims": 62,
+   "materials": 62,
+   "images": 0,
+   "sha256": "988f838654afd45501381b51a348bd79e6ab47a55f08d2c68a7b97999fa0627a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -640.15,
+    -1420.34,
+    26.29
+   ],
+   "bbox_enu_max": [
+    -18.67,
+    -826.52,
+    93.17
+   ],
+   "parent": "ctx/L1/r2c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c1_s11.glb",
+   "path": "root/1/7/3",
+   "bytes": 913332,
+   "tris": 179265,
+   "prims": 45,
+   "materials": 45,
+   "images": 0,
+   "sha256": "1942da1ed8dbed650f6056eb9de5aae1ce149b99cb424844070b56b73ea758d4",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -64.53,
+    -1408.77,
+    22.07
+   ],
+   "bbox_enu_max": [
+    572.08,
+    -832.45,
+    111.42
+   ],
+   "parent": "ctx/L1/r2c1.glb"
+  },
+  {
+   "uri": "ctx/L1/r2c2.glb",
+   "path": "root/1/8",
+   "bytes": 607812,
+   "tris": 98319,
+   "prims": 48,
+   "materials": 48,
+   "images": 0,
+   "sha256": "6f81c95ed4f132fa90317ca42219af00aaeb86242fa8603b034af2e04c4a7164",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    506.32,
+    -1419.81,
+    20.88
+   ],
+   "bbox_enu_max": [
+    1303.78,
+    -296.42,
+    129.09
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r2c2_s00.glb",
+   "path": "root/1/8/0",
+   "bytes": 689264,
+   "tris": 131904,
+   "prims": 53,
+   "materials": 53,
+   "images": 0,
+   "sha256": "8edddd9a63572438062be5f161302d33957fd30d01b827fac84efcda3f41be41",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    506.27,
+    -859.42,
+    28.05
+   ],
+   "bbox_enu_max": [
+    1156.95,
+    -296.42,
+    129.09
+   ],
+   "parent": "ctx/L1/r2c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c2_s01.glb",
+   "path": "root/1/8/1",
+   "bytes": 177932,
+   "tris": 30365,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "740c4fa87b595c74f886e6883213584458a46939ee392fbc2367ba21ce3a8bc2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1122.06,
+    -851.27,
+    20.88
+   ],
+   "bbox_enu_max": [
+    1303.88,
+    -298.75,
+    85.69
+   ],
+   "parent": "ctx/L1/r2c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c2_s10.glb",
+   "path": "root/1/8/2",
+   "bytes": 835748,
+   "tris": 160126,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "027de840caadfa6b9ef27b5571ca7db444df2c5b80a5e8960ce2193719bb1d86",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    526.78,
+    -1419.81,
+    21.7
+   ],
+   "bbox_enu_max": [
+    1196.23,
+    -843.17,
+    103.15
+   ],
+   "parent": "ctx/L1/r2c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c2_s11.glb",
+   "path": "root/1/8/3",
+   "bytes": 55512,
+   "tris": 5920,
+   "prims": 22,
+   "materials": 22,
+   "images": 0,
+   "sha256": "0f56f49f6554d88c259a202c1e834f475723b222bd3e7e0515410aac3abb97bb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1122.68,
+    -1237.62,
+    25.7
+   ],
+   "bbox_enu_max": [
+    1243.42,
+    -860.87,
+    61.62
+   ],
+   "parent": "ctx/L1/r2c2.glb"
+  },
+  {
+   "uri": "ctx/L1/r2c3.glb",
+   "path": "root/1/9",
+   "bytes": 129904,
+   "tris": 17105,
+   "prims": 23,
+   "materials": 23,
+   "images": 0,
+   "sha256": "b4d5a96d0f1745dc03c6322680eac26e503a18aa88edf61a4d46f0cef4d1e302",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1795.92,
+    -1390.43,
+    18.99
+   ],
+   "bbox_enu_max": [
+    2771.61,
+    -476.78,
+    60.94
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r2c3_s00.glb",
+   "path": "root/1/9/0",
+   "bytes": 82612,
+   "tris": 9663,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "82b79235e367acceed9075be26aeb87fce0d1f7c35834ce28e725a6ba51f566a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1883.6,
+    -855.17,
+    19.46
+   ],
+   "bbox_enu_max": [
+    2323.99,
+    -476.77,
+    45.95
+   ],
+   "parent": "ctx/L1/r2c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c3_s01.glb",
+   "path": "root/1/9/1",
+   "bytes": 67140,
+   "tris": 7634,
+   "prims": 23,
+   "materials": 23,
+   "images": 0,
+   "sha256": "207d52878ed3d31af2930184e5fb8078e65909598e487eeab9b4192d8d803ae2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2292.34,
+    -863.07,
+    23.2
+   ],
+   "bbox_enu_max": [
+    2771.61,
+    -486.1,
+    57.43
+   ],
+   "parent": "ctx/L1/r2c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c3_s10.glb",
+   "path": "root/1/9/2",
+   "bytes": 63240,
+   "tris": 6408,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "8d97f0f83f0f80cf32fd8f8342473362dce4331b8bb8e0eff21b9f8add3bbd6d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1795.92,
+    -1390.43,
+    18.99
+   ],
+   "bbox_enu_max": [
+    2232.17,
+    -859.97,
+    41.09
+   ],
+   "parent": "ctx/L1/r2c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r2c3_s11.glb",
+   "path": "root/1/9/3",
+   "bytes": 119676,
+   "tris": 16118,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "564992e6c52a35031be4db9feac6f11aa6c79d63db7b99bade67a4ade3576d0c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2329.5,
+    -1241.8,
+    22.25
+   ],
+   "bbox_enu_max": [
+    2729.88,
+    -841.0,
+    60.99
+   ],
+   "parent": "ctx/L1/r2c3.glb"
+  },
+  {
+   "uri": "ctx/L1/r3c0.glb",
+   "path": "root/1/10",
+   "bytes": 554492,
+   "tris": 91752,
+   "prims": 26,
+   "materials": 26,
+   "images": 0,
+   "sha256": "c1aef7a7a32b6d45b36f2e7cbfc086c1459b547ac0a63d68277ac67c5e685b02",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1725.32,
+    -2469.76,
+    25.97
+   ],
+   "bbox_enu_max": [
+    -608.4,
+    -1380.52,
+    135.5
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r3c0_s00.glb",
+   "path": "root/1/10/0",
+   "bytes": 232056,
+   "tris": 37543,
+   "prims": 29,
+   "materials": 29,
+   "images": 0,
+   "sha256": "27969b3ca40d43cd2ca57257f4deca9fbff4c8b303afc55a3612d2f76da90e9b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1725.32,
+    -1956.97,
+    30.64
+   ],
+   "bbox_enu_max": [
+    -1208.63,
+    -1380.52,
+    126.41
+   ],
+   "parent": "ctx/L1/r3c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c0_s01.glb",
+   "path": "root/1/10/1",
+   "bytes": 442256,
+   "tris": 80848,
+   "prims": 37,
+   "materials": 37,
+   "images": 0,
+   "sha256": "50f13bf12e376308ece0099d4c1cd9e9f4deb7ef64fc5d697016a58f4f4d6ae1",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1239.11,
+    -1977.48,
+    25.97
+   ],
+   "bbox_enu_max": [
+    -609.92,
+    -1384.71,
+    135.7
+   ],
+   "parent": "ctx/L1/r3c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c0_s10.glb",
+   "path": "root/1/10/2",
+   "bytes": 240980,
+   "tris": 38831,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "b30ae773e44c257043f82f1c74423cdce052838125af0b10399459a66df8626c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1720.07,
+    -2470.17,
+    35.72
+   ],
+   "bbox_enu_max": [
+    -1246.78,
+    -1927.74,
+    72.62
+   ],
+   "parent": "ctx/L1/r3c0.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c0_s11.glb",
+   "path": "root/1/10/3",
+   "bytes": 234132,
+   "tris": 40530,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "27b78d128252b61f0b0f256189687646aeb7231667b4d2db60550d32c2564f1c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1219.32,
+    -2464.01,
+    36.17
+   ],
+   "bbox_enu_max": [
+    -608.39,
+    -1941.17,
+    99.05
+   ],
+   "parent": "ctx/L1/r3c0.glb"
+  },
+  {
+   "uri": "ctx/L1/r3c1.glb",
+   "path": "root/1/11",
+   "bytes": 802400,
+   "tris": 136502,
+   "prims": 39,
+   "materials": 39,
+   "images": 0,
+   "sha256": "79c54f9786822d6344cc2eab49345e5dbe82ae1b4e564ec3c62930b96321f220",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -635.27,
+    -2476.53,
+    24.9
+   ],
+   "bbox_enu_max": [
+    568.7,
+    -1390.13,
+    133.41
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r3c1_s00.glb",
+   "path": "root/1/11/0",
+   "bytes": 642900,
+   "tris": 128875,
+   "prims": 50,
+   "materials": 50,
+   "images": 0,
+   "sha256": "d6b7a6341075a0e5722f2edfe959cc8cd880974671dd310daac2bbedf571a25b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -625.01,
+    -1964.55,
+    29.43
+   ],
+   "bbox_enu_max": [
+    -19.53,
+    -1389.75,
+    117.37
+   ],
+   "parent": "ctx/L1/r3c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c1_s01.glb",
+   "path": "root/1/11/1",
+   "bytes": 456668,
+   "tris": 80602,
+   "prims": 29,
+   "materials": 29,
+   "images": 0,
+   "sha256": "1c0b0fbf31ff2998392b15fc8d00101dc91c6c7be7306fe31169b9288f269482",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -61.94,
+    -2003.43,
+    25.99
+   ],
+   "bbox_enu_max": [
+    565.57,
+    -1389.16,
+    133.61
+   ],
+   "parent": "ctx/L1/r3c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c1_s10.glb",
+   "path": "root/1/11/2",
+   "bytes": 217952,
+   "tris": 36672,
+   "prims": 26,
+   "materials": 26,
+   "images": 0,
+   "sha256": "4c473b5c8060612265800a58c8a49cced98c6fe4b8971b4831afc86c750aff2d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -635.28,
+    -2446.85,
+    31.63
+   ],
+   "bbox_enu_max": [
+    -26.27,
+    -1939.86,
+    101.24
+   ],
+   "parent": "ctx/L1/r3c1.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c1_s11.glb",
+   "path": "root/1/11/3",
+   "bytes": 290416,
+   "tris": 48977,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "da3392920a32b186b91218ba485e40d939484560fdac8149b9f8c698a5dffcd4",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -106.54,
+    -2476.54,
+    24.9
+   ],
+   "bbox_enu_max": [
+    568.71,
+    -1916.65,
+    116.69
+   ],
+   "parent": "ctx/L1/r3c1.glb"
+  },
+  {
+   "uri": "ctx/L1/r3c2.glb",
+   "path": "root/1/12",
+   "bytes": 357368,
+   "tris": 58206,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "c502183e63a540887f8227b67c41464ac8fdd15c1f60102390aa8f671ebb1e3d",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    537.28,
+    -2496.48,
+    19.47
+   ],
+   "bbox_enu_max": [
+    1757.74,
+    -1373.76,
+    70.29
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r3c2_s00.glb",
+   "path": "root/1/12/0",
+   "bytes": 220184,
+   "tris": 36490,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "e417feb1403e04a3dbe39abbfe9240aa88e7d0cd32d136f7b28a41ac6dde4950",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    547.26,
+    -1970.3,
+    22.92
+   ],
+   "bbox_enu_max": [
+    1019.0,
+    -1373.01,
+    65.53
+   ],
+   "parent": "ctx/L1/r3c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c2_s01.glb",
+   "path": "root/1/12/1",
+   "bytes": 50984,
+   "tris": 4628,
+   "prims": 26,
+   "materials": 26,
+   "images": 0,
+   "sha256": "7065d4780faacee7219ffe86dd3002bbfc52d52433a8cd8c21d4c01ec3ae6f7c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1304.93,
+    -1955.37,
+    19.47
+   ],
+   "bbox_enu_max": [
+    1708.02,
+    -1798.45,
+    41.61
+   ],
+   "parent": "ctx/L1/r3c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c2_s10.glb",
+   "path": "root/1/12/2",
+   "bytes": 212664,
+   "tris": 33939,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "edfbeba2a670923a0b626a72016ff60fd9e3e7479d1294856dcaefabfd8194d8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    537.27,
+    -2478.02,
+    20.19
+   ],
+   "bbox_enu_max": [
+    1155.59,
+    -1962.44,
+    72.36
+   ],
+   "parent": "ctx/L1/r3c2.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c2_s11.glb",
+   "path": "root/1/12/3",
+   "bytes": 193456,
+   "tris": 31561,
+   "prims": 30,
+   "materials": 30,
+   "images": 0,
+   "sha256": "16a63722f5f842efeea3d07b7b5a945ac3a56f810b76a52bbaa9c2d1d55a3a31",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1118.62,
+    -2496.49,
+    21.16
+   ],
+   "bbox_enu_max": [
+    1757.75,
+    -1928.16,
+    60.9
+   ],
+   "parent": "ctx/L1/r3c2.glb"
+  },
+  {
+   "uri": "ctx/L1/r3c3.glb",
+   "path": "root/1/13",
+   "bytes": 109992,
+   "tris": 14705,
+   "prims": 23,
+   "materials": 23,
+   "images": 0,
+   "sha256": "ce40440d13cf55f594b4b61e8b5b963b68b44c7bef56a14b1960ceea0dd398e4",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L1",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1697.2,
+    -2461.27,
+    20.12
+   ],
+   "bbox_enu_max": [
+    2854.67,
+    -1441.35,
+    70.37
+   ],
+   "parent": "ctx/root"
+  },
+  {
+   "uri": "ctx/L2/r3c3_s00.glb",
+   "path": "root/1/13/0",
+   "bytes": 26268,
+   "tris": 1641,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "b1bd98cbda83b65eeb10088f658aa9f3b39d3445fbc87ade83493aebd98f1857",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2117.58,
+    -1953.91,
+    22.11
+   ],
+   "bbox_enu_max": [
+    2203.34,
+    -1441.35,
+    40.57
+   ],
+   "parent": "ctx/L1/r3c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c3_s01.glb",
+   "path": "root/1/13/1",
+   "bytes": 18224,
+   "tris": 1064,
+   "prims": 13,
+   "materials": 13,
+   "images": 0,
+   "sha256": "56a619229694a0a0b3773a33162fdfcb8bc58105004c7fbcfea1e149d4a87176",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2598.18,
+    -1893.42,
+    54.01
+   ],
+   "bbox_enu_max": [
+    2824.07,
+    -1750.74,
+    70.57
+   ],
+   "parent": "ctx/L1/r3c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c3_s10.glb",
+   "path": "root/1/13/2",
+   "bytes": 62088,
+   "tris": 7459,
+   "prims": 23,
+   "materials": 23,
+   "images": 0,
+   "sha256": "221a55a1019a427db4faf83091cee121c782f7d1bb467410355cdfdbf583cffc",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1697.19,
+    -2457.96,
+    22.61
+   ],
+   "bbox_enu_max": [
+    2319.95,
+    -2023.07,
+    56.68
+   ],
+   "parent": "ctx/L1/r3c3.glb"
+  },
+  {
+   "uri": "ctx/L2/r3c3_s11.glb",
+   "path": "root/1/13/3",
+   "bytes": 131740,
+   "tris": 18307,
+   "prims": 26,
+   "materials": 26,
+   "images": 0,
+   "sha256": "e29417a58b5962934f76a47c32dae7f9e1c0d0539689535a9fb3b51997f72676",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "ctx",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2300.42,
+    -2461.27,
+    20.12
+   ],
+   "bbox_enu_max": [
+    2854.67,
+    -1976.15,
+    64.4
+   ],
+   "parent": "ctx/L1/r3c3.glb"
+  },
+  {
+   "uri": "forest/L1/r0c0.glb",
+   "path": "root/2/0",
+   "bytes": 62328,
+   "tris": 11714,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ccfab090227da8c4d04967bc4b5149966a831bf9f3c71c693bf6795c195114b7",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1445.44,
+    811.44,
+    22.0
+   ],
+   "bbox_enu_max": [
+    -623.08,
+    1603.89,
+    55.37
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r0c0_s01.glb",
+   "path": "root/2/0/0",
+   "bytes": 20748,
+   "tris": 3064,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "3f1b5a5c994cc59207c0b824651d075d398b170889bf5d2ef071566763b786c7",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1068.41,
+    1346.85,
+    26.33
+   ],
+   "bbox_enu_max": [
+    -670.11,
+    1603.44,
+    58.01
+   ],
+   "parent": "forest/L1/r0c0.glb"
+  },
+  {
+   "uri": "forest/L2/r0c0_s10.glb",
+   "path": "root/2/0/1",
+   "bytes": 5500,
+   "tris": 526,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "84fc04c7700d31b81cef33c29d384da65a768dfbcf60bd0c229f61c700cfb6b6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1445.49,
+    811.18,
+    31.55
+   ],
+   "bbox_enu_max": [
+    -1251.79,
+    906.59,
+    56.23
+   ],
+   "parent": "forest/L1/r0c0.glb"
+  },
+  {
+   "uri": "forest/L2/r0c0_s11.glb",
+   "path": "root/2/0/2",
+   "bytes": 14304,
+   "tris": 1948,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "41816ad5b56c7c9dd723da734a71d469713c1d361fadfcfa10f3c21513a577b3",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1031.2,
+    853.83,
+    22.15
+   ],
+   "bbox_enu_max": [
+    -622.83,
+    1352.78,
+    47.83
+   ],
+   "parent": "forest/L1/r0c0.glb"
+  },
+  {
+   "uri": "forest/L1/r0c1.glb",
+   "path": "root/2/1",
+   "bytes": 24744,
+   "tris": 4562,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a031528953c48486eb6b5e7e02db489b0ce78814404e64ac0affdcb6ca2cea01",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -625.38,
+    1117.35,
+    20.16
+   ],
+   "bbox_enu_max": [
+    549.57,
+    1770.4,
+    49.07
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r0c1_s00.glb",
+   "path": "root/2/1/0",
+   "bytes": 10032,
+   "tris": 1200,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "06f2ead9021bc68c844f74deee84314490f62fb9a314ff887afca5f20f3d7775",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -596.61,
+    1349.52,
+    24.34
+   ],
+   "bbox_enu_max": [
+    -471.74,
+    1453.99,
+    49.59
+   ],
+   "parent": "forest/L1/r0c1.glb"
+  },
+  {
+   "uri": "forest/L2/r0c1_s01.glb",
+   "path": "root/2/1/1",
+   "bytes": 2944,
+   "tris": 122,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "12a76dfdeaad638cb56f8fffb34e2eb8c34f9d8d8074e9fe4c2e7ef547e72950",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    440.67,
+    1755.64,
+    20.31
+   ],
+   "bbox_enu_max": [
+    549.36,
+    1770.67,
+    41.71
+   ],
+   "parent": "forest/L1/r0c1.glb"
+  },
+  {
+   "uri": "forest/L2/r0c1_s10.glb",
+   "path": "root/2/1/2",
+   "bytes": 7292,
+   "tris": 796,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "2fd0cb6621ca0c6b1004477d7ea311b9d6a3c74814ed8ff02c3b795478022604",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -625.42,
+    1117.09,
+    21.88
+   ],
+   "bbox_enu_max": [
+    -494.72,
+    1349.93,
+    42.63
+   ],
+   "parent": "forest/L1/r0c1.glb"
+  },
+  {
+   "uri": "forest/L1/r1c0.glb",
+   "path": "root/2/2",
+   "bytes": 57388,
+   "tris": 10724,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "21f5904c8f6ab392edcc9e895528d0be7873ad76482e41d0a14038cfa6071e8c",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1385.16,
+    -232.35,
+    22.71
+   ],
+   "bbox_enu_max": [
+    -636.65,
+    798.4,
+    52.17
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r1c0_s00.glb",
+   "path": "root/2/2/0",
+   "bytes": 12388,
+   "tris": 1632,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "11a00fa308847cc5b5cfe28ca121706fa33b76a384464e0cd272205bb27261c1",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1386.21,
+    295.36,
+    29.67
+   ],
+   "bbox_enu_max": [
+    -1211.15,
+    798.64,
+    54.33
+   ],
+   "parent": "forest/L1/r1c0.glb"
+  },
+  {
+   "uri": "forest/L2/r1c0_s01.glb",
+   "path": "root/2/2/1",
+   "bytes": 17144,
+   "tris": 2380,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "31eb49d4d84df43936e8f26b7c80447d5ab51e2323f6ad7c50109ca07578bdeb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1213.71,
+    257.2,
+    22.86
+   ],
+   "bbox_enu_max": [
+    -950.09,
+    618.31,
+    51.63
+   ],
+   "parent": "forest/L1/r1c0.glb"
+  },
+  {
+   "uri": "forest/L2/r1c0_s11.glb",
+   "path": "root/2/2/2",
+   "bytes": 8584,
+   "tris": 1092,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "835c1fab5da819ab7b6a7cf235bb5239b16be3200b0ca1d29ac64df74ab099b1",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1150.9,
+    -232.68,
+    25.04
+   ],
+   "bbox_enu_max": [
+    -636.46,
+    133.15,
+    51.72
+   ],
+   "parent": "forest/L1/r1c0.glb"
+  },
+  {
+   "uri": "forest/L1/r1c1.glb",
+   "path": "root/2/3",
+   "bytes": 1458688,
+   "tris": 328918,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "e95b6de21518e5d206e34502ff6a767c7f59dc504ba39cccfe05f16965f7f7cb",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -615.05,
+    -304.0,
+    22.35
+   ],
+   "bbox_enu_max": [
+    553.6,
+    579.7,
+    88.98
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r1c1_s12.glb",
+   "path": "root/2/3/0",
+   "bytes": 3240,
+   "tris": 180,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "34154023ba71cd6594d94b95254806c9500bceeb4a445f23122a14c6e3f2e4b4",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -277.16,
+    531.3,
+    25.15
+   ],
+   "bbox_enu_max": [
+    -187.06,
+    564.7,
+    42.78
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s13.glb",
+   "path": "root/2/3/1",
+   "bytes": 3024,
+   "tris": 156,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "f507cbfe7c679be2f608d654309a0cb0269f708f6959b6f8ed91f91f65126135",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -175.45,
+    526.95,
+    23.98
+   ],
+   "bbox_enu_max": [
+    -40.03,
+    560.49,
+    38.03
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s14.glb",
+   "path": "root/2/3/2",
+   "bytes": 3228,
+   "tris": 180,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "65776b7450ea6528663ce0291a0fe5bca992d259928480f87a39c8670c1488cd",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -7.59,
+    528.45,
+    23.98
+   ],
+   "bbox_enu_max": [
+    109.82,
+    561.17,
+    44.99
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s15.glb",
+   "path": "root/2/3/3",
+   "bytes": 3292,
+   "tris": 188,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "1820d97824b475e67912c33c0317720529e3af55e2139e203f9140faef64bcca",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    116.72,
+    551.76,
+    22.71
+   ],
+   "bbox_enu_max": [
+    227.64,
+    579.14,
+    40.04
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s16.glb",
+   "path": "root/2/3/4",
+   "bytes": 3268,
+   "tris": 180,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "97e92f79408edf1612f0825444d1890dfdf67bac564903bbcf80d276ee82a911",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    254.35,
+    522.9,
+    22.69
+   ],
+   "bbox_enu_max": [
+    305.55,
+    575.24,
+    42.37
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s21.glb",
+   "path": "root/2/3/5",
+   "bytes": 3808,
+   "tris": 254,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "96d9510771ec5c0f271448924703758c754d08b79dc24f08127a78e59b45431d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -472.3,
+    387.74,
+    32.47
+   ],
+   "bbox_enu_max": [
+    -341.26,
+    473.18,
+    55.57
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s22.glb",
+   "path": "root/2/3/6",
+   "bytes": 5996,
+   "tris": 676,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "3ce1436037f59bd6b5a330abf9310851fceb2eebe92a27df8a76f49eff22b437",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -317.76,
+    385.77,
+    29.83
+   ],
+   "bbox_enu_max": [
+    -182.36,
+    524.1,
+    52.47
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s23.glb",
+   "path": "root/2/3/7",
+   "bytes": 3948,
+   "tris": 296,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "6953cf935ace8b1a6c111f9be3ac862b58db0bc2a9e3dd6d28fe0f02ff50344c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -134.87,
+    441.92,
+    28.2
+   ],
+   "bbox_enu_max": [
+    -64.79,
+    494.83,
+    46.12
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s24.glb",
+   "path": "root/2/3/8",
+   "bytes": 11192,
+   "tris": 1472,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "fd1680409d2728bde3fdf6ba91cdc356bb8652b16187c3aed5418bb3e362e819",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -30.82,
+    385.01,
+    27.4
+   ],
+   "bbox_enu_max": [
+    105.57,
+    519.47,
+    52.48
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s25.glb",
+   "path": "root/2/3/9",
+   "bytes": 11144,
+   "tris": 1512,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "e39302b62d72184c4602df0150045238c50dee82e5f126401ca6f293ad45e422",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    108.8,
+    386.76,
+    29.12
+   ],
+   "bbox_enu_max": [
+    255.82,
+    520.46,
+    52.17
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s26.glb",
+   "path": "root/2/3/10",
+   "bytes": 3112,
+   "tris": 164,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "1c6b2cdc6872d8a9390ac4654494093558bd61ae30757c0c8b02f1525a8c4c66",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    286.12,
+    451.18,
+    25.78
+   ],
+   "bbox_enu_max": [
+    347.97,
+    525.78,
+    45.19
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s27.glb",
+   "path": "root/2/3/11",
+   "bytes": 2880,
+   "tris": 124,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a46defb86ff24004c75ddb57153921c2428343f3d1c83169ec69bcbef08a5e4d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    407.83,
+    432.23,
+    22.5
+   ],
+   "bbox_enu_max": [
+    498.12,
+    476.26,
+    42.36
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s30.glb",
+   "path": "root/2/3/12",
+   "bytes": 4464,
+   "tris": 376,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "fe95f05d0a0c094e3329a08cfc792021b4bef35a15bbe2dd86252d33d6abd495",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -609.63,
+    262.91,
+    32.57
+   ],
+   "bbox_enu_max": [
+    -475.28,
+    387.0,
+    54.39
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s31.glb",
+   "path": "root/2/3/13",
+   "bytes": 6260,
+   "tris": 644,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "eab27e156fa86cfac5cb6f04ff694913d02ca806a38da648da273bddf61b93cb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -478.01,
+    253.71,
+    35.85
+   ],
+   "bbox_enu_max": [
+    -334.88,
+    390.91,
+    56.08
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s32.glb",
+   "path": "root/2/3/14",
+   "bytes": 10076,
+   "tris": 1368,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "2287c828b6f3588a6679c01684de4efd0a572703b1ea26e72036c9772c1fc98c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -326.36,
+    250.27,
+    37.92
+   ],
+   "bbox_enu_max": [
+    -186.63,
+    383.06,
+    59.57
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s33.glb",
+   "path": "root/2/3/15",
+   "bytes": 8112,
+   "tris": 1012,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "22bb91de38df91234fa31e846725fe2d16661fe6368935fbe5576d4d44c9f367",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -186.6,
+    275.53,
+    35.8
+   ],
+   "bbox_enu_max": [
+    -36.3,
+    366.61,
+    55.05
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s34.glb",
+   "path": "root/2/3/16",
+   "bytes": 20720,
+   "tris": 3092,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a08582c521848d50fd7163388027f10df07915a554f7aff70235342eee108deb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -37.56,
+    253.16,
+    30.36
+   ],
+   "bbox_enu_max": [
+    108.73,
+    388.41,
+    58.64
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s35.glb",
+   "path": "root/2/3/17",
+   "bytes": 7824,
+   "tris": 974,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c34bdbde34482437dbfca1868c8e14c0df324370a8cf12aed609c3159a2a4e79",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    109.36,
+    265.11,
+    30.5
+   ],
+   "bbox_enu_max": [
+    259.74,
+    389.04,
+    57.43
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s36.glb",
+   "path": "root/2/3/18",
+   "bytes": 4996,
+   "tris": 472,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "b1a1d883464b1fd3a70931859d4b6f9cbe542ac1d49e593906cc2b6de514491a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    259.85,
+    247.28,
+    29.3
+   ],
+   "bbox_enu_max": [
+    393.33,
+    369.18,
+    48.82
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s37.glb",
+   "path": "root/2/3/19",
+   "bytes": 3024,
+   "tris": 156,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "9f49677ff3302af76e116dc76127798b991fc2a62e5cca5ccaf7634230ce941b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    479.76,
+    251.6,
+    25.5
+   ],
+   "bbox_enu_max": [
+    548.38,
+    340.6,
+    48.99
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s40.glb",
+   "path": "root/2/3/20",
+   "bytes": 3156,
+   "tris": 172,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "8e8a120b3392df831d81ae61bd0a677773e7fff66a79bbf906ba621a4f8fa60e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -614.65,
+    115.01,
+    30.21
+   ],
+   "bbox_enu_max": [
+    -517.18,
+    241.8,
+    50.23
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s41.glb",
+   "path": "root/2/3/21",
+   "bytes": 3648,
+   "tris": 260,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "9f6d1af3bb5568247e93fe55d51a2c14c2dc9032f7fe39ec516e38e28b8cc059",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -479.62,
+    115.78,
+    31.37
+   ],
+   "bbox_enu_max": [
+    -332.83,
+    243.93,
+    53.11
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s42.glb",
+   "path": "root/2/3/22",
+   "bytes": 6524,
+   "tris": 692,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a0fccb76706e44ef9e5fd952c175169e8f6f2f63e3cd8b5a1de9fdf476d1b38e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -325.16,
+    157.04,
+    33.92
+   ],
+   "bbox_enu_max": [
+    -181.3,
+    247.67,
+    57.66
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s43.glb",
+   "path": "root/2/3/23",
+   "bytes": 24528,
+   "tris": 3748,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c637d792ff6fc4b1587ff3f955028131ba6d934630fa73f32985f500fc1e7545",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -184.0,
+    133.27,
+    38.52
+   ],
+   "bbox_enu_max": [
+    -37.6,
+    246.27,
+    66.32
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s44.glb",
+   "path": "root/2/3/24",
+   "bytes": 18616,
+   "tris": 3066,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ca584b78fc5498e6a6d8194c9f9fd1c0d40b7c449a7e3578638553357c24069e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -39.33,
+    110.16,
+    42.02
+   ],
+   "bbox_enu_max": [
+    109.32,
+    250.93,
+    66.24
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s45.glb",
+   "path": "root/2/3/25",
+   "bytes": 3884,
+   "tris": 284,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "0b1e5d3b110d054852693df95f8bf62d3acaa5fa8d149076dcc534d669a7439f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    108.24,
+    119.31,
+    43.01
+   ],
+   "bbox_enu_max": [
+    230.56,
+    229.48,
+    66.95
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s46.glb",
+   "path": "root/2/3/26",
+   "bytes": 16024,
+   "tris": 2304,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "71c43d5cba14427dd467e673b9306b41214e087b463ab2ad88bea8ba7686fb3a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    258.33,
+    110.97,
+    30.49
+   ],
+   "bbox_enu_max": [
+    404.61,
+    250.07,
+    57.8
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s47.glb",
+   "path": "root/2/3/27",
+   "bytes": 10980,
+   "tris": 1344,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a080bf8f66c5587e1c4def4603e0110d094a104930b40109c5caa82ccb72c750",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    400.4,
+    112.94,
+    33.43
+   ],
+   "bbox_enu_max": [
+    550.55,
+    246.32,
+    62.04
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s50.glb",
+   "path": "root/2/3/28",
+   "bytes": 3840,
+   "tris": 300,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c6aa78fc8efd5088f5ccbb8ca38b49e5ea9b97727ba9bbb20b32ffa7693c9ea2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -611.65,
+    -25.12,
+    27.74
+   ],
+   "bbox_enu_max": [
+    -476.67,
+    110.38,
+    42.58
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s51.glb",
+   "path": "root/2/3/29",
+   "bytes": 10368,
+   "tris": 1282,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "521da1a37606ca8617b7c0bbd1c1860e18e15a8223d806c93fec22f2be298a79",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -480.67,
+    -24.17,
+    27.88
+   ],
+   "bbox_enu_max": [
+    -335.28,
+    105.06,
+    51.73
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s52.glb",
+   "path": "root/2/3/30",
+   "bytes": 81380,
+   "tris": 14354,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "465391cfd18e063e297538aef3584557d1b7f17334215ed5e447598d53d47693",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -331.85,
+    -28.38,
+    31.95
+   ],
+   "bbox_enu_max": [
+    -180.41,
+    72.43,
+    78.19
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s53.glb",
+   "path": "root/2/3/31",
+   "bytes": 346168,
+   "tris": 74050,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "a58711f0c5aff4399e9887028947e870341c9bdfa66a7f8880d80b7c2cabcb4e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -190.33,
+    -26.72,
+    39.55
+   ],
+   "bbox_enu_max": [
+    -32.01,
+    105.8,
+    86.42
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s54.glb",
+   "path": "root/2/3/32",
+   "bytes": 477616,
+   "tris": 100000,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "1b49161c545d995ccf778c3dddb72c6acda85e1ae37fa3b9e765d87efee31d0b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -40.29,
+    -27.68,
+    45.73
+   ],
+   "bbox_enu_max": [
+    113.17,
+    115.16,
+    88.02
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s55.glb",
+   "path": "root/2/3/33",
+   "bytes": 143192,
+   "tris": 29310,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "065f693fab0457f4f0ad73b9cafa0ffe9d476181554142872083ae7993a33d10",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    106.37,
+    -26.71,
+    47.68
+   ],
+   "bbox_enu_max": [
+    259.15,
+    113.14,
+    85.19
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s56.glb",
+   "path": "root/2/3/34",
+   "bytes": 5908,
+   "tris": 652,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "0768416b6d4f458c908ab28fa9e0bf8091ab8614ef76810a8839f4d3e5541466",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    256.48,
+    -23.28,
+    40.2
+   ],
+   "bbox_enu_max": [
+    404.37,
+    112.16,
+    74.28
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s57.glb",
+   "path": "root/2/3/35",
+   "bytes": 32932,
+   "tris": 5076,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "4d055b5e3c5a9b8062ec634f8e5703428efd9bc077d33fd576e1078d9a3c4387",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    404.44,
+    -27.35,
+    45.93
+   ],
+   "bbox_enu_max": [
+    554.48,
+    116.38,
+    76.34
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s60.glb",
+   "path": "root/2/3/36",
+   "bytes": 5236,
+   "tris": 502,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a80dda0e79f7e73d73bf0f77110d944825ef93e9e47966b786b5a1a29cbb1c9d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -576.1,
+    -162.79,
+    26.19
+   ],
+   "bbox_enu_max": [
+    -476.46,
+    -23.64,
+    44.42
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s61.glb",
+   "path": "root/2/3/37",
+   "bytes": 3748,
+   "tris": 264,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "939dc4595f1eb507d4afb7fa1a23faa6a16b5f127c1bf9755a2ac763a7788172",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -478.78,
+    -152.69,
+    27.39
+   ],
+   "bbox_enu_max": [
+    -329.73,
+    -28.24,
+    52.96
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s62.glb",
+   "path": "root/2/3/38",
+   "bytes": 104588,
+   "tris": 17982,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "eb5ec166825ce7d6933b2fabef369180f2d6af11cf276170d0d0cf42130d8585",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -332.53,
+    -164.44,
+    37.4
+   ],
+   "bbox_enu_max": [
+    -180.83,
+    -22.43,
+    80.13
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s63.glb",
+   "path": "root/2/3/39",
+   "bytes": 183412,
+   "tris": 37510,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "e239fd95b305fad2d8764b164a137bfc0773bcf44e120b8b057f6eb0ed208757",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -187.69,
+    -166.29,
+    52.82
+   ],
+   "bbox_enu_max": [
+    -33.67,
+    -20.64,
+    90.32
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s64.glb",
+   "path": "root/2/3/40",
+   "bytes": 473524,
+   "tris": 99942,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "b1802077fbb5ca61bbd325be656784718ca350ca2de28ec51c62f5062d0f8230",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -40.96,
+    -166.32,
+    50.05
+   ],
+   "bbox_enu_max": [
+    115.1,
+    -23.5,
+    82.56
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s65.glb",
+   "path": "root/2/3/41",
+   "bytes": 234348,
+   "tris": 48946,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "24a16da4bc59459b90f00d84835cdf95bbe700a81f5cccc7954c618e58b23259",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    104.7,
+    -163.54,
+    47.88
+   ],
+   "bbox_enu_max": [
+    259.53,
+    -22.62,
+    87.49
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s66.glb",
+   "path": "root/2/3/42",
+   "bytes": 24028,
+   "tris": 3760,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "3861a2fb1a69973a2abb0d1ce7f52a73a39f25abc680a075fc0beac653099e8e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    258.67,
+    -162.9,
+    48.83
+   ],
+   "bbox_enu_max": [
+    401.22,
+    -22.96,
+    76.68
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s67.glb",
+   "path": "root/2/3/43",
+   "bytes": 27284,
+   "tris": 4064,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "210d85aed57146cda7e2ab72cb12e18cfe4a1f0431cfeb1be7a6beeefe288ed8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    403.01,
+    -165.11,
+    45.52
+   ],
+   "bbox_enu_max": [
+    552.09,
+    -24.36,
+    73.53
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s70.glb",
+   "path": "root/2/3/44",
+   "bytes": 3044,
+   "tris": 152,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "933934ce9aca75a5ec87658c5e29660064c6bb61fc32baf87a90f6f3f2e32f8c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -606.8,
+    -284.05,
+    25.24
+   ],
+   "bbox_enu_max": [
+    -476.96,
+    -180.09,
+    43.86
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s71.glb",
+   "path": "root/2/3/45",
+   "bytes": 4648,
+   "tris": 420,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "bf82cd0471a882a18dadafd7d53dd83f7a5b47e95c7e47228f8c750da1d71ea2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -475.67,
+    -297.72,
+    27.99
+   ],
+   "bbox_enu_max": [
+    -364.12,
+    -195.56,
+    48.11
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s72.glb",
+   "path": "root/2/3/46",
+   "bytes": 18924,
+   "tris": 3424,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "8cadc346a8fbeb60334999fde6420a61cb679b58ef016cc2ef9443436323780a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -234.03,
+    -302.64,
+    35.55
+   ],
+   "bbox_enu_max": [
+    -183.78,
+    -164.22,
+    57.63
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s73.glb",
+   "path": "root/2/3/47",
+   "bytes": 183316,
+   "tris": 38612,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "7d44465a5aa74c54937f202fbee74ef902a8540fc81ae356d93e579eac6fbdbe",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -187.52,
+    -301.96,
+    37.92
+   ],
+   "bbox_enu_max": [
+    -34.0,
+    -159.07,
+    72.49
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s74.glb",
+   "path": "root/2/3/48",
+   "bytes": 256980,
+   "tris": 53516,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ff5884911e3983eba0244d4508415bff65136d0cb3b718461f1b880e3851b2a0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -41.63,
+    -304.38,
+    41.06
+   ],
+   "bbox_enu_max": [
+    113.94,
+    -156.99,
+    73.93
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s75.glb",
+   "path": "root/2/3/49",
+   "bytes": 212036,
+   "tris": 44686,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "6d61082f1fe9d692ae4749f9794314b960ac435a32a754ebb904e78fb0edc0d6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    106.9,
+    -304.03,
+    47.84
+   ],
+   "bbox_enu_max": [
+    257.55,
+    -193.55,
+    76.63
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s76.glb",
+   "path": "root/2/3/50",
+   "bytes": 23508,
+   "tris": 4400,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "bea883be65e09fc435af78989b9b0d157d8a85ac5963c99f7075e274024102ad",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    281.77,
+    -295.46,
+    48.79
+   ],
+   "bbox_enu_max": [
+    396.67,
+    -161.64,
+    75.37
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L2/r1c1_s77.glb",
+   "path": "root/2/3/51",
+   "bytes": 36256,
+   "tris": 5336,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "0d145f451aebd2d3fb5cc157525bb042493ed48008334e14d443ab464d105e73",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    401.31,
+    -302.41,
+    49.24
+   ],
+   "bbox_enu_max": [
+    552.22,
+    -162.13,
+    80.8
+   ],
+   "parent": "forest/L1/r1c1.glb"
+  },
+  {
+   "uri": "forest/L1/r1c2.glb",
+   "path": "root/2/4",
+   "bytes": 135640,
+   "tris": 27338,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "504d28c59008f236898f9367786fb192cb93564550fbb2516688e78d411296b2",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    546.53,
+    -302.61,
+    23.3
+   ],
+   "bbox_enu_max": [
+    1041.95,
+    400.84,
+    75.51
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r1c2_s00.glb",
+   "path": "root/2/4/0",
+   "bytes": 2968,
+   "tris": 144,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "30207c2f32d993cbb479a50afe19e39e94266f2044a3d32bd191e99361a35888",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    550.02,
+    265.47,
+    26.07
+   ],
+   "bbox_enu_max": [
+    668.98,
+    400.03,
+    47.73
+   ],
+   "parent": "forest/L1/r1c2.glb"
+  },
+  {
+   "uri": "forest/L2/r1c2_s10.glb",
+   "path": "root/2/4/1",
+   "bytes": 76508,
+   "tris": 12980,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "585301e9b6aa76c99d54c0b95af82f9c233e3fbebc9168c5e689cb3dfdc1660b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r1c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    546.99,
+    -301.83,
+    26.2
+   ],
+   "bbox_enu_max": [
+    1043.01,
+    246.81,
+    76.4
+   ],
+   "parent": "forest/L1/r1c2.glb"
+  },
+  {
+   "uri": "forest/L1/r2c0.glb",
+   "path": "root/2/5",
+   "bytes": 22744,
+   "tris": 4090,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "88f8cacd0b359cd01779d8248623b05c7d2001d7321fb70e82a478c25b85422e",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1565.04,
+    -1318.2,
+    24.62
+   ],
+   "bbox_enu_max": [
+    -623.65,
+    -315.62,
+    70.96
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r2c0_s00.glb",
+   "path": "root/2/5/0",
+   "bytes": 3596,
+   "tris": 204,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "2908336637d8231d45e5badda4ef688a01946ab7d715017749db69d7b9cafb9a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1564.11,
+    -492.27,
+    51.96
+   ],
+   "bbox_enu_max": [
+    -1439.01,
+    -459.6,
+    71.13
+   ],
+   "parent": "forest/L1/r2c0.glb"
+  },
+  {
+   "uri": "forest/L2/r2c0_s01.glb",
+   "path": "root/2/5/1",
+   "bytes": 9124,
+   "tris": 1176,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "b3374db7f244402ad56719a1e6fd90e7fc8204857582a556c3bbcad7db5ba40e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -767.91,
+    -732.42,
+    24.77
+   ],
+   "bbox_enu_max": [
+    -623.53,
+    -315.59,
+    47.73
+   ],
+   "parent": "forest/L1/r2c0.glb"
+  },
+  {
+   "uri": "forest/L2/r2c0_s11.glb",
+   "path": "root/2/5/2",
+   "bytes": 5884,
+   "tris": 630,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a50b6ff16603dd39d3a948e5108683c1b00d65587724159cd45d141af0a2f871",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -715.79,
+    -1318.51,
+    31.57
+   ],
+   "bbox_enu_max": [
+    -624.77,
+    -897.92,
+    51.88
+   ],
+   "parent": "forest/L1/r2c0.glb"
+  },
+  {
+   "uri": "forest/L1/r2c1.glb",
+   "path": "root/2/6",
+   "bytes": 694892,
+   "tris": 153654,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "9b40c83789579d0c052fbd5cfe837a9e44b5750f8f42e064221f48d2c3a81bae",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -626.22,
+    -1402.41,
+    24.83
+   ],
+   "bbox_enu_max": [
+    552.35,
+    -296.16,
+    133.86
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r2c1_s00.glb",
+   "path": "root/2/6/0",
+   "bytes": 17064,
+   "tris": 2526,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "419b515d6451383ada44a1106de50f9288a5e163db07707ff3ed45634644c02d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -623.94,
+    -574.72,
+    25.24
+   ],
+   "bbox_enu_max": [
+    -329.52,
+    -301.66,
+    55.02
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s01.glb",
+   "path": "root/2/6/1",
+   "bytes": 112392,
+   "tris": 23344,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "197a94418bbbee599e794bf2ed7d54128f9a2d11fa8eafb915e3989e0ef3ca73",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -330.71,
+    -574.45,
+    29.9
+   ],
+   "bbox_enu_max": [
+    -34.46,
+    -298.61,
+    59.64
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s02.glb",
+   "path": "root/2/6/2",
+   "bytes": 276428,
+   "tris": 60992,
+   "prims": 3,
+   "materials": 3,
+   "images": 0,
+   "sha256": "53510882a21aabebb663a4bf6f9f34f28f04f95e06b27b1e81cb6609387ae79f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -38.74,
+    -576.74,
+    35.49
+   ],
+   "bbox_enu_max": [
+    259.3,
+    -295.35,
+    106.84
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s03.glb",
+   "path": "root/2/6/3",
+   "bytes": 71764,
+   "tris": 11544,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ae12021f8e57891f8f5029b868d03d4d7a23c8f43a9b10fc8b23b4ddb8ef9f6a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    255.28,
+    -577.96,
+    56.84
+   ],
+   "bbox_enu_max": [
+    551.72,
+    -297.73,
+    124.35
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s10.glb",
+   "path": "root/2/6/4",
+   "bytes": 29888,
+   "tris": 4742,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "f80c80f0de70938d5ad7363c73638a07a6d77825a3c25d300d8c60d46ed1ca92",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -626.47,
+    -853.16,
+    24.98
+   ],
+   "bbox_enu_max": [
+    -332.44,
+    -573.72,
+    52.79
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s11.glb",
+   "path": "root/2/6/5",
+   "bytes": 45372,
+   "tris": 9050,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "b17f9773ce7f60a41c0c2afadb1fc4ce531f2a89fa2cc883b90d66a16f52ba13",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -327.48,
+    -849.77,
+    29.26
+   ],
+   "bbox_enu_max": [
+    -34.6,
+    -586.06,
+    62.82
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s12.glb",
+   "path": "root/2/6/6",
+   "bytes": 225388,
+   "tris": 48538,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a776850798e0b4d94e22d088eed4880868e070fd55156bee7cbb6883f97b7704",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -38.18,
+    -852.88,
+    41.41
+   ],
+   "bbox_enu_max": [
+    259.77,
+    -571.25,
+    126.07
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s13.glb",
+   "path": "root/2/6/7",
+   "bytes": 102780,
+   "tris": 16576,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "bfc509ec8060af95806a747cd2ab62ec04361e035a859ded12470b5e988b702c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    253.72,
+    -851.54,
+    58.06
+   ],
+   "bbox_enu_max": [
+    552.48,
+    -571.88,
+    136.58
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s20.glb",
+   "path": "root/2/6/8",
+   "bytes": 11368,
+   "tris": 1520,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "8491b729af5d42577052e773dbd79c22903b905f0ab7298701e457a15546d540",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -618.81,
+    -1112.43,
+    26.44
+   ],
+   "bbox_enu_max": [
+    -351.88,
+    -848.3,
+    55.44
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s21.glb",
+   "path": "root/2/6/9",
+   "bytes": 7728,
+   "tris": 1160,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "44667275ba4196ef31d67f2726ffc5c9419d094828e88417604a028a78f9c3e6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -334.32,
+    -1082.22,
+    27.8
+   ],
+   "bbox_enu_max": [
+    -44.31,
+    -852.52,
+    58.38
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s22.glb",
+   "path": "root/2/6/10",
+   "bytes": 16788,
+   "tris": 3082,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "6dd71a941389f1710aee5aa6f1faa1d38cf39e77a3834c07f76273d516a027d8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -15.7,
+    -954.14,
+    42.06
+   ],
+   "bbox_enu_max": [
+    254.89,
+    -850.49,
+    70.14
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s23.glb",
+   "path": "root/2/6/11",
+   "bytes": 4872,
+   "tris": 412,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "d96d617047036f936a33bb7d5c5849fa9661d36542b404ca9405daff694ddfeb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    254.08,
+    -1058.71,
+    38.41
+   ],
+   "bbox_enu_max": [
+    515.33,
+    -851.67,
+    72.72
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s30.glb",
+   "path": "root/2/6/12",
+   "bytes": 5820,
+   "tris": 594,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "0d274d5db82f6e2b7545293ae905d6968dfc2de3060b671dd3a58d2862c26bd5",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -460.74,
+    -1401.74,
+    35.08
+   ],
+   "bbox_enu_max": [
+    -330.69,
+    -1286.76,
+    63.55
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s31.glb",
+   "path": "root/2/6/13",
+   "bytes": 7300,
+   "tris": 784,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "5c464169633cfe1a7afa6c4c8e35ae2c925e2647a950ffeda5f27025ae46bfa3",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -334.07,
+    -1401.21,
+    37.15
+   ],
+   "bbox_enu_max": [
+    -69.72,
+    -1159.07,
+    59.9
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s32.glb",
+   "path": "root/2/6/14",
+   "bytes": 3028,
+   "tris": 142,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "9c6078dcea2033a7e5bedb065791ea14d65fe37f448236b72e49a4c3bb60622b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    62.61,
+    -1362.83,
+    30.7
+   ],
+   "bbox_enu_max": [
+    256.4,
+    -1136.97,
+    53.76
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L2/r2c1_s33.glb",
+   "path": "root/2/6/15",
+   "bytes": 2600,
+   "tris": 88,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "f79c7176710783afe2b2a8f98562447f25d5b7d3c7e88a1ec73fe20389b0d79b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    270.12,
+    -1394.15,
+    32.87
+   ],
+   "bbox_enu_max": [
+    434.11,
+    -1364.77,
+    44.47
+   ],
+   "parent": "forest/L1/r2c1.glb"
+  },
+  {
+   "uri": "forest/L1/r2c2.glb",
+   "path": "root/2/7",
+   "bytes": 214508,
+   "tris": 43538,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "9d67b809080411bffa3c7451aee1a7dcc2c8ab6b94d93dc1bb72203ffd36c9f6",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    546.9,
+    -1206.42,
+    27.06
+   ],
+   "bbox_enu_max": [
+    1277.91,
+    -297.39,
+    136.53
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r2c2_s00.glb",
+   "path": "root/2/7/0",
+   "bytes": 115184,
+   "tris": 19024,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "df28268821d19bdc6219be8904b1a5ea0d080c4ee631e7856b8b298d5c49e552",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    547.35,
+    -810.86,
+    30.33
+   ],
+   "bbox_enu_max": [
+    1141.64,
+    -297.24,
+    138.37
+   ],
+   "parent": "forest/L1/r2c2.glb"
+  },
+  {
+   "uri": "forest/L2/r2c2_s01.glb",
+   "path": "root/2/7/1",
+   "bytes": 9892,
+   "tris": 1216,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a7650c89111fe46d5d2080f26adba40a61ab2daa450ddbdfa5393db932fda9c0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1140.57,
+    -635.44,
+    29.43
+   ],
+   "bbox_enu_max": [
+    1277.91,
+    -362.75,
+    79.98
+   ],
+   "parent": "forest/L1/r2c2.glb"
+  },
+  {
+   "uri": "forest/L2/r2c2_s10.glb",
+   "path": "root/2/7/2",
+   "bytes": 4752,
+   "tris": 456,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "a2ec876a5cf3f52461a78ed41f9b03bcdbec2b1e477bcb1ce610d4f3ba85c9f0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    589.05,
+    -1206.64,
+    28.9
+   ],
+   "bbox_enu_max": [
+    1086.73,
+    -871.78,
+    65.37
+   ],
+   "parent": "forest/L1/r2c2.glb"
+  },
+  {
+   "uri": "forest/L1/r2c3.glb",
+   "path": "root/2/8",
+   "bytes": 120112,
+   "tris": 23902,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c5fc74047e9d65a53417e096b6ec243ec2be1becb0dd94607e5b471abeb57495",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1817.22,
+    -1385.22,
+    20.61
+   ],
+   "bbox_enu_max": [
+    2901.61,
+    -376.0,
+    83.62
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r2c3_s00.glb",
+   "path": "root/2/8/0",
+   "bytes": 22584,
+   "tris": 3140,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "158e43f6f5ca495f18fa35a32da122c1c3f9a05573a813bb7be7b56bf417e34f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1918.94,
+    -600.63,
+    23.99
+   ],
+   "bbox_enu_max": [
+    2314.46,
+    -400.99,
+    72.08
+   ],
+   "parent": "forest/L1/r2c3.glb"
+  },
+  {
+   "uri": "forest/L2/r2c3_s01.glb",
+   "path": "root/2/8/1",
+   "bytes": 32884,
+   "tris": 4912,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "5bcc1e1e2e82ab347dba1458e7aaa7722e5c154cebda854682b43365b9b6c4ab",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2310.55,
+    -635.88,
+    26.18
+   ],
+   "bbox_enu_max": [
+    2901.7,
+    -376.18,
+    84.07
+   ],
+   "parent": "forest/L1/r2c3.glb"
+  },
+  {
+   "uri": "forest/L2/r2c3_s10.glb",
+   "path": "root/2/8/2",
+   "bytes": 10612,
+   "tris": 1342,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "4a826fdb886d963610fac07aba9b20487bd38a462af1a8592f44f0e3998c6d3f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1817.59,
+    -1384.92,
+    20.76
+   ],
+   "bbox_enu_max": [
+    2316.48,
+    -1083.23,
+    51.63
+   ],
+   "parent": "forest/L1/r2c3.glb"
+  },
+  {
+   "uri": "forest/L2/r2c3_s11.glb",
+   "path": "root/2/8/3",
+   "bytes": 13728,
+   "tris": 1866,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "92ffd1a647ce587e2f9916bb6e8b93c598566bba95619ee3654c4c99d789d91c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2314.39,
+    -1297.37,
+    22.91
+   ],
+   "bbox_enu_max": [
+    2502.49,
+    -1060.48,
+    58.85
+   ],
+   "parent": "forest/L1/r2c3.glb"
+  },
+  {
+   "uri": "forest/L1/r3c0.glb",
+   "path": "root/2/9",
+   "bytes": 5240,
+   "tris": 502,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c46045aa8c0fbcd63110cfeb152301f6f2cf7fd74e56bc1df1c3cedac3f51a63",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -767.32,
+    -1974.24,
+    50.11
+   ],
+   "bbox_enu_max": [
+    -698.39,
+    -1902.42,
+    73.35
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r3c0_s01.glb",
+   "path": "root/2/9/0",
+   "bytes": 3324,
+   "tris": 134,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "d034b526beb8b3906ec308f44d4c49b884a805a65d9f8653eb03255fca4d8636",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -744.7,
+    -1949.94,
+    52.87
+   ],
+   "bbox_enu_max": [
+    -698.21,
+    -1902.39,
+    76.57
+   ],
+   "parent": "forest/L1/r3c0.glb"
+  },
+  {
+   "uri": "forest/L2/r3c0_s11.glb",
+   "path": "root/2/9/1",
+   "bytes": 2784,
+   "tris": 104,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "7a0be41832c10a4937f6d960d4f3c8a9dda4b0c07c7c560afb78e1d90d4f33a3",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -767.56,
+    -1974.34,
+    50.26
+   ],
+   "bbox_enu_max": [
+    -724.19,
+    -1952.08,
+    67.36
+   ],
+   "parent": "forest/L1/r3c0.glb"
+  },
+  {
+   "uri": "forest/L1/r3c1.glb",
+   "path": "root/2/10",
+   "bytes": 73580,
+   "tris": 14278,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "b051a4f5d34f971698e209a10159e619a07850d6cc72214fbd2fa2c3107c2130",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -565.35,
+    -2499.85,
+    27.58
+   ],
+   "bbox_enu_max": [
+    550.55,
+    -1396.58,
+    79.59
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r3c1_s00.glb",
+   "path": "root/2/10/0",
+   "bytes": 11972,
+   "tris": 1592,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ab19f47292d5a9629767eb2cfad53bc6f1c9b820c0541e2af13b3634a4ba7f3a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -519.86,
+    -1951.92,
+    32.75
+   ],
+   "bbox_enu_max": [
+    -79.61,
+    -1397.16,
+    69.21
+   ],
+   "parent": "forest/L1/r3c1.glb"
+  },
+  {
+   "uri": "forest/L2/r3c1_s01.glb",
+   "path": "root/2/10/1",
+   "bytes": 12020,
+   "tris": 1666,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "ef70e381363063fc877ed3eadf88b0e86e8e219b5a020af2b915ab6001696608",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    94.26,
+    -1940.86,
+    27.73
+   ],
+   "bbox_enu_max": [
+    550.73,
+    -1397.44,
+    54.79
+   ],
+   "parent": "forest/L1/r3c1.glb"
+  },
+  {
+   "uri": "forest/L2/r3c1_s10.glb",
+   "path": "root/2/10/2",
+   "bytes": 14784,
+   "tris": 2102,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "be8374fbd9c3dd6d850615aba108429e6af6bc8057b08009ed5ae96fa8f22172",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -565.68,
+    -2499.93,
+    32.39
+   ],
+   "bbox_enu_max": [
+    -47.44,
+    -1950.57,
+    80.04
+   ],
+   "parent": "forest/L1/r3c1.glb"
+  },
+  {
+   "uri": "forest/L2/r3c1_s11.glb",
+   "path": "root/2/10/3",
+   "bytes": 10288,
+   "tris": 1254,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "0da1c137ae87f2fb554907a4d7ad40b64864eb6ddb86c027c6b126c5d1610f8f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -40.22,
+    -2467.22,
+    28.58
+   ],
+   "bbox_enu_max": [
+    512.73,
+    -1948.17,
+    78.4
+   ],
+   "parent": "forest/L1/r3c1.glb"
+  },
+  {
+   "uri": "forest/L1/r3c2.glb",
+   "path": "root/2/11",
+   "bytes": 29984,
+   "tris": 5636,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "13511cc3f374243c89d951c82492c0db300854ef6fa58c04090f32c0126da307",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    546.95,
+    -2482.83,
+    20.58
+   ],
+   "bbox_enu_max": [
+    1703.2,
+    -1398.55,
+    51.17
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r3c2_s00.glb",
+   "path": "root/2/11/0",
+   "bytes": 11468,
+   "tris": 1536,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "8f1a105ccb0992fef706ea68d5627d5ebc3f38a643605ddbddf356b5823826d8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    547.16,
+    -1877.06,
+    27.34
+   ],
+   "bbox_enu_max": [
+    953.22,
+    -1398.76,
+    53.77
+   ],
+   "parent": "forest/L1/r3c2.glb"
+  },
+  {
+   "uri": "forest/L2/r3c2_s01.glb",
+   "path": "root/2/11/1",
+   "bytes": 3324,
+   "tris": 198,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "89abbbc5b1841470ba87b202502c2e9a9d73b2f46107e808a1fd8b35a582198b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1231.61,
+    -1951.29,
+    21.3
+   ],
+   "bbox_enu_max": [
+    1702.65,
+    -1893.49,
+    41.42
+   ],
+   "parent": "forest/L1/r3c2.glb"
+  },
+  {
+   "uri": "forest/L2/r3c2_s10.glb",
+   "path": "root/2/11/2",
+   "bytes": 3408,
+   "tris": 218,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "27de136d4ba752b781bea3d6cbe9a657286fd61fe3a605f46dd5459546316b14",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    678.13,
+    -2482.92,
+    20.73
+   ],
+   "bbox_enu_max": [
+    1126.25,
+    -1980.32,
+    46.28
+   ],
+   "parent": "forest/L1/r3c2.glb"
+  },
+  {
+   "uri": "forest/L2/r3c2_s11.glb",
+   "path": "root/2/11/3",
+   "bytes": 6656,
+   "tris": 708,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "184c35f19c5bc90311ad0e9493d32e52a57febc99c7836a33b82e3c9e4bdc51e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1140.1,
+    -2191.97,
+    20.95
+   ],
+   "bbox_enu_max": [
+    1581.62,
+    -1947.32,
+    50.65
+   ],
+   "parent": "forest/L1/r3c2.glb"
+  },
+  {
+   "uri": "forest/L1/r3c3.glb",
+   "path": "root/2/12",
+   "bytes": 104704,
+   "tris": 20292,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "f124170508878fe3e2ec25bbf0f7c019417dd08a02ee8a853cd27a0d7ebee0c7",
+   "geometricError": 0.65,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L1",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1726.57,
+    -2502.7,
+    19.57
+   ],
+   "bbox_enu_max": [
+    2903.78,
+    -1449.52,
+    146.64
+   ],
+   "parent": "forest/root"
+  },
+  {
+   "uri": "forest/L2/r3c3_s00.glb",
+   "path": "root/2/12/0",
+   "bytes": 3312,
+   "tris": 194,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "cdebbf13e4a631e50fde76e5b4c5fb9cd6f6622edf5cd74853d3032b3310d633",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1727.0,
+    -1952.08,
+    21.32
+   ],
+   "bbox_enu_max": [
+    2312.07,
+    -1462.19,
+    61.82
+   ],
+   "parent": "forest/L1/r3c3.glb"
+  },
+  {
+   "uri": "forest/L2/r3c3_s01.glb",
+   "path": "root/2/12/1",
+   "bytes": 55892,
+   "tris": 8706,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "38a14a54c77a6415c2c423d6e7543e2818a047c9a78a9f953b2cc9032fba2c04",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2313.47,
+    -1826.23,
+    36.27
+   ],
+   "bbox_enu_max": [
+    2903.58,
+    -1449.88,
+    148.19
+   ],
+   "parent": "forest/L1/r3c3.glb"
+  },
+  {
+   "uri": "forest/L2/r3c3_s10.glb",
+   "path": "root/2/12/2",
+   "bytes": 4624,
+   "tris": 392,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "c9e89417fa975039da1c3fa1719da29db95f0b74209a592ca1f548a126c69091",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1751.42,
+    -2317.64,
+    19.72
+   ],
+   "bbox_enu_max": [
+    2231.81,
+    -1956.06,
+    43.88
+   ],
+   "parent": "forest/L1/r3c3.glb"
+  },
+  {
+   "uri": "forest/L2/r3c3_s11.glb",
+   "path": "root/2/12/3",
+   "bytes": 4756,
+   "tris": 346,
+   "prims": 2,
+   "materials": 2,
+   "images": 0,
+   "sha256": "cae275fcc99bc16009f991d105300efff7688e5eb30d3d8a85078362e68c4dc6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "forest",
+   "lod": "L2",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    2495.75,
+    -2502.85,
+    20.56
+   ],
+   "bbox_enu_max": [
+    2586.66,
+    -2393.68,
+    42.07
+   ],
+   "parent": "forest/L1/r3c3.glb"
+  },
+  {
+   "uri": "traffic/L1/r0c0.glb",
+   "path": "root/3/0",
+   "bytes": 44748,
+   "tris": 17467,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "0eaf6f0ee97f275b5182075ee8fce2b06c73388ae7b01ad28dec5af71f758416",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r0c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1779.19,
+    796.69,
+    13.85
+   ],
+   "bbox_enu_max": [
+    -616.79,
+    1982.34,
+    36.32
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r0c1.glb",
+   "path": "root/3/1",
+   "bytes": 16804,
+   "tris": 4878,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "9c1f62e8eb7092e84230d52ddf6f4f56e27167a8d9b8135e64ae8066790b8cd8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r0c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -631.98,
+    1044.93,
+    14.13
+   ],
+   "bbox_enu_max": [
+    551.73,
+    1981.47,
+    40.8
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r0c2.glb",
+   "path": "root/3/2",
+   "bytes": 3744,
+   "tris": 687,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "a2b485466be8158e03116e9dc9f8f66302d641cf58714b132f8df822fc421774",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r0c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    547.28,
+    1492.92,
+    20.85
+   ],
+   "bbox_enu_max": [
+    1003.89,
+    1979.19,
+    38.65
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r1c0.glb",
+   "path": "root/3/3",
+   "bytes": 100364,
+   "tris": 36191,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "99d2e558ea138ac641b8b1efd014b9d59f1ae10205f124a262a6c107eec8a3f9",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r1c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1779.25,
+    -305.81,
+    13.88
+   ],
+   "bbox_enu_max": [
+    -786.89,
+    802.66,
+    43.57
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r2c0.glb",
+   "path": "root/3/4",
+   "bytes": 218340,
+   "tris": 83153,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "51d4c24b400df451d5d1c8e56fa8a7888396ef6c45cd42f348a80d21026998fb",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r2c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1777.74,
+    -1405.2,
+    20.81
+   ],
+   "bbox_enu_max": [
+    -622.24,
+    -295.5,
+    66.17
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r2c1.glb",
+   "path": "root/3/5",
+   "bytes": 111044,
+   "tris": 36608,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "16520a38348283a77e33932c1f6cfb652cc0bf347b3ca7901526b0b1a04103c2",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r2c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -626.81,
+    -1402.41,
+    19.62
+   ],
+   "bbox_enu_max": [
+    553.45,
+    -396.25,
+    75.45
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r2c2.glb",
+   "path": "root/3/6",
+   "bytes": 45820,
+   "tris": 15992,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "daf54108b888a4a185504f92e0c838028cc9e9d611700eb0635e5b9d0cf64215",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r2c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    547.55,
+    -1404.17,
+    20.9
+   ],
+   "bbox_enu_max": [
+    1725.12,
+    -310.91,
+    73.21
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r2c3.glb",
+   "path": "root/3/7",
+   "bytes": 32220,
+   "tris": 11326,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "4373e4e3a1fb3cdd98e15bc13b32bd6327742f58a01a83bb0edef581490875dd",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r2c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1723.5,
+    -1404.68,
+    19.97
+   ],
+   "bbox_enu_max": [
+    3012.11,
+    -362.28,
+    48.73
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r3c0.glb",
+   "path": "root/3/8",
+   "bytes": 121620,
+   "tris": 46353,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "43e29ce691f333d442c9bafd3e80c183df21968e0db2baf35b34420aa44cff5e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r3c0",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1778.96,
+    -2574.49,
+    22.68
+   ],
+   "bbox_enu_max": [
+    -620.52,
+    -1394.1,
+    60.46
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r3c1.glb",
+   "path": "root/3/9",
+   "bytes": 111500,
+   "tris": 38503,
+   "prims": 2,
+   "materials": 1,
+   "images": 0,
+   "sha256": "d5be71a12c92ffe2dd2274c4529eebdc51b3873526643ac33edc9d8965038a32",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r3c1",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -629.48,
+    -2571.69,
+    26.61
+   ],
+   "bbox_enu_max": [
+    555.13,
+    -1396.76,
+    62.52
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r3c2.glb",
+   "path": "root/3/10",
+   "bytes": 52100,
+   "tris": 20308,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "7bff263a3cc7c4ea643d8dbfd2f735db362df5aeaab594d510887167ee11477a",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r3c2",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    544.19,
+    -2576.63,
+    21.68
+   ],
+   "bbox_enu_max": [
+    1724.56,
+    -1395.38,
+    44.98
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "traffic/L1/r3c3.glb",
+   "path": "root/3/11",
+   "bytes": 21340,
+   "tris": 7226,
+   "prims": 1,
+   "materials": 1,
+   "images": 0,
+   "sha256": "ac3a24080331db1c5aa0d645292f0b1405dce2a42c7eda8675069f8623f3b4f4",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "traffic",
+   "lod": "L1",
+   "cell": "r3c3",
+   "hero": null,
+   "kind": null,
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    1723.54,
+    -2571.1,
+    20.11
+   ],
+   "bbox_enu_max": [
+    3010.09,
+    -1395.09,
+    124.18
+   ],
+   "parent": "traffic/root"
+  },
+  {
+   "uri": "heroes/old_library/model_L0.glb",
+   "path": "root/4",
+   "bytes": 227604,
+   "tris": 63818,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "443a66e1017af0a81c001acd59ef7bb72baad08e92c9a74c772c498c8eb946b3",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "old_library",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -25.2,
+    -25.88,
+    0.0
+   ],
+   "bbox_enu_max": [
+    25.2,
+    19.2,
+    33.83
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/old_library/model_L1.glb",
+   "path": "root/4/0",
+   "bytes": 227604,
+   "tris": 63818,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "443a66e1017af0a81c001acd59ef7bb72baad08e92c9a74c772c498c8eb946b3",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "old_library",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -25.2,
+    -25.88,
+    0.0
+   ],
+   "bbox_enu_max": [
+    25.2,
+    19.2,
+    33.83
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/old_library/model_L2.glb",
+   "path": "root/4/0/0",
+   "bytes": 227604,
+   "tris": 63818,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "443a66e1017af0a81c001acd59ef7bb72baad08e92c9a74c772c498c8eb946b3",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "old_library",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -25.2,
+    -25.88,
+    0.0
+   ],
+   "bbox_enu_max": [
+    25.2,
+    19.2,
+    33.83
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/old_dorm/model_L0.glb",
+   "path": "root/5",
+   "bytes": 217800,
+   "tris": 81932,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "d6433182551436b8b4a505853598b5a9d5a8837372146ba6b36175e615d403e9",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "old_dorm",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -99.4,
+    -13.55,
+    0.0
+   ],
+   "bbox_enu_max": [
+    99.4,
+    11.4,
+    24.83
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/old_dorm/model_L1.glb",
+   "path": "root/5/0",
+   "bytes": 217800,
+   "tris": 81932,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "d6433182551436b8b4a505853598b5a9d5a8837372146ba6b36175e615d403e9",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "old_dorm",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -99.4,
+    -13.55,
+    0.0
+   ],
+   "bbox_enu_max": [
+    99.4,
+    11.4,
+    24.83
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/old_dorm/model_L2.glb",
+   "path": "root/5/0/0",
+   "bytes": 217800,
+   "tris": 81932,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "d6433182551436b8b4a505853598b5a9d5a8837372146ba6b36175e615d403e9",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "old_dorm",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -99.4,
+    -13.55,
+    0.0
+   ],
+   "bbox_enu_max": [
+    99.4,
+    11.4,
+    24.83
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/wenxueyuan/model_L0.glb",
+   "path": "root/6",
+   "bytes": 139100,
+   "tris": 41920,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "45a02cf6eb2780070b0476c1f5151ec08f96c27e9cb15cd44a309b389bc38a5c",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "wenxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -19.59,
+    -18.57,
+    0.0
+   ],
+   "bbox_enu_max": [
+    19.59,
+    17.99,
+    21.7
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/wenxueyuan/model_L1.glb",
+   "path": "root/6/0",
+   "bytes": 139100,
+   "tris": 41920,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "45a02cf6eb2780070b0476c1f5151ec08f96c27e9cb15cd44a309b389bc38a5c",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "wenxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -19.59,
+    -18.57,
+    0.0
+   ],
+   "bbox_enu_max": [
+    19.59,
+    17.99,
+    21.7
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/wenxueyuan/model_L2.glb",
+   "path": "root/6/0/0",
+   "bytes": 139100,
+   "tris": 41920,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "45a02cf6eb2780070b0476c1f5151ec08f96c27e9cb15cd44a309b389bc38a5c",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "wenxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -19.59,
+    -18.57,
+    0.0
+   ],
+   "bbox_enu_max": [
+    19.59,
+    17.99,
+    21.7
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/faxueyuan/model_L0.glb",
+   "path": "root/7",
+   "bytes": 118452,
+   "tris": 31298,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "28911c04d52aff0d1dca68eb714e68236e113d24686117d42d7d3dc23c1ea9b8",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "faxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -18.69,
+    -19.14,
+    0.0
+   ],
+   "bbox_enu_max": [
+    18.69,
+    17.7,
+    21.68
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/faxueyuan/model_L1.glb",
+   "path": "root/7/0",
+   "bytes": 118452,
+   "tris": 31298,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "28911c04d52aff0d1dca68eb714e68236e113d24686117d42d7d3dc23c1ea9b8",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "faxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -18.69,
+    -19.14,
+    0.0
+   ],
+   "bbox_enu_max": [
+    18.69,
+    17.7,
+    21.68
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/faxueyuan/model_L2.glb",
+   "path": "root/7/0/0",
+   "bytes": 118452,
+   "tris": 31298,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "28911c04d52aff0d1dca68eb714e68236e113d24686117d42d7d3dc23c1ea9b8",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "faxueyuan",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -18.69,
+    -19.14,
+    0.0
+   ],
+   "bbox_enu_max": [
+    18.69,
+    17.7,
+    21.68
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/admin_building/model_L0.glb",
+   "path": "root/8",
+   "bytes": 211476,
+   "tris": 69026,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "accbd8f790433e054e1fa5512a0db97a3e13fe77eb5f7b48f40c18d5e4bd2588",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "admin_building",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -46.1,
+    -34.02,
+    0.0
+   ],
+   "bbox_enu_max": [
+    46.1,
+    25.5,
+    34.38
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/admin_building/model_L1.glb",
+   "path": "root/8/0",
+   "bytes": 211476,
+   "tris": 69026,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "accbd8f790433e054e1fa5512a0db97a3e13fe77eb5f7b48f40c18d5e4bd2588",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "admin_building",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -46.1,
+    -34.02,
+    0.0
+   ],
+   "bbox_enu_max": [
+    46.1,
+    25.5,
+    34.38
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/admin_building/model_L2.glb",
+   "path": "root/8/0/0",
+   "bytes": 211476,
+   "tris": 69026,
+   "prims": 25,
+   "materials": 25,
+   "images": 0,
+   "sha256": "accbd8f790433e054e1fa5512a0db97a3e13fe77eb5f7b48f40c18d5e4bd2588",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "admin_building",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -46.1,
+    -34.02,
+    0.0
+   ],
+   "bbox_enu_max": [
+    46.1,
+    25.5,
+    34.38
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/songqing_gym/model_L0.glb",
+   "path": "root/9",
+   "bytes": 234948,
+   "tris": 62844,
+   "prims": 21,
+   "materials": 17,
+   "images": 0,
+   "sha256": "392f07e88b07481c69c9fc78061428d4dc864cb82d974ca8eafea5f8b632e035",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "songqing_gym",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -23.66,
+    -15.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    23.66,
+    15.6,
+    18.95
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/songqing_gym/model_L1.glb",
+   "path": "root/9/0",
+   "bytes": 234948,
+   "tris": 62844,
+   "prims": 21,
+   "materials": 17,
+   "images": 0,
+   "sha256": "392f07e88b07481c69c9fc78061428d4dc864cb82d974ca8eafea5f8b632e035",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "songqing_gym",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -23.66,
+    -15.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    23.66,
+    15.6,
+    18.95
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/songqing_gym/model_L2.glb",
+   "path": "root/9/0/0",
+   "bytes": 234948,
+   "tris": 62844,
+   "prims": 21,
+   "materials": 17,
+   "images": 0,
+   "sha256": "392f07e88b07481c69c9fc78061428d4dc864cb82d974ca8eafea5f8b632e035",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "songqing_gym",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -23.66,
+    -15.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    23.66,
+    15.6,
+    18.95
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/wanlin_museum/model_L0.glb",
+   "path": "root/10",
+   "bytes": 330292,
+   "tris": 47706,
+   "prims": 23,
+   "materials": 20,
+   "images": 0,
+   "sha256": "4663cde521c9aafe0d617d43372f3b0e201676ab802ed8298788547af19f41ea",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "wanlin_museum",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -41.18,
+    -33.18,
+    0.0
+   ],
+   "bbox_enu_max": [
+    41.18,
+    33.18,
+    28.01
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/wanlin_museum/model_L1.glb",
+   "path": "root/10/0",
+   "bytes": 330292,
+   "tris": 47706,
+   "prims": 23,
+   "materials": 20,
+   "images": 0,
+   "sha256": "4663cde521c9aafe0d617d43372f3b0e201676ab802ed8298788547af19f41ea",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "wanlin_museum",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -41.18,
+    -33.18,
+    0.0
+   ],
+   "bbox_enu_max": [
+    41.18,
+    33.18,
+    28.01
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/wanlin_museum/model_L2.glb",
+   "path": "root/10/0/0",
+   "bytes": 330292,
+   "tris": 47706,
+   "prims": 23,
+   "materials": 20,
+   "images": 0,
+   "sha256": "4663cde521c9aafe0d617d43372f3b0e201676ab802ed8298788547af19f41ea",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "wanlin_museum",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -41.18,
+    -33.18,
+    0.0
+   ],
+   "bbox_enu_max": [
+    41.18,
+    33.18,
+    28.01
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/library_science/model_L0.glb",
+   "path": "root/11",
+   "bytes": 208360,
+   "tris": 62274,
+   "prims": 21,
+   "materials": 20,
+   "images": 0,
+   "sha256": "cde98ab1efe29cc5a8fa57585e1240191b1c04d91d539ad86fc2c09c400d3192",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "library_science",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -31.42,
+    -22.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    31.42,
+    22.65,
+    29.53
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/library_science/model_L1.glb",
+   "path": "root/11/0",
+   "bytes": 208360,
+   "tris": 62274,
+   "prims": 21,
+   "materials": 20,
+   "images": 0,
+   "sha256": "cde98ab1efe29cc5a8fa57585e1240191b1c04d91d539ad86fc2c09c400d3192",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "library_science",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -31.42,
+    -22.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    31.42,
+    22.65,
+    29.53
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/library_science/model_L2.glb",
+   "path": "root/11/0/0",
+   "bytes": 208360,
+   "tris": 62274,
+   "prims": 21,
+   "materials": 20,
+   "images": 0,
+   "sha256": "cde98ab1efe29cc5a8fa57585e1240191b1c04d91d539ad86fc2c09c400d3192",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "library_science",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -31.42,
+    -22.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    31.42,
+    22.65,
+    29.53
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/luojia_gate/model_L0.glb",
+   "path": "root/12",
+   "bytes": 172664,
+   "tris": 50332,
+   "prims": 19,
+   "materials": 8,
+   "images": 0,
+   "sha256": "6fe371556b669722d09aeb1ee6aba77305004711a6b9d3abfe46cc91d27d694d",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "luojia_gate",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -7.25,
+    -1.75,
+    0.0
+   ],
+   "bbox_enu_max": [
+    7.25,
+    1.75,
+    8.4
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/luojia_gate/model_L1.glb",
+   "path": "root/12/0",
+   "bytes": 172664,
+   "tris": 50332,
+   "prims": 19,
+   "materials": 8,
+   "images": 0,
+   "sha256": "6fe371556b669722d09aeb1ee6aba77305004711a6b9d3abfe46cc91d27d694d",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "luojia_gate",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -7.25,
+    -1.75,
+    0.0
+   ],
+   "bbox_enu_max": [
+    7.25,
+    1.75,
+    8.4
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/luojia_gate/model_L2.glb",
+   "path": "root/12/0/0",
+   "bytes": 172664,
+   "tris": 50332,
+   "prims": 19,
+   "materials": 8,
+   "images": 0,
+   "sha256": "6fe371556b669722d09aeb1ee6aba77305004711a6b9d3abfe46cc91d27d694d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "luojia_gate",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -7.25,
+    -1.75,
+    0.0
+   ],
+   "bbox_enu_max": [
+    7.25,
+    1.75,
+    8.4
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/xinghu_lab/model_L0.glb",
+   "path": "root/13",
+   "bytes": 211460,
+   "tris": 59452,
+   "prims": 29,
+   "materials": 29,
+   "images": 0,
+   "sha256": "e8837aab7c31abe99b43ee40f172410b90988ca2702d29350a11df393298e1aa",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "xinghu_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -26.26,
+    -31.2,
+    0.0
+   ],
+   "bbox_enu_max": [
+    28.1,
+    22.2,
+    84.1
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/xinghu_lab/model_L1.glb",
+   "path": "root/13/0",
+   "bytes": 211460,
+   "tris": 59452,
+   "prims": 29,
+   "materials": 29,
+   "images": 0,
+   "sha256": "e8837aab7c31abe99b43ee40f172410b90988ca2702d29350a11df393298e1aa",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "xinghu_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -26.26,
+    -31.2,
+    0.0
+   ],
+   "bbox_enu_max": [
+    28.1,
+    22.2,
+    84.1
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/xinghu_lab/model_L2.glb",
+   "path": "root/13/0/0",
+   "bytes": 211460,
+   "tris": 59452,
+   "prims": 29,
+   "materials": 29,
+   "images": 0,
+   "sha256": "e8837aab7c31abe99b43ee40f172410b90988ca2702d29350a11df393298e1aa",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "xinghu_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -26.26,
+    -31.2,
+    0.0
+   ],
+   "bbox_enu_max": [
+    28.1,
+    22.2,
+    84.1
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/water_lab/model_L0.glb",
+   "path": "root/14",
+   "bytes": 162752,
+   "tris": 41532,
+   "prims": 37,
+   "materials": 37,
+   "images": 0,
+   "sha256": "30b7dab537400da8a2a5cdcb7733c14aefba6ba999a2b3c66f28d34f91f5b7b9",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "water_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -43.2,
+    -16.86,
+    0.0
+   ],
+   "bbox_enu_max": [
+    43.2,
+    16.86,
+    23.03
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/water_lab/model_L1.glb",
+   "path": "root/14/0",
+   "bytes": 162752,
+   "tris": 41532,
+   "prims": 37,
+   "materials": 37,
+   "images": 0,
+   "sha256": "30b7dab537400da8a2a5cdcb7733c14aefba6ba999a2b3c66f28d34f91f5b7b9",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "water_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -43.2,
+    -16.86,
+    0.0
+   ],
+   "bbox_enu_max": [
+    43.2,
+    16.86,
+    23.03
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/water_lab/model_L2.glb",
+   "path": "root/14/0/0",
+   "bytes": 162752,
+   "tris": 41532,
+   "prims": 37,
+   "materials": 37,
+   "images": 0,
+   "sha256": "30b7dab537400da8a2a5cdcb7733c14aefba6ba999a2b3c66f28d34f91f5b7b9",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "water_lab",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -43.2,
+    -16.86,
+    0.0
+   ],
+   "bbox_enu_max": [
+    43.2,
+    16.86,
+    23.03
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/taikang_biomed/model_L0.glb",
+   "path": "root/15",
+   "bytes": 191992,
+   "tris": 58236,
+   "prims": 35,
+   "materials": 31,
+   "images": 0,
+   "sha256": "04d7b5a59017d13b28ec3b51d8610c2af4c45b508e3bba549d33f755c0f69566",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "taikang_biomed",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -39.0,
+    -29.5,
+    0.0
+   ],
+   "bbox_enu_max": [
+    39.0,
+    22.5,
+    93.6
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/taikang_biomed/model_L1.glb",
+   "path": "root/15/0",
+   "bytes": 191992,
+   "tris": 58236,
+   "prims": 35,
+   "materials": 31,
+   "images": 0,
+   "sha256": "04d7b5a59017d13b28ec3b51d8610c2af4c45b508e3bba549d33f755c0f69566",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "taikang_biomed",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -39.0,
+    -29.5,
+    0.0
+   ],
+   "bbox_enu_max": [
+    39.0,
+    22.5,
+    93.6
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/taikang_biomed/model_L2.glb",
+   "path": "root/15/0/0",
+   "bytes": 191992,
+   "tris": 58236,
+   "prims": 35,
+   "materials": 31,
+   "images": 0,
+   "sha256": "04d7b5a59017d13b28ec3b51d8610c2af4c45b508e3bba549d33f755c0f69566",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "taikang_biomed",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -39.0,
+    -29.5,
+    0.0
+   ],
+   "bbox_enu_max": [
+    39.0,
+    22.5,
+    93.6
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/library_main/model_L0.glb",
+   "path": "root/16",
+   "bytes": 322976,
+   "tris": 96762,
+   "prims": 43,
+   "materials": 36,
+   "images": 0,
+   "sha256": "0eec4fda59cf23e5c731647b8f74c93699beed5670a84891dc1fa995b01a8157",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "library_main",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -95.93,
+    -97.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    75.34,
+    90.7,
+    55.0
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/library_main/model_L1.glb",
+   "path": "root/16/0",
+   "bytes": 322976,
+   "tris": 96762,
+   "prims": 43,
+   "materials": 36,
+   "images": 0,
+   "sha256": "0eec4fda59cf23e5c731647b8f74c93699beed5670a84891dc1fa995b01a8157",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "library_main",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -95.93,
+    -97.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    75.34,
+    90.7,
+    55.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/library_main/model_L2.glb",
+   "path": "root/16/0/0",
+   "bytes": 322976,
+   "tris": 96762,
+   "prims": 43,
+   "materials": 36,
+   "images": 0,
+   "sha256": "0eec4fda59cf23e5c731647b8f74c93699beed5670a84891dc1fa995b01a8157",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "library_main",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -95.93,
+    -97.65,
+    0.0
+   ],
+   "bbox_enu_max": [
+    75.34,
+    90.7,
+    55.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/lakefront/model_L0.glb",
+   "path": "root/17",
+   "bytes": 962796,
+   "tris": 45868,
+   "prims": 41,
+   "materials": 41,
+   "images": 8,
+   "sha256": "82a417439b05670d27e1afc529760c607673d9b527f8437493f063e4fa19573d",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "lakefront",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    510.34,
+    85.17,
+    18.62
+   ],
+   "bbox_enu_max": [
+    1011.04,
+    435.58,
+    46.67
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/lakefront/model_L1.glb",
+   "path": "root/17/0",
+   "bytes": 962796,
+   "tris": 45868,
+   "prims": 41,
+   "materials": 41,
+   "images": 8,
+   "sha256": "82a417439b05670d27e1afc529760c607673d9b527f8437493f063e4fa19573d",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "lakefront",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    510.34,
+    85.17,
+    18.62
+   ],
+   "bbox_enu_max": [
+    1011.04,
+    435.58,
+    46.67
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/lakefront/model_L2.glb",
+   "path": "root/17/0/0",
+   "bytes": 962796,
+   "tris": 45868,
+   "prims": 41,
+   "materials": 41,
+   "images": 8,
+   "sha256": "82a417439b05670d27e1afc529760c607673d9b527f8437493f063e4fa19573d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "lakefront",
+   "kind": "legacy",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    510.34,
+    85.17,
+    18.62
+   ],
+   "bbox_enu_max": [
+    1011.04,
+    435.58,
+    46.67
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/bayi_market/model_L0.glb",
+   "path": "root/18",
+   "bytes": 59876,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "57b232d9e19218cedc4ee630c082304ef8767e79e678937d5649fd8c8a2b9361",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "bayi_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -44.29,
+    -1037.39,
+    36.59
+   ],
+   "bbox_enu_max": [
+    24.9,
+    -985.62,
+    48.49
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/bayi_market/model_L1.glb",
+   "path": "root/18/0",
+   "bytes": 59876,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "57b232d9e19218cedc4ee630c082304ef8767e79e678937d5649fd8c8a2b9361",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "bayi_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -44.29,
+    -1037.39,
+    36.59
+   ],
+   "bbox_enu_max": [
+    24.9,
+    -985.62,
+    48.49
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/bayi_market/model_L2.glb",
+   "path": "root/18/0/0",
+   "bytes": 59876,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "57b232d9e19218cedc4ee630c082304ef8767e79e678937d5649fd8c8a2b9361",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "bayi_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -44.29,
+    -1037.39,
+    36.59
+   ],
+   "bbox_enu_max": [
+    24.9,
+    -985.62,
+    48.49
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_hospital/model_L0.glb",
+   "path": "root/19",
+   "bytes": 115924,
+   "tris": 20078,
+   "prims": 24,
+   "materials": 24,
+   "images": 0,
+   "sha256": "449a76a5fee5d3df771218fd823694228c83038402b9d2f77c929e5f3449a868",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "ext_hospital",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1177.34,
+    -1439.22,
+    28.2
+   ],
+   "bbox_enu_max": [
+    -981.41,
+    -1318.73,
+    134.0
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/ext_hospital/model_L1.glb",
+   "path": "root/19/0",
+   "bytes": 115924,
+   "tris": 20078,
+   "prims": 24,
+   "materials": 24,
+   "images": 0,
+   "sha256": "449a76a5fee5d3df771218fd823694228c83038402b9d2f77c929e5f3449a868",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "ext_hospital",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1177.34,
+    -1439.22,
+    28.2
+   ],
+   "bbox_enu_max": [
+    -981.41,
+    -1318.73,
+    134.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_hospital/model_L2.glb",
+   "path": "root/19/0/0",
+   "bytes": 115924,
+   "tris": 20078,
+   "prims": 24,
+   "materials": 24,
+   "images": 0,
+   "sha256": "449a76a5fee5d3df771218fd823694228c83038402b9d2f77c929e5f3449a868",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "ext_hospital",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -1177.34,
+    -1439.22,
+    28.2
+   ],
+   "bbox_enu_max": [
+    -981.41,
+    -1318.73,
+    134.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_retail_a/model_L0.glb",
+   "path": "root/20",
+   "bytes": 108180,
+   "tris": 20237,
+   "prims": 28,
+   "materials": 28,
+   "images": 0,
+   "sha256": "faf597d444e3e0abfb3af971c578c6d0c050c7d60acd0352c5856276ace1b88e",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "ext_retail_a",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -789.93,
+    -1638.74,
+    28.3
+   ],
+   "bbox_enu_max": [
+    -606.9,
+    -1486.12,
+    126.95
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/ext_retail_a/model_L1.glb",
+   "path": "root/20/0",
+   "bytes": 108180,
+   "tris": 20237,
+   "prims": 28,
+   "materials": 28,
+   "images": 0,
+   "sha256": "faf597d444e3e0abfb3af971c578c6d0c050c7d60acd0352c5856276ace1b88e",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "ext_retail_a",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -789.93,
+    -1638.74,
+    28.3
+   ],
+   "bbox_enu_max": [
+    -606.9,
+    -1486.12,
+    126.95
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_retail_a/model_L2.glb",
+   "path": "root/20/0/0",
+   "bytes": 108180,
+   "tris": 20237,
+   "prims": 28,
+   "materials": 28,
+   "images": 0,
+   "sha256": "faf597d444e3e0abfb3af971c578c6d0c050c7d60acd0352c5856276ace1b88e",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "ext_retail_a",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -789.93,
+    -1638.74,
+    28.3
+   ],
+   "bbox_enu_max": [
+    -606.9,
+    -1486.12,
+    126.95
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_retail_b/model_L0.glb",
+   "path": "root/21",
+   "bytes": 86596,
+   "tris": 15148,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "3af9c291a4e96011367310f8efc953d52cf643d1ba7f0765bfba5e8e7e907ba6",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "ext_retail_b",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -867.29,
+    -1716.19,
+    28.4
+   ],
+   "bbox_enu_max": [
+    -740.85,
+    -1596.69,
+    74.82
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/ext_retail_b/model_L1.glb",
+   "path": "root/21/0",
+   "bytes": 86596,
+   "tris": 15148,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "3af9c291a4e96011367310f8efc953d52cf643d1ba7f0765bfba5e8e7e907ba6",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "ext_retail_b",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -867.29,
+    -1716.19,
+    28.4
+   ],
+   "bbox_enu_max": [
+    -740.85,
+    -1596.69,
+    74.82
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/ext_retail_b/model_L2.glb",
+   "path": "root/21/0/0",
+   "bytes": 86596,
+   "tris": 15148,
+   "prims": 27,
+   "materials": 27,
+   "images": 0,
+   "sha256": "3af9c291a4e96011367310f8efc953d52cf643d1ba7f0765bfba5e8e7e907ba6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "ext_retail_b",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -867.29,
+    -1716.19,
+    28.4
+   ],
+   "bbox_enu_max": [
+    -740.85,
+    -1596.69,
+    74.82
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/gongxuebu_market/model_L0.glb",
+   "path": "root/22",
+   "bytes": 59848,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "43e1b64f438a485070fe4cefa95c3e59a22f4ece3676dcbd2937235e9ecb49c3",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "gongxuebu_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -674.38,
+    -20.0,
+    25.53
+   ],
+   "bbox_enu_max": [
+    -618.48,
+    48.15,
+    37.43
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/gongxuebu_market/model_L1.glb",
+   "path": "root/22/0",
+   "bytes": 59848,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "43e1b64f438a485070fe4cefa95c3e59a22f4ece3676dcbd2937235e9ecb49c3",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "gongxuebu_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -674.38,
+    -20.0,
+    25.53
+   ],
+   "bbox_enu_max": [
+    -618.48,
+    48.15,
+    37.43
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/gongxuebu_market/model_L2.glb",
+   "path": "root/22/0/0",
+   "bytes": 59848,
+   "tris": 8077,
+   "prims": 35,
+   "materials": 35,
+   "images": 0,
+   "sha256": "43e1b64f438a485070fe4cefa95c3e59a22f4ece3676dcbd2937235e9ecb49c3",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "gongxuebu_market",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -674.38,
+    -20.0,
+    25.53
+   ],
+   "bbox_enu_max": [
+    -618.48,
+    48.15,
+    37.43
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_library/model_L0.glb",
+   "path": "root/23",
+   "bytes": 424216,
+   "tris": 32610,
+   "prims": 12,
+   "materials": 12,
+   "images": 2,
+   "sha256": "a58640e0a9e2fa0008401c6d920d6bffb704d7d54bed6f10ee748e387e4f955f",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "info_library",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -282.71,
+    -1266.6,
+    38.2
+   ],
+   "bbox_enu_max": [
+    -187.19,
+    -1206.9,
+    68.73
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/info_library/model_L1.glb",
+   "path": "root/23/0",
+   "bytes": 424216,
+   "tris": 32610,
+   "prims": 12,
+   "materials": 12,
+   "images": 2,
+   "sha256": "a58640e0a9e2fa0008401c6d920d6bffb704d7d54bed6f10ee748e387e4f955f",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "info_library",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -282.71,
+    -1266.6,
+    38.2
+   ],
+   "bbox_enu_max": [
+    -187.19,
+    -1206.9,
+    68.73
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_library/model_L2.glb",
+   "path": "root/23/0/0",
+   "bytes": 424216,
+   "tris": 32610,
+   "prims": 12,
+   "materials": 12,
+   "images": 2,
+   "sha256": "a58640e0a9e2fa0008401c6d920d6bffb704d7d54bed6f10ee748e387e4f955f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "info_library",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -282.71,
+    -1266.6,
+    38.2
+   ],
+   "bbox_enu_max": [
+    -187.19,
+    -1206.9,
+    68.73
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_teaching_1/model_L0.glb",
+   "path": "root/24",
+   "bytes": 173300,
+   "tris": 60456,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "8588e948ebb262983a57c61fd6aa5eb54414c07c3a0a39dc69ea2cce6864f476",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "info_teaching_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -299.87,
+    -1557.86,
+    37.2
+   ],
+   "bbox_enu_max": [
+    -170.13,
+    -1505.2,
+    79.91
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/info_teaching_1/model_L1.glb",
+   "path": "root/24/0",
+   "bytes": 173300,
+   "tris": 60456,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "8588e948ebb262983a57c61fd6aa5eb54414c07c3a0a39dc69ea2cce6864f476",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "info_teaching_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -299.87,
+    -1557.86,
+    37.2
+   ],
+   "bbox_enu_max": [
+    -170.13,
+    -1505.2,
+    79.91
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_teaching_1/model_L2.glb",
+   "path": "root/24/0/0",
+   "bytes": 173300,
+   "tris": 60456,
+   "prims": 18,
+   "materials": 18,
+   "images": 0,
+   "sha256": "8588e948ebb262983a57c61fd6aa5eb54414c07c3a0a39dc69ea2cce6864f476",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "info_teaching_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -299.87,
+    -1557.86,
+    37.2
+   ],
+   "bbox_enu_max": [
+    -170.13,
+    -1505.2,
+    79.91
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_teaching_lab/model_L0.glb",
+   "path": "root/25",
+   "bytes": 89952,
+   "tris": 24400,
+   "prims": 16,
+   "materials": 16,
+   "images": 0,
+   "sha256": "bdd50bcffb43bd572917e40f591412ab3b2211632ddeec2f8d52713777ca9208",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "info_teaching_lab",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -155.46,
+    -1642.37,
+    37.45
+   ],
+   "bbox_enu_max": [
+    -118.04,
+    -1617.33,
+    89.0
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/info_teaching_lab/model_L1.glb",
+   "path": "root/25/0",
+   "bytes": 89952,
+   "tris": 24400,
+   "prims": 16,
+   "materials": 16,
+   "images": 0,
+   "sha256": "bdd50bcffb43bd572917e40f591412ab3b2211632ddeec2f8d52713777ca9208",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "info_teaching_lab",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -155.46,
+    -1642.37,
+    37.45
+   ],
+   "bbox_enu_max": [
+    -118.04,
+    -1617.33,
+    89.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/info_teaching_lab/model_L2.glb",
+   "path": "root/25/0/0",
+   "bytes": 89952,
+   "tris": 24400,
+   "prims": 16,
+   "materials": 16,
+   "images": 0,
+   "sha256": "bdd50bcffb43bd572917e40f591412ab3b2211632ddeec2f8d52713777ca9208",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "info_teaching_lab",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -155.46,
+    -1642.37,
+    37.45
+   ],
+   "bbox_enu_max": [
+    -118.04,
+    -1617.33,
+    89.0
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_1/model_L0.glb",
+   "path": "root/26",
+   "bytes": 59232,
+   "tris": 9524,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "588caa65d274dc3640cbbf11bbc132f085bb7749648d902742e0af21519ca557",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "kg_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    167.58,
+    -914.03,
+    47.06
+   ],
+   "bbox_enu_max": [
+    222.88,
+    -868.74,
+    57.64
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/kg_1/model_L1.glb",
+   "path": "root/26/0",
+   "bytes": 59232,
+   "tris": 9524,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "588caa65d274dc3640cbbf11bbc132f085bb7749648d902742e0af21519ca557",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "kg_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    167.58,
+    -914.03,
+    47.06
+   ],
+   "bbox_enu_max": [
+    222.88,
+    -868.74,
+    57.64
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_1/model_L2.glb",
+   "path": "root/26/0/0",
+   "bytes": 59232,
+   "tris": 9524,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "588caa65d274dc3640cbbf11bbc132f085bb7749648d902742e0af21519ca557",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "kg_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    167.58,
+    -914.03,
+    47.06
+   ],
+   "bbox_enu_max": [
+    222.88,
+    -868.74,
+    57.64
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_2/model_L0.glb",
+   "path": "root/27",
+   "bytes": 62976,
+   "tris": 9524,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "a7b279e106b5ecf4f5e08785946ce12a8642f7be4bbe5a324d7530525154722d",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "kg_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -578.78,
+    339.68,
+    33.73
+   ],
+   "bbox_enu_max": [
+    -515.6,
+    394.54,
+    44.31
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/kg_2/model_L1.glb",
+   "path": "root/27/0",
+   "bytes": 62976,
+   "tris": 9524,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "a7b279e106b5ecf4f5e08785946ce12a8642f7be4bbe5a324d7530525154722d",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "kg_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -578.78,
+    339.68,
+    33.73
+   ],
+   "bbox_enu_max": [
+    -515.6,
+    394.54,
+    44.31
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_2/model_L2.glb",
+   "path": "root/27/0/0",
+   "bytes": 62976,
+   "tris": 9524,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "a7b279e106b5ecf4f5e08785946ce12a8642f7be4bbe5a324d7530525154722d",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "kg_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -578.78,
+    339.68,
+    33.73
+   ],
+   "bbox_enu_max": [
+    -515.6,
+    394.54,
+    44.31
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_3/model_L0.glb",
+   "path": "root/28",
+   "bytes": 61716,
+   "tris": 9524,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "7fdac77d5285ea0810250abbe6568dcf773538acad29ccb881502c453244bbcc",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "kg_3",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -136.86,
+    -1128.36,
+    36.19
+   ],
+   "bbox_enu_max": [
+    -76.04,
+    -1076.74,
+    46.77
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/kg_3/model_L1.glb",
+   "path": "root/28/0",
+   "bytes": 61716,
+   "tris": 9524,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "7fdac77d5285ea0810250abbe6568dcf773538acad29ccb881502c453244bbcc",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "kg_3",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -136.86,
+    -1128.36,
+    36.19
+   ],
+   "bbox_enu_max": [
+    -76.04,
+    -1076.74,
+    46.77
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/kg_3/model_L2.glb",
+   "path": "root/28/0/0",
+   "bytes": 61716,
+   "tris": 9524,
+   "prims": 31,
+   "materials": 31,
+   "images": 0,
+   "sha256": "7fdac77d5285ea0810250abbe6568dcf773538acad29ccb881502c453244bbcc",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "kg_3",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -136.86,
+    -1128.36,
+    36.19
+   ],
+   "bbox_enu_max": [
+    -76.04,
+    -1076.74,
+    46.77
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/liesmars_main/model_L0.glb",
+   "path": "root/29",
+   "bytes": 78244,
+   "tris": 22713,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "388b10a59470ce9b61712f8c097e70550a066e9ef2022933b50dddf183d75a22",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "liesmars_main",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -347.84,
+    -1485.34,
+    35.0
+   ],
+   "bbox_enu_max": [
+    -297.98,
+    -1419.46,
+    53.3
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/liesmars_main/model_L1.glb",
+   "path": "root/29/0",
+   "bytes": 78244,
+   "tris": 22713,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "388b10a59470ce9b61712f8c097e70550a066e9ef2022933b50dddf183d75a22",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "liesmars_main",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -347.84,
+    -1485.34,
+    35.0
+   ],
+   "bbox_enu_max": [
+    -297.98,
+    -1419.46,
+    53.3
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/liesmars_main/model_L2.glb",
+   "path": "root/29/0/0",
+   "bytes": 78244,
+   "tris": 22713,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "388b10a59470ce9b61712f8c097e70550a066e9ef2022933b50dddf183d75a22",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "liesmars_main",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -347.84,
+    -1485.34,
+    35.0
+   ],
+   "bbox_enu_max": [
+    -297.98,
+    -1419.46,
+    53.3
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/middle/model_L0.glb",
+   "path": "root/30",
+   "bytes": 80152,
+   "tris": 19736,
+   "prims": 33,
+   "materials": 33,
+   "images": 0,
+   "sha256": "98cab0ac772c475d8bb5f286b64fde531fd3cd5e1ae688eb202bbfaba5f1f36f",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "middle",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -68.34,
+    -1253.09,
+    37.7
+   ],
+   "bbox_enu_max": [
+    23.86,
+    -1155.15,
+    62.99
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/middle/model_L1.glb",
+   "path": "root/30/0",
+   "bytes": 80152,
+   "tris": 19736,
+   "prims": 33,
+   "materials": 33,
+   "images": 0,
+   "sha256": "98cab0ac772c475d8bb5f286b64fde531fd3cd5e1ae688eb202bbfaba5f1f36f",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "middle",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -68.34,
+    -1253.09,
+    37.7
+   ],
+   "bbox_enu_max": [
+    23.86,
+    -1155.15,
+    62.99
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/middle/model_L2.glb",
+   "path": "root/30/0/0",
+   "bytes": 80152,
+   "tris": 19736,
+   "prims": 33,
+   "materials": 33,
+   "images": 0,
+   "sha256": "98cab0ac772c475d8bb5f286b64fde531fd3cd5e1ae688eb202bbfaba5f1f36f",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "middle",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -68.34,
+    -1253.09,
+    37.7
+   ],
+   "bbox_enu_max": [
+    23.86,
+    -1155.15,
+    62.99
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/physics_school/model_L0.glb",
+   "path": "root/31",
+   "bytes": 123156,
+   "tris": 38235,
+   "prims": 15,
+   "materials": 15,
+   "images": 0,
+   "sha256": "0a786aa98c5bfe0414777c6b505d1acc7c81e595d53d1aaa85869da149c9ed37",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "physics_school",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -163.78,
+    -745.4,
+    31.7
+   ],
+   "bbox_enu_max": [
+    -34.0,
+    -637.65,
+    56.4
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/physics_school/model_L1.glb",
+   "path": "root/31/0",
+   "bytes": 123156,
+   "tris": 38235,
+   "prims": 15,
+   "materials": 15,
+   "images": 0,
+   "sha256": "0a786aa98c5bfe0414777c6b505d1acc7c81e595d53d1aaa85869da149c9ed37",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "physics_school",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -163.78,
+    -745.4,
+    31.7
+   ],
+   "bbox_enu_max": [
+    -34.0,
+    -637.65,
+    56.4
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/physics_school/model_L2.glb",
+   "path": "root/31/0/0",
+   "bytes": 123156,
+   "tris": 38235,
+   "prims": 15,
+   "materials": 15,
+   "images": 0,
+   "sha256": "0a786aa98c5bfe0414777c6b505d1acc7c81e595d53d1aaa85869da149c9ed37",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "physics_school",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -163.78,
+    -745.4,
+    31.7
+   ],
+   "bbox_enu_max": [
+    -34.0,
+    -637.65,
+    56.4
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/primary_1/model_L0.glb",
+   "path": "root/32",
+   "bytes": 90512,
+   "tris": 19910,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "40945a2f6a2b82f6fbe88fbd2ebae4d4b5f827f9350457b69694a2facbb085d6",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "primary_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -236.23,
+    -965.8,
+    33.54
+   ],
+   "bbox_enu_max": [
+    -120.82,
+    -852.12,
+    52.28
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/primary_1/model_L1.glb",
+   "path": "root/32/0",
+   "bytes": 90512,
+   "tris": 19910,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "40945a2f6a2b82f6fbe88fbd2ebae4d4b5f827f9350457b69694a2facbb085d6",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "primary_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -236.23,
+    -965.8,
+    33.54
+   ],
+   "bbox_enu_max": [
+    -120.82,
+    -852.12,
+    52.28
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/primary_1/model_L2.glb",
+   "path": "root/32/0/0",
+   "bytes": 90512,
+   "tris": 19910,
+   "prims": 34,
+   "materials": 34,
+   "images": 0,
+   "sha256": "40945a2f6a2b82f6fbe88fbd2ebae4d4b5f827f9350457b69694a2facbb085d6",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "primary_1",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -236.23,
+    -965.8,
+    33.54
+   ],
+   "bbox_enu_max": [
+    -120.82,
+    -852.12,
+    52.28
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/primary_2/model_L0.glb",
+   "path": "root/33",
+   "bytes": 88072,
+   "tris": 19482,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "59b59750a950a481338f10d0a660bd7616f491324997f89c1c197d8c744ace59",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "primary_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -582.63,
+    -34.89,
+    26.66
+   ],
+   "bbox_enu_max": [
+    -473.14,
+    72.58,
+    45.15
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/primary_2/model_L1.glb",
+   "path": "root/33/0",
+   "bytes": 88072,
+   "tris": 19482,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "59b59750a950a481338f10d0a660bd7616f491324997f89c1c197d8c744ace59",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "primary_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -582.63,
+    -34.89,
+    26.66
+   ],
+   "bbox_enu_max": [
+    -473.14,
+    72.58,
+    45.15
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/primary_2/model_L2.glb",
+   "path": "root/33/0/0",
+   "bytes": 88072,
+   "tris": 19482,
+   "prims": 32,
+   "materials": 32,
+   "images": 0,
+   "sha256": "59b59750a950a481338f10d0a660bd7616f491324997f89c1c197d8c744ace59",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "primary_2",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -582.63,
+    -34.89,
+    26.66
+   ],
+   "bbox_enu_max": [
+    -473.14,
+    72.58,
+    45.15
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/youyi_plaza/model_L0.glb",
+   "path": "root/34",
+   "bytes": 735376,
+   "tris": 26616,
+   "prims": 13,
+   "materials": 13,
+   "images": 3,
+   "sha256": "369b0dec609e795006e59c565d2ba4a1ab652a31d5b19dab9cd6142a70517fa0",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "youyi_plaza",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -286.3,
+    -1678.7,
+    32.5
+   ],
+   "bbox_enu_max": [
+    -182.9,
+    -1600.98,
+    43.68
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/youyi_plaza/model_L1.glb",
+   "path": "root/34/0",
+   "bytes": 735376,
+   "tris": 26616,
+   "prims": 13,
+   "materials": 13,
+   "images": 3,
+   "sha256": "369b0dec609e795006e59c565d2ba4a1ab652a31d5b19dab9cd6142a70517fa0",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "youyi_plaza",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -286.3,
+    -1678.7,
+    32.5
+   ],
+   "bbox_enu_max": [
+    -182.9,
+    -1600.98,
+    43.68
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/youyi_plaza/model_L2.glb",
+   "path": "root/34/0/0",
+   "bytes": 735376,
+   "tris": 26616,
+   "prims": 13,
+   "materials": 13,
+   "images": 3,
+   "sha256": "369b0dec609e795006e59c565d2ba4a1ab652a31d5b19dab9cd6142a70517fa0",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "youyi_plaza",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -286.3,
+    -1678.7,
+    32.5
+   ],
+   "bbox_enu_max": [
+    -182.9,
+    -1600.98,
+    43.68
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/zhihua_guan/model_L0.glb",
+   "path": "root/35",
+   "bytes": 60444,
+   "tris": 14246,
+   "prims": 11,
+   "materials": 11,
+   "images": 0,
+   "sha256": "18170d656c187170d42f2877dc5712f5e9ae1a66ac50edbe044d2e718a3aaa86",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "zhihua_guan",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -153.07,
+    -1482.66,
+    34.8
+   ],
+   "bbox_enu_max": [
+    -87.88,
+    -1428.53,
+    53.72
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/zhihua_guan/model_L1.glb",
+   "path": "root/35/0",
+   "bytes": 60444,
+   "tris": 14246,
+   "prims": 11,
+   "materials": 11,
+   "images": 0,
+   "sha256": "18170d656c187170d42f2877dc5712f5e9ae1a66ac50edbe044d2e718a3aaa86",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "zhihua_guan",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -153.07,
+    -1482.66,
+    34.8
+   ],
+   "bbox_enu_max": [
+    -87.88,
+    -1428.53,
+    53.72
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/zhihua_guan/model_L2.glb",
+   "path": "root/35/0/0",
+   "bytes": 60444,
+   "tris": 14246,
+   "prims": 11,
+   "materials": 11,
+   "images": 0,
+   "sha256": "18170d656c187170d42f2877dc5712f5e9ae1a66ac50edbe044d2e718a3aaa86",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "zhihua_guan",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -153.07,
+    -1482.66,
+    34.8
+   ],
+   "bbox_enu_max": [
+    -87.88,
+    -1428.53,
+    53.72
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/zhuoer_gym/model_L0.glb",
+   "path": "root/36",
+   "bytes": 126368,
+   "tris": 32496,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "c1d39e432f90391ba7851ff65c6e30610cb866f6459734ece0dc89b6a0468b1b",
+   "geometricError": 8.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L0",
+   "cell": null,
+   "hero": "zhuoer_gym",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -672.52,
+    -418.08,
+    24.15
+   ],
+   "bbox_enu_max": [
+    -548.8,
+    -239.6,
+    54.99
+   ],
+   "parent": "root"
+  },
+  {
+   "uri": "heroes/zhuoer_gym/model_L1.glb",
+   "path": "root/36/0",
+   "bytes": 126368,
+   "tris": 32496,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "c1d39e432f90391ba7851ff65c6e30610cb866f6459734ece0dc89b6a0468b1b",
+   "geometricError": 2.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L1",
+   "cell": null,
+   "hero": "zhuoer_gym",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -672.52,
+    -418.08,
+    24.15
+   ],
+   "bbox_enu_max": [
+    -548.8,
+    -239.6,
+    54.99
+   ],
+   "parent": null
+  },
+  {
+   "uri": "heroes/zhuoer_gym/model_L2.glb",
+   "path": "root/36/0/0",
+   "bytes": 126368,
+   "tris": 32496,
+   "prims": 17,
+   "materials": 17,
+   "images": 0,
+   "sha256": "c1d39e432f90391ba7851ff65c6e30610cb866f6459734ece0dc89b6a0468b1b",
+   "geometricError": 0.0,
+   "refine": "REPLACE",
+   "layer": "hero",
+   "lod": "L2",
+   "cell": null,
+   "hero": "zhuoer_gym",
+   "kind": "new",
+   "quant_position_bits": 16,
+   "bbox_enu_min": [
+    -672.52,
+    -418.08,
+    24.15
+   ],
+   "bbox_enu_max": [
+    -548.8,
+    -239.6,
+    54.99
+   ],
+   "parent": null
+  }
+ ]
+}

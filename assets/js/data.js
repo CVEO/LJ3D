@@ -61,17 +61,17 @@ window.LUOJIA = {
     {
       slug: 'luoyu', name: '珞喻路·交通走廊', en: 'Luoyu Road · Transit Corridor',
       tag: '地面道路、高架与下穿在街道口一带交汇的交通走廊。',
-      cam: [-560, -1280, 300], tgt: [-850, -1620, 40],
+      cam: [-470, -1300, 520], tgt: [-810, -1560, 35],
     },
     {
       slug: 'forest', name: '珞珈山·森林', en: 'Mount Luojia · Forest',
       tag: '从山腰望下去，密林、樱花与老建筑叠在一起。',
-      cam: [130, -210, 135], tgt: [-88, -1, 95],
+      cam: [300, -345, 185], tgt: [85, -185, 79],
     },
     {
       slug: 'bayi', name: '八一路·校门', en: 'Bayi Road · Gate',
       tag: '八一路下穿、正门广场与石牌坊一线。',
-      cam: [-430, -640, 105], tgt: [-540, -790, 25],
+      cam: [-615, -824, 86], tgt: [-524, -756, 30],
     },
   ],
 
@@ -143,17 +143,17 @@ window.LUOJIA = {
     {
       id: 'luojia_gate', no: '09', name: '校门', en: 'Luojia Gate · Bayi Road',
       tag: '八一路上的四柱三间石牌坊，石额题着“国立武汉大学”。',
-      x: -524.3, y: -756.5, markerZ: 38.9, cam: [-538, -768, 35], tgt: [-524, -756, 30],
+      x: -524.3, y: -756.5, markerZ: 38.9, cam: [-565, -794, 51], tgt: [-524, -756, 29],
     },
     {
       id: 'xinghu_lab', no: '10', name: '星湖综合实验楼', en: 'Xinghu Laboratory Building',
-      tag: '信息学部西区的 17 层塔楼，测绘遥感信息工程全国重点实验室所在地。',
+      tag: '信息学部西区的 17 层塔楼。测绘遥感信息工程全国重点实验室主楼位于运动场西侧。',
       x: -752, y: -1426, markerZ: 122.6, cam: [-548, -1440, 104], tgt: [-752, -1426, 80],
     },
     {
       id: 'water_lab', no: '11', name: '水资源国重大楼', en: 'Water Resources National Key Building',
       tag: '白色石材与深灰玻璃，水资源工程与调度全国重点实验室所在地。',
-      x: -117, y: 221, markerZ: 72.8, cam: [-126, 130, 76], tgt: [-117, 221, 57],
+      x: -117, y: 221, markerZ: 72.8, cam: [-133, 130, 82], tgt: [-117, 218, 56],
     },
     {
       id: 'taikang_biomed', no: '12', name: '泰康生命医学中心', en: 'Taikang Center for Life & Medical Sciences',

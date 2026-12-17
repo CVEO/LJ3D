@@ -11,11 +11,12 @@
   <meta property="og:description" content="珞珈 · 开放世界｜武汉大学三维校园 — 一座可以走进去的珞珈山。">
   <meta property="og:image" content="assets/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="vendor/cesium/Cesium.js" as="script">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=r19">
   <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
 </head>
 <body>
@@ -49,7 +50,7 @@
   <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div id="app" class="app is-booting" data-theme="sunny" data-weather="clear" data-phase="day">
+<div id="app" class="app is-booting" data-theme="plain" data-plain="1" data-weather="clear" data-phase="day">
   <div id="cesium" class="cesium-host"></div>
   <div class="atmos" aria-hidden="true"></div>
   <!-- world-space sky: only above the geometric horizon (driven by camera pitch in app.js → updateSkyOverlay) -->
@@ -77,7 +78,7 @@
     <div class="top-actions">
       <button class="climate-btn" id="btnClimate" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="climatePanel" title="天气与时间">
         <svg class="climate-ico" viewBox="0 0 24 24" aria-hidden="true"><use id="climateIcoUse" href="#i-sun"/></svg>
-        <span class="climate-label" id="climateLabel">大晴</span>
+        <span class="climate-label" id="climateLabel">无特效</span>
         <i class="climate-sep" aria-hidden="true"></i>
         <span class="climate-time" id="climateTime">12:00</span>
         <span class="climate-live" id="climateLive" hidden>实时</span>
@@ -128,7 +129,7 @@
   </aside>
 
   <!-- 场景内 3D 地标名牌（HTML 投影） -->
-  <div class="markers" id="markers" aria-label="场景地标"></div>
+  <div class="markers is-off" id="markers" aria-label="场景地标"></div>
 
   <!-- 左下：当前地标小卡 -->
   <section class="info" id="info" aria-live="polite">
@@ -276,7 +277,7 @@
     <div class="cp-now">
       <div class="cp-now-main">
         <span class="cp-now-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use id="cpNowIco" href="#i-sun"/></svg></span>
-        <div class="cp-now-text"><b id="cpTitle">大晴</b><small id="cpSub">北京时间 · 12:00</small></div>
+        <div class="cp-now-text"><b id="cpTitle">无特效</b><small id="cpSub">北京时间 · 12:00</small></div>
       </div>
       <div class="cp-sun">
         <span id="cpAlt">太阳高度 +36°</span>
@@ -288,7 +289,7 @@
       <div class="sun-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
       <div class="sun-meta"><span>日出 <b id="cpRise">--:--</b></span><span>正午 <b id="cpNoon">--:--</b></span><span>日落 <b id="cpSet">--:--</b></span></div>
     </div>
-    <p class="cp-plain-note" id="cpPlainNote" hidden><i aria-hidden="true"></i><span>无特效模式：关闭天气、雨雪、晨昏与夜间灯光，采用固定标准日光；日期、时间与天气控件暂不可用。点选任一场景预设即可恢复。</span></p>
+    <p class="cp-plain-note" id="cpPlainNote" hidden><i aria-hidden="true"></i><span>无特效模式：关闭天气、雨雪、晨昏与夜间灯光，采用固定标准日光；日期、时间与天气控件暂不可用。选择其他预设即可恢复。电子围栏可在图层中单独关闭。</span></p>
     <div class="cp-section">
       <div class="cp-label">场景预设 <small>8 种氛围 · 一键切换</small></div>
       <div class="cp-presets" id="cpPresets" role="group" aria-label="场景预设"></div>
@@ -342,7 +343,7 @@
       <p class="quality-note" id="layerQualityNote">自动：按设备选择清晰度与流畅度，优先保证流畅。</p>
     </div>
     <div class="layer-foot">
-      <button type="button" class="layer-reset" id="layerReset">恢复全部图层</button>
+      <button type="button" class="layer-reset" id="layerReset">恢复默认图层</button>
       <button type="button" class="text-btn" id="btnHideUi3">隐藏界面 <kbd>H</kbd></button>
     </div>
   </section>
@@ -388,7 +389,7 @@
             </div>
             <p class="quality-note" id="qualityNote">自动：按设备选择分辨率与瓦片精度，优先保证流畅。</p>
             <h3 class="mt"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg> 天气与时间</h3>
-            <p class="quality-note">顶栏气候按钮打开面板：8 种氛围（大晴 / 晨雾 / 金黄昏 / 蓝调 / 夜 / 雨 / 雪 / 无特效）、日期 + 时间滑杆、时光流逝、手动天气（晴 / 多云 / 雾 / 雨 / 雪）与可选的实时天气（Open-Meteo，3 s 超时回退手动）。默认大晴、零外网请求；点击实时天气才会发出一次请求。「无特效」为固定标准日光的简洁模式，关闭天气、雨雪、晨昏、夜灯与色调叠层，日期 / 时间 / 天气控件暂不可用。</p>
+            <p class="quality-note">顶栏气候按钮打开面板：8 种氛围（大晴 / 晨雾 / 金黄昏 / 蓝调 / 夜 / 雨 / 雪 / 无特效）、日期 + 时间滑杆、时光流逝、手动天气（晴 / 多云 / 雾 / 雨 / 雪）与可选的实时天气（Open-Meteo，3 s 超时回退手动）。默认无特效，地标标记默认关闭，首次加载不请求第三方服务；点击实时天气才会发出一次请求。「无特效」为固定标准日光的简洁模式，关闭天气、雨雪、晨昏、夜灯与色调叠层，日期 / 时间 / 天气控件暂不可用。</p>
           </div>
         </div>
 
@@ -464,7 +465,8 @@
   <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
 </noscript>
 <script src="vendor/cesium/Cesium.js"></script>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/data.js?v=r19"></script>
+<script src="assets/js/app.js?v=r19"></script>
 </body>
 </html>
+

@@ -191,10 +191,13 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
   }
 
   /* -------------------------------------------------------------- STATE */
+  const DEFAULT_LAYERS = Object.freeze({
+    heroes: true, ctx: true, traffic: true, forest: true, env: true, boundary: true, markers: false
+  });
   const state = {
     entered: false,
     current: -1,
-    preset: 'sunny',
+    preset: 'plain',
     weather: 'clear',
     date: '2026-12-15',
     minutes: 720,
@@ -251,7 +254,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     exploreOpen: false,
     layerPanelOpen: false,
     uiHidden: false,
-  layers: { heroes: true, ctx: true, traffic: true, forest: true, env: true, boundary: true, markers: true },
+  layers: { ...DEFAULT_LAYERS },
   layersAvailable: { heroes: false, ctx: false, traffic: false, forest: false, env: false, boundary: true, markers: true },
   boundary: { ok: false, loading: false, rings: 0, alt: 1e9, ents: [], fade: 1, wall: null, wallReady: false, detail: 0, proj: 0, dist: 0 },
     layerTiles: {},
@@ -455,6 +458,72 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     return { dir, color: col, intensity, ibl, fog, bg, haze, lamp, phase, weather: w, alt, az: azSun, moon, day };
   }
 
+  // Surface weather and atmospheric perspective. Use eye-relative coordinates for precision.
+  function campusMaterial() {
+    const shader = new C.CustomShader({
+      uniforms: {
+        uCampus: {type: C.UniformType.VEC4, value: new C.Cartesian4()},
+        uSkyTint: {type: C.UniformType.VEC3, value: new C.Cartesian3()},
+        uEyeENU: {type: C.UniformType.VEC3, value: new C.Cartesian3()}
+      },
+      fragmentShaderText: `
+        void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+          vec3 eye = fsInput.attributes.positionEC;
+          vec3 delta = czm_inverseViewRotation * eye;
+          vec3 up = vec3(-.355, .785, .508);
+          vec3 worldNormal = czm_inverseViewRotation * material.normalEC;
+          float exposure = smoothstep(.37,.93,dot(worldNormal,up));
+          float dist = length(eye);
+          vec3 pos = uEyeENU + vec3(dot(delta,vec3(-.911,-.4124,0.)),dot(delta,vec3(.2096,-.463,.8611)),dot(delta,up));
+          float patches = .5 + .25*sin(pos.x*.71+pos.y*.24) + .25*sin(pos.y*.39-pos.x*.2);
+          bool pane = material.emissive.r > .0001 && material.emissive.g < .00001 && material.emissive.b < .00001;
+          bool proxy = material.emissive.g > .0001 && material.emissive.r < .00001 && material.emissive.b < .00001;
+          if (proxy) {
+            // Filter the repeating bands by their screen-space footprint. Fade to average tone at distance.
+            vec2 normal = vec2(dot(worldNormal,vec3(-.911,-.4124,0.)),dot(worldNormal,vec3(.2096,-.463,.8611)));
+            vec2 grid = vec2(dot(pos.xy,vec2(-normal.y,normal.x)),pos.z)/vec2(3.25,3.6);
+            vec2 pixel = max(fwidth(grid)*.55,vec2(.018));
+            vec2 stripe = 1.-smoothstep(vec2(.32,.26)-pixel,vec2(.32,.26)+pixel,abs(fract(grid)-.5));
+            float facade = 1.-smoothstep(.12,.42,abs(dot(worldNormal,up)));
+            float visible = 1.-smoothstep(.18,.54,max(pixel.x,pixel.y));
+            float windowMask = facade * mix(.3,stripe.x*stripe.y,visible);
+            material.diffuse = mix(material.diffuse,vec3(.07,.115,.15),windowMask*.78);
+            float lit = step(.76,fract(sin(dot(floor(grid),vec2(15.91,27.14)))*348.17));
+            material.emissive = vec3(.37,.21,.08)*lit*windowMask*visible*uCampus.z;
+          } else if (pane) {
+            vec3 cell = floor(pos / vec3(4.8,4.8,3.4));
+            float occupancy = fract(sin(dot(cell,vec3(11.12,7.17,19.41)))*873.21);
+            float light = mix(.025,.6,step(.61,occupancy))*uCampus.z;
+            material.emissive = vec3(1.,.64,.29)*light;
+            material.roughness = .26;
+          } else {
+            float wet = exposure*uCampus.x*(.55+.45*patches);
+            material.roughness = mix(material.roughness,.25,wet);
+            material.diffuse *= 1.-.24*wet;
+            float snow = exposure*uCampus.y*(.65+.26*patches);
+            material.diffuse = mix(material.diffuse,vec3(.81,.87,.96),snow);
+            material.roughness = mix(material.roughness,.98,snow);
+          }
+          float fog = min(.68,1.-exp(-uCampus.w*max(0.,dist-95.)*(1.-smoothstep(1300.,4500.,uEyeENU.z))));
+          material.emissive += material.diffuse * (.07-.06*uCampus.z) * (1.-exposure);
+          material.emissive = mix(material.emissive,uSkyTint,fog);
+          material.diffuse *= 1.-fog;
+        }`
+    });
+    state.surface = shader;
+    updateCampusMaterial(state.env.cur);
+    return shader;
+  }
+  function updateCampusMaterial(v) {
+    if (!v || !state.surface) return;
+    const plain = state.preset === 'plain';
+    const weather = plain ? '' : state.weather;
+    const haze = v.haze || v.bg;
+    state.surface.setUniform('uSkyTint',new C.Cartesian3(...haze.map(x=>x*x)));
+    state.surface.setUniform('uCampus',new C.Cartesian4(
+      +(weather==='rain'), +(weather==='snow'), plain ? 0 : v.lamp,
+      plain ? 0 : weather==='mist' ? .00072 : weather==='rain' ? .00042 : weather==='snow' ? .00036 : .00009));
+  }
   function applyEnvValues(v) {
     if (!state.viewer || !state.light) return;
     try {
@@ -473,7 +542,10 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
       scene.backgroundColor = new C.Color(0, 0, 0, 0);
       scene.globe.baseColor = new C.Color(hz[0], hz[1], hz[2], 1);
       app.style.setProperty('--haze', `rgb(${Math.round(hz[0] * 255)},${Math.round(hz[1] * 255)},${Math.round(hz[2] * 255)})`);
+      if (v.lamp > 0.02) loadNightLights();
       updateNightLights(v.lamp);
+      updateCampusMaterial(v);
+      scene.requestRender();
       applyFxFor(v);
     } catch (e) { /* keep silent during transitions */ }
   }
@@ -571,11 +643,9 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     // keep boot light while tiles stream in: enable shadows/AO/bloom after initial settle
     if (!state.tilesReady && state.tileLoads < 14) return { shadows: false, ao: false, bloom: false, shadowSize: 2048 };
     const shadows = true;
-    // v6.1 lighting review: desktop auto 2048→4096 (tree/pole/high-rise shadow edges were visibly stair-stepped;
-    // 4096 measured 60.4 vs 60.5 fps at overview, no regression). Mobile auto stays 1024; high stays 4096.
-    const shadowSize = q === 'high' ? 4096 : (narrow ? 1024 : 4096);
+    const shadowSize = narrow ? 1024 : 2048;
     const nightish = env.lamp > 0.5;
-    if (nightish) return { shadows, ao: false, bloom: true, shadowSize };
+    if (nightish) return { shadows: false, ao: false, bloom: false, shadowSize };
     return { shadows, ao: !narrow, bloom: false, shadowSize };
   }
   function applyFxFor(env, force) {
@@ -598,6 +668,14 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
         scene.shadowMap.darkness = 0.62;
         scene.shadowMap.fadingEnabled = true;
         scene.shadowMap.normalOffset = true;
+        // Fade the last cascade before its texels become visible on the sports fields.
+        // Keep soft shadows locally and suppress striping when sunlight grazes a wall.
+        scene.shadowMap.maximumDistance = want.shadowSize === 1024 ? 540 : 930;
+        const bias = scene.shadowMap._primitiveBias; // bundled Cesium 1.148.1
+        if (bias && typeof bias.normalShadingSmooth === 'number' && typeof bias.normalOffsetScale === 'number') {
+          bias.normalShadingSmooth = 0.38;
+          bias.normalOffsetScale = 0.21;
+        }
       }
       if (ts) ts.shadows = want.shadows ? C.ShadowMode.ENABLED : C.ShadowMode.DISABLED;
       if (!want.shadows) { viewer.shadows = false; scene.shadows = false; scene.shadowMap.enabled = false; if (ts) ts.shadows = C.ShadowMode.DISABLED; } /* v6-plain */
@@ -612,29 +690,17 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
         tuneAmbientOcclusion(0);
         pp.ambientOcclusion.enabled = !!want.ao;
       }
-      if (pp.bloom) {
-        try {
-          pp.bloom.glowOnly = false;
-          pp.bloom.contrast = 128;
-          pp.bloom.brightness = -0.3;
-          pp.bloom.delta = 1.0;
-          pp.bloom.sigma = 2.2;
-          pp.bloom.stepSize = 1.0;
-        } catch (e) { /* noop */ }
-      pp.bloom.enabled = !!want.bloom;
-      // R2.1b: Cesium Bloom writes alpha=1 to the WebGL canvas, which would hide the z0 sky layer (stars / night sky).
-      // When Bloom is active, lift the sky/light layer above the canvas (dark night gradient only, no blue wash);
-      // for all non-bloom phases the sky stays BEHIND the canvas so 3D geometry occludes it (A-01).
-      app.classList.toggle('bloom-on', !!want.bloom);
-      }
-    } catch (e) { state.errors.push('fx: ' + (e && e.message || e)); }
+      if (pp.bloom) pp.bloom.enabled = false;
+      scene.requestRender();
+    } catch (error) { state.errors.push('fx: ' + error.message); }
     state.fx.shadows = want.shadows; state.fx.ao = want.ao && !!want.ao; state.fx.bloom = want.bloom; state.fx.shadowSize = want.shadowSize;
   }
   function resetFx() { state.fx.key = ''; }
 
   /* ============================================================ NIGHT LIGHTS */
   async function loadNightLights() {
-    if (!state.viewer || state.lights.billboards) return;
+    if (!state.viewer || state.lights.billboards || state.lights.loading) return;
+    state.lights.loading = true;
     try {
       const r = await fetch('assets/night_lights.json', { cache: 'force-cache' });
       if (!r.ok) throw new Error('night_lights ' + r.status);
@@ -657,7 +723,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
           base.push({ r: col[0], g: col[1], b: col[2], a: alpha, lamp: isLamp });
         }
       };
-      addAll(data.windows || [], false);
+      // Window light is emitted by glazing on the building itself.
       addAll(data.lamps || [], true);
       bc.show = false;
       state.viewer.scene.primitives.add(bc);
@@ -667,6 +733,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
       state.lights.count = base.length;
       state.lights.factor = -1;
       if (state.env.cur) updateNightLights(state.env.cur.lamp);
+      state.viewer.scene.requestRender();
     } catch (e) { state.errors.push('lights: ' + (e && e.message || e)); }
   }
   function updateNightLights(factor) {
@@ -676,7 +743,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     if (Math.abs(f - LS.factor) < 0.012) return;
     LS.factor = f;
     const bc = LS.billboards;
-    const show = f > 0.02;
+    const show = f > 0.02 && state.layers.traffic;
     if (bc.show !== show) bc.show = show;
     if (!show) return;
     for (let i = 0; i < LS.base.length; i++) {
@@ -810,6 +877,7 @@ const WATER_V8_SHADER = [
   'czm_material czm_getMaterial(czm_materialInput materialInput) {',
   '  czm_material m = czm_getDefaultMaterial(materialInput);',
   '  vec2 P = materialInput.st * 100.0;',
+  '  float shore = 1.0 - smoothstep(0.0, .95, texture(uDistanceField,(P+vec2(1900.,2700.))/5120.).r);',
   '  vec3 W = vec3(P.x, P.y, uZ);',
   '  vec3 V = normalize(uCamENU - W);',
   // viewGrazing is 0 for a plan-view/near-nadir camera and 1 toward the horizon.
@@ -817,6 +885,7 @@ const WATER_V8_SHADER = [
   // V.z directly is robust (window/height independent) unlike an assumed ndv.
   '  float viewGrazing = 1.0 - smoothstep(0.30, 0.62, V.z);',
   '  float t = uTime;',
+  '  P += 3.1*vec2(sin(P.y*.049+P.x*.018+t*.12), cos(P.x*.032-P.y*.021-t*.09));',
   '  float calm = mix(1.0, 0.42, uPlain);',
   '  float rough = 1.0 + 0.35 * uRain + 0.12 * uSnow;',
   // v9: band-limited, pixel-footprint-aware wave field (retired the fixed 7-direction stripe field and high-power sparkles)
@@ -828,7 +897,11 @@ const WATER_V8_SHADER = [
   '  { vec2 d = normalize(vec2(0.86, 0.51)); float k = 6.2831853 / 61.0; float ph = dot(P, d) * k + t * 0.34; float a = 0.42 * wA; h += a * sin(ph); g += d * (k * a * cos(ph)); }',
   '  { vec2 d = normalize(vec2(-0.42, 0.91)); float k = 6.2831853 / 34.0; float ph = dot(P, d) * k + t * 0.47 + 1.3; float a = 0.26 * wB; h += a * sin(ph); g += d * (k * a * cos(ph)); }',
   '  { vec2 d = normalize(vec2(0.75, -0.66)); float k = 6.2831853 / 17.0; float ph = dot(P, d) * k + t * 0.61 + 2.1; float a = 0.13 * wC; h += a * sin(ph); g += d * (k * a * cos(ph)); }',
-  '  float slope = 0.17 * calm * rough * mix(0.55, 1.0, uStrength);',
+  '  vec2 q = fract(P*.73)-.5;',
+  '  float rip = length(q);',
+  '  float age = fract(t*1.14+fract(sin(dot(floor(P*.73),vec2(23.1,5.3)))*327.1));',
+  '  g += uRain*(1.-smoothstep(.06,.32,px))*.34*q*sin(46.*(rip-.43*age))*(1.-age)*(1.-smoothstep(.28,.48,rip));',
+  '  float slope = 0.16 * calm * rough * mix(0.55, 1.0, uStrength) * (1.0 - .60*shore);',
   '  vec3 N = normalize(vec3(-g.x * slope, -g.y * slope, 1.0));',
   '  float ndv = clamp(dot(N, V), 0.0, 1.0);',
   '  float F = 0.018 + 0.982 * pow(1.0 - ndv, 5.0);',
@@ -838,7 +911,7 @@ const WATER_V8_SHADER = [
   '  vec3 sky = mix(uSkyHor, uSkyZen, skyT);',
   // body color: soft, non-repeating broad luminance drift; no lane-like product stripes
   '  float lanes = 0.5 + 0.22 * sin(P.x * 0.0043 + P.y * 0.0061 + t * 0.025) + 0.16 * sin(P.x * 0.0074 - P.y * 0.0052 - t * 0.019 + 1.3) + 0.12 * sin(length(P) * 0.011 - t * 0.016);',
-  '  vec3 body = mix(uDeep, uShallow, clamp(0.20 + 0.22 * lanes + 0.05 * h, 0.0, 1.0));',
+  '  vec3 body = mix(uDeep, uShallow, clamp(0.20 + 0.22 * lanes + 0.05 * h + .4*shore, 0.0, 1.0));',
   '  vec3 col = mix(body, sky, clamp(F * 1.08, 0.0, 0.86));',
   // sun / moon highlight: broad, band-limited lobes only; no pow(...,420) or raster sparkles
   '  vec3 L = normalize(uSunENU);',
@@ -955,6 +1028,7 @@ async function initLakeV8() {
     const geom = new C.Geometry({ attributes: attrs, indices: idx, primitiveType: C.PrimitiveType.TRIANGLES, boundingSphere: C.BoundingSphere.fromVertices(ecef) });
     const sun0 = waterSunENU();
     const mat = new C.Material({ fabric: { type: 'WaterLakeV8', source: WATER_V8_SHADER, uniforms: {
+      uDistanceField: 'assets/water/shore.png?v=r19',
       uTime: 0, uNight: 0, uWarm: 0, uPlain: 0, uRain: 0, uSnow: 0, uStrength: 1, uSlope: 1, uSpec: 1.1, uAlpha: 1.0, uZ: 20.3,
       uCamENU: new C.Cartesian3(420, -820, 235), uSunENU: C.Cartesian3.fromArray(sun0),
       uSkyZen: new C.Cartesian3(0.16, 0.37, 0.62), uSkyHor: new C.Cartesian3(0.64, 0.80, 0.91),
@@ -975,7 +1049,7 @@ async function initLakeV8() {
       asynchronous: false, allowPicking: false, releaseGeometryInstances: false,
     });
     state.viewer.scene.primitives.add(prim);
-    K.mat = mat; K.prim = prim; K.tris = parsed.tcount; K.verts = n; K.bytes = binBytes;
+    prim.show = state.layers.env; K.mat = mat; K.prim = prim; K.tris = parsed.tcount; K.verts = n; K.bytes = binBytes;
     K.version = parsed.version; K.buildId = buildTag; K.ok = true; K.loading = false;
     const inv = state.enuInv || (state.enuInv = C.Matrix4.inverseTransformation(state.enuFrame, new C.Matrix4()));
     const cam = new C.Cartesian3(); const tmpCol = new C.Color();
@@ -990,7 +1064,7 @@ async function initLakeV8() {
       const night = (!plain && (phase === 'night' || phase === 'twilight' || moon)) ? 1 : 0;
       const warm = (!plain && (phase === 'dusk' || phase === 'dawn')) ? 1 : 0;
       const cloudy = (state.weather === 'cloudy' || state.weather === 'mist' || rain || snow) ? 1 : 0;
-      u.uTime = tt; u.uNight = night; u.uWarm = warm; u.uPlain = plain; u.uRain = rain; u.uSnow = snow;
+      u.uTime = plain ? 0 : tt; u.uNight = night; u.uWarm = warm; u.uPlain = plain; u.uRain = rain; u.uSnow = snow;
       u.uStrength = state.quality === 'low' ? 0.55 : 1.0;
       let az = state.solar ? state.solar.az : 165, alt = state.solar ? state.solar.alt : 40;
       const a = az * Math.PI / 180, e = alt * Math.PI / 180;
@@ -1022,99 +1096,71 @@ async function initLakeV8() {
   }
 }
 
-/* ===== V9 BOUNDARY =====
- * 青玉/月白多层横向光栅电子围墙（Round 6 W3）。
- * 主界：地形插值贴地网格（基座+埋 skirt+10 道光栅+顶轨），单 Model + CustomShader。
- * 子界：只画主界内部的学部共享界线；主/子重合外缘不叠画。
- * 近/中景墙体按屏幕投影高逐级过渡；远景/低质量/加载失败退回屏幕空间顶轨。
- * 纯场景内容：不拦截点击、不弹窗、不大标签；H/?ui=clean 只隐藏 UI，边界仍在。 */
+/* Campus boundary. The ENU footprint and embedded skirt stay fixed.
+ * Scale height continuously per vertex so a long ring reads at multiple distances. */
+const BOUNDARY_VERTEX = `
+void vertexMain(VertexInput vsInput, inout czm_modelVertexOutput outV) {
+  float h = max(0.0, vsInput.attributes.texCoord_1.x);
+  float d = length((czm_modelView * vec4(vsInput.attributes.positionMC,1.0)).xyz);
+  float rise = clamp(5.6 + 0.022*d, 5.6, 68.0);
+  outV.positionMC.y += h * (rise/2.7 - 1.0);
+}
+`;
 const BOUNDARY_FRAGMENT = `
-float bdSat(float x) { return clamp(x, 0.0, 1.0); }
-vec3 bdRgb(float r, float g, float b) { return pow(vec3(r, g, b) / 255.0, vec3(2.2)); }
-float bdMask(float d, float hw, float feather) {
-  return 1.0 - smoothstep(hw, hw + feather, abs(d));
+float bdBar(float phase, float width) {
+  float aa = max(0.004, fwidth(phase)*0.55);
+  float d = abs(fract(phase + 0.5) - 0.5);
+  return (1.0 - smoothstep(width-aa, width+aa, d)) * (1.0-smoothstep(0.24,0.48,aa));
 }
-float bdPulse(float s, float ringLen, float t) {
-  float phase = fract((s - t * 240.0) / max(ringLen, 1.0));
-  float q = fract(phase * 4.0);
-  float arc = min(q, 1.0 - q) * ringLen * 0.25;
-  return exp(-0.5 * arc * arc / (34.0 * 34.0));
-}
-void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
+void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial mat) {
   vec2 uv = fsInput.attributes.texCoord_0;
   vec2 prof = fsInput.attributes.texCoord_1;
-  float s = uv.x;
-  float ringLen = uv.y;
-  float h = prof.x;
-  float kind = prof.y;
-  vec3 ink = bdRgb(36.0, 63.0, 68.0);          // #243F44
-  vec3 inkDeep = bdRgb(20.0, 43.0, 47.0);
-  vec3 topCol = bdRgb(213.0, 235.0, 228.0);    // #D5EBE4
-  vec3 pulseCol = bdRgb(225.0, 245.0, 239.0);  // #E1F5EF
-  vec3 col = inkDeep;
-  float a = 0.0;
-  if (kind > 0.5) {
-    // 0.36 m wide footing ribbon, 2.5 cm above the sampled TIN.
-    col = mix(inkDeep, bdRgb(50.0, 86.0, 90.0), 0.45);
-    a = 0.78;
-  } else if (h < 0.30) {
-    float lip = smoothstep(0.22, 0.295, h);
-    col = mix(h < 0.0 ? inkDeep : ink, bdRgb(106.0, 171.0, 166.0), lip * 0.72);
-    a = mix(0.86, 0.62, lip);
-  } else if (h < 2.53) {
-    // Dark backing film behind the ten horizontal raster bands.
-    float vv = bdSat((h - 0.30) / 2.18);
-    col = bdRgb(44.0, 106.0, 103.0);
-    // The terrain's own fine diagonal hatching shows through a bare film and
-    // visually competes with the horizontal bands. A denser dark film, plus
-    // nearly touching ink sockets, keeps the raster reading clean and still
-    // lets only narrow 20% seams stay translucent.
-    a = mix(0.54, 0.48, vv);
-    // JS supplies the measured projected band spacing. Avoid screen-space
-    // derivatives here: fwidth(h) is discontinuous across thin triangle
-    // seams and was breaking every raster band into vertical ticks.
-    float resolved = smoothstep(1.4, 2.4, uBandPx);
-    float vis = resolved * uBands;
-    float bid = floor((h - 0.36) / 0.235 + 0.5);
-    float center = 0.36 + bid * 0.235;
-    float valid = step(0.0, bid) * step(bid, 9.0);
-    float core = bdMask(h - center, 0.030, 0.016) * valid * vis;
-    float socket = bdMask(h - center, 0.078, 0.012) * valid * vis;
-    float bi = bdSat(bid / 9.0);
-    float pulse = bdPulse(s, ringLen, uTime) * uScan;
-    vec3 bandCol = mix(bdRgb(95.0, 168.0, 164.0), bdRgb(138.0, 214.0, 203.0), bi);
-    bandCol = mix(bandCol, pulseCol, pulse * 0.46);
-    // One non-stacked composite: opaque jade core + ink backing. The earlier
-    // heavily transparent film let the terrain's diagonal hatch dominate the
-    // wall, which read as a diamond lattice rather than ten horizontal bands.
-    float coreA = min(mix(0.84, 0.97, bi) * (1.0 + 0.20 * pulse), 0.98);
-    float sockA = 0.88 * socket;
-    col = mix(col, bdRgb(23.0, 56.0, 59.0), sockA);
-    col = mix(col, bandCol, core);
-    a = max(a, max(sockA, coreA * core));
-    a *= mix(0.45, 1.0, uBands);
-    // 9-24 px transition: bands fade, one soft middle light remains.
-    float transA = (1.0 - uBands) * (1.0 - smoothstep(0.03, 0.115, abs(h - 1.45))) * 0.14;
-    col = mix(col, bdRgb(111.0, 180.0, 175.0), transA);
-    a = a + transA * (1.0 - a);
-  } else {
-    // Top rail: moon-white core, ink-teal socket and a narrow jade halo.
-    float tp = h - 2.585;
-    float pulse = bdPulse(s, ringLen, uTime) * uScan;
-    float halo = 0.14 * bdMask(tp, 0.035, 0.080);
-    float sock = 0.78 * bdMask(tp, 0.048, 0.028);
-    float core = 0.92 * bdMask(tp, 0.020, 0.024);
-    col = bdRgb(127.0, 195.0, 188.0);
-    a = halo;
-    col = mix(col, bdRgb(22.0, 56.0, 60.0), sock);
-    a = a + sock * (1.0 - a);
-    col = mix(col, mix(topCol, pulseCol, pulse * 0.50), core);
-    a = a + core * (1.0 - a);
-  }
-  a *= mix(1.0, 0.94, uNight);
-  material.diffuse = col;
-  material.alpha = bdSat(a);
-  material.specular = vec3(0.0);
+  float v = clamp(prof.x/2.7,0.0,1.0);
+  float len = max(uv.y,1.0);
+  float u = uv.x / len;
+  // Integer repeats keep pulses continuous at the join of every closed ring.
+  float s = u*max(1.0,floor(len/46.0+0.5));
+  float px = max(fwidth(v),0.001);
+  float detail = 1.0-smoothstep(0.03,0.12,px);
+  float beam = bdBar(s,mix(0.038,0.006,detail));
+  float ribs = bdBar(s*5.0,mix(0.068,0.012,detail));
+  float fine = bdBar(s*25.0,0.038);
+  // Broad fronts survive minification. Close up, read denser travelling chevrons.
+  float phaseFar = u*max(1.0,floor(len/330.0+0.5)) - uTime*.225;
+  float phaseNear = u*max(1.0,floor(len/106.0+0.5)) - uTime*.29;
+  float crest = abs(v-.5)*.085;
+  float farBand = fract(-phaseFar-crest+.5)-.5;
+  float nearBand = fract(-phaseNear-crest+.5)-.5;
+  float head = mix(1.-smoothstep(.009,.050,abs(farBand)),
+                   1.-smoothstep(.004,.024,abs(nearBand)),detail)*uScan;
+  float halo = mix(exp(-abs(farBand)*9.),exp(-abs(nearBand)*13.),detail)*uScan;
+  float glow = mix(smoothstep(-.06,.01,farBand)*(1.-smoothstep(.01,.36,farBand)),
+                   smoothstep(-.028,.0,nearBand)*(1.-smoothstep(.0,.31,nearBand)),detail)*uScan;
+  float cell = floor(s*25.0+0.5);
+  float lift = fract(cell*0.618+uTime*0.54);
+  float drop = 1.0-smoothstep(0.01,0.22,abs(v-lift));
+  float glint = 0.45 + 0.55*sin(cell*1.31+uTime*1.75);
+  float foot = pow(1.0-v,3.0);
+  float edge = smoothstep(0.88,1.0,v);
+  float led = bdBar(s*50.0,0.14)*(1.0-smoothstep(0.08,0.102,v));
+  float ticks = bdBar(s*10.0,0.10)*(1.0-smoothstep(0.0,0.018+px,abs(v-0.927)));
+  float scan = fract(v*.85-uTime*.46+.065*sin(s*2.0));
+  float sweep = (1.0-smoothstep(.012,.079,abs(scan-.48)))*uScan;
+  float d = abs(fract(s+.5)-.5)*5.1 + abs(v-.73);
+  float diamond = (1.0-smoothstep(0.009,0.019+px,abs(d-.089)))*detail;
+  float hot = max(beam,0.76*ribs) * (0.78+0.22*sweep);
+  float bars = max(hot,fine*(.28+.34*drop+.42*foot+.45*glint*drop));
+  float trace = 1.0-smoothstep(0.01,0.018+px*.48,min(v,1.0-v));
+  float light = clamp(bars + .2*foot + .18*edge + .45*led + .7*ticks + .65*trace
+                 + sweep*(.32+.31*ribs) + glow*(.57+.4*bars) + .23*halo,0.0,1.0);
+  vec3 ink = mix(vec3(.004,.091,.13),vec3(.007,.21,.33),v);
+  vec3 jade = mix(vec3(.015,.84,.53),vec3(.038,.77,1.0),v);
+  mat.diffuse = mix(mix(ink,jade,light),vec3(.71,1.0,.97),smoothstep(.66,1.0,light));
+  mat.diffuse = mix(mat.diffuse,vec3(.055,.98,.87),halo*.56);
+  mat.diffuse = mix(mat.diffuse,vec3(1.0,.80,.29),max(head,diamond));
+  mat.alpha = min(.98,.24+.16*foot+.59*light+.10*edge+.57*diamond+.52*head+.33*halo)
+              *(1.0-.12*uNight*(1.-head));
+  mat.specular = vec3(0.0);
 }
 `;
 
@@ -1136,7 +1182,7 @@ async function initBoundary() {
       allowPicking: false,
       polyline: {
         positions: pts.map((p) => enuToWorld(p[0], p[1], p[2] + 2.62)),
-        width: material === 'outline' ? 6.4 : 10.0,
+        width: material === 'outline' ? 2.2 : 5.0,
         arcType: C.ArcType.NONE,
         material: material === 'outline'
           ? new C.PolylineOutlineMaterialProperty({ color: C_TOP.withAlpha(0.95), outlineColor: C_SOCKET.withAlpha(0.84), outlineWidth: 2.0 })
@@ -1161,37 +1207,16 @@ async function initBoundary() {
     B.subDash = (data.sub || []).map((ring) => mkSub(ring.pts, true));
     B.subSolid = (data.sub || []).map((ring) => mkSub(ring.pts, false));
     B.ents = [].concat(B.topOutline, B.topHalo, B.subDash, B.subSolid);
-    B.nodeEnts = [];
-    for (const nd of (data.nodes || [])) {
-      const core = C.Color.fromCssColorString(nd.gold ? '#E4C994' : '#D8ECE5').withAlpha(0.88);
-      const haloCol = C.Color.fromCssColorString(nd.gold ? '#E4C994' : '#85C2BA').withAlpha(nd.gold ? 0.15 : 0.10);
-      const pos = enuToWorld(nd.x, nd.y, nd.z + 2.62);
-      B.nodeEnts.push(viewer.entities.add({
-        allowPicking: false, show: false, position: pos,
-        point: { pixelSize: nd.gold ? 13 : 11, color: haloCol },
-      }));
-      B.nodeEnts.push(viewer.entities.add({
-        allowPicking: false, show: false, position: pos,
-        point: { pixelSize: nd.gold ? 6.4 : 5.5, color: core, outlineColor: C_SOCKET.withAlpha(0.88), outlineWidth: 1.25, disableDepthTestDistance: 0 },
-      }));
-    }
     B.rings = 8;                 // source topology: 3 main union rings + 5 subcampus rings
     B.mainRings = (data.main || []).length;
     B.subChains = (data.sub || []).length;
-    B.bands = (data.wall && data.wall.bands) || 10;
+    B.bands = 0; // vertical columns replace horizontal raster bands
     B.nodes = (data.nodes || []).length;
     B.goldNodes = (data.nodes || []).filter((n) => n.gold).length;
     B.subLane = { internal: true };
-    // Sparse probe set for projected-height LOD; never drives vertex updates.
-    B._probe = [];
-    for (const ring of (data.main || [])) {
-      const pts = ring.pts || [];
-      const n = Math.max(1, pts.length - 1);
-      for (let i = 0; i < n; i++) B._probe.push(pts[i]);
-    }
     const inv = state.enuInv || (state.enuInv = C.Matrix4.inverseTransformation(state.enuFrame, new C.Matrix4()));
     const tmp = new C.Cartesian3();
-    let lastView = 0, lastNow = 0, flags = '';
+    let lastNow = 0, flags = '';
     B.time = 0;
     B.ok = true; B.loading = false;
 
@@ -1199,59 +1224,28 @@ async function initBoundary() {
       const on = !!state.layers.boundary;
       C.Matrix4.multiplyByPoint(inv, viewer.camera.positionWC, tmp);
       B.alt = tmp.z;
-      if (force || now - lastView >= 110) {
-        lastView = now;
-        let best = null, bd2 = Infinity;
-        for (const p of B._probe) {
-          const dx = tmp.x - p[0], dy = tmp.y - p[1];
-          const d2 = dx * dx + dy * dy;
-          if (d2 < bd2) { bd2 = d2; best = p; }
-        }
-        let d = Math.sqrt(bd2);
-        let proj = 0;
-        if (best) {
-          try {
-            const pb = C.SceneTransforms.worldToWindowCoordinates(viewer.scene, enuToWorld(best[0], best[1], best[2]));
-            const pt = C.SceneTransforms.worldToWindowCoordinates(viewer.scene, enuToWorld(best[0], best[1], best[2] + 2.60));
-            if (pb && pt) proj = Math.hypot(pt.x - pb.x, pt.y - pb.y);
-          } catch (e) { proj = 0; }
-          if (!(proj > 0)) {
-            const fpx = Math.max(300, viewer.canvas.clientHeight) / (2 * Math.tan((viewer.camera.frustum.fov || 0.803) * 0.5));
-            const D = Math.max(0, tmp.z - best[2]);
-            proj = fpx * 2.6 * d / Math.max(1, d * d + D * D);
-          }
-        }
-        B.dist = d; B.proj = proj; B.detail = smooth(9, 24, proj);
-        B.fade = B.detail;
-      }
-      const lowQuality = state.quality === 'low';
-      const canShape = on && !!B.wall && !!B.wallReady && !lowQuality;
-      // 10-15% hysteresis band around the projected-height / distance thresholds.
-      const showWall = B._meshLod
-        ? canShape && B.dist >= 26 && B.dist <= 1560 && B.proj >= 8.2
-        : canShape && B.dist >= 28 && B.dist <= 1500 && B.proj >= 9.0;
-      B._meshLod = showWall;
-      const showFar = on && !showWall;
-      const nodesOn = showWall && B.proj >= 24 && B.detail >= 0.98;
-      const key = (showWall ? 'W' : '') + (showFar ? 'F' : '') + (nodesOn ? 'N' : '') + (on ? '1' : '0');
+      const showWall = on && !!B.wall && B.wallReady;
+      B.detail = showWall ? 1 : 0;
+      B.fade = on ? 1 : 0;
+      // Keep a fine ground trace in nadir views, where a vertical surface projects to zero.
+      const showFar = on && (!showWall || viewer.camera.pitch < -1.34);
+      const key = (showWall ? 'W' : '') + (showFar ? 'F' : '') + (on ? '1' : '0');
       if (key !== flags || force) {
         flags = key;
         if (B.wall) B.wall.show = showWall;
         for (const e of B.topOutline) e.show = showFar;
-        for (const e of B.topHalo) e.show = showFar;
+        for (const e of B.topHalo) e.show = showFar && !showWall;
         for (const e of B.subDash) e.show = showWall;
-        for (const e of B.subSolid) e.show = showFar;
-        for (const e of B.nodeEnts) e.show = nodesOn;
+        for (const e of B.subSolid) e.show = showFar && !showWall;
       }
       if (B.shader) {
-        const animate = on && showWall && !reducedMotion && state.preset !== 'plain' && !document.hidden;
+        const animate = showWall && state.quality !== 'low' && !reducedMotion && !document.hidden;
         let dt = Math.max(0, (now - lastNow) / 1000);
-        if (dt > 0.05) dt = 0.05;
+        dt = Math.min(dt,0.2);
         lastNow = now;
         if (animate) B.time += dt;
         B.shader.setUniform('uTime', B.time);
-        B.shader.setUniform('uBands', B.detail);
-        B.shader.setUniform('uBandPx', B.proj * 0.235 / 2.6);
+
         B.shader.setUniform('uScan', animate ? 1.0 : 0.0);
         const night = state.env.cur && (state.env.cur.phase === 'night' || state.env.cur.phase === 'twilight' || state.env.cur.moon);
         B.shader.setUniform('uNight', night ? 1.0 : 0.0);
@@ -1269,11 +1263,11 @@ async function initBoundary() {
         translucencyMode: C.CustomShaderTranslucencyMode.TRANSLUCENT,
         uniforms: {
           uTime: { type: C.UniformType.FLOAT, value: 0.0 },
-          uBands: { type: C.UniformType.FLOAT, value: 0.0 },
-          uBandPx: { type: C.UniformType.FLOAT, value: 0.0 },
+
           uScan: { type: C.UniformType.FLOAT, value: 0.0 },
           uNight: { type: C.UniformType.FLOAT, value: 0.0 },
         },
+        vertexShaderText: BOUNDARY_VERTEX,
         fragmentShaderText: BOUNDARY_FRAGMENT,
       });
       const wall = await C.Model.fromGltfAsync({
@@ -1440,6 +1434,9 @@ async function initWaterOverlay() {
     const S = state.snow;
     /* v6-lod: hard guard */
     if (!S.active || state.weather !== 'snow' || state.preset === 'plain') { S.active = false; S.raf = 0; snowClear(); return; }
+    if (document.hidden || now - S.last < (state.quality === 'low' ? 50 : 32)) {
+      S.raf = requestAnimationFrame(snowTick); return;
+    }
     const dt = Math.min(0.2, Math.max(0.001, (now - S.last) / 1000 || 0.016)); // real-time driven; stays correct at 4–10 fps
     S.last = now;
     const t = now / 1000;
@@ -1526,25 +1523,15 @@ async function initWaterOverlay() {
     /* v6-lod: hard guard — never draw rain unless weather is rain and not plain */
     if (!R.active || state.weather !== 'rain' || state.preset === 'plain') { R.active = false; R.raf = 0; rainClear(); return; }
     if (app.dataset.weather !== 'rain') app.dataset.weather = 'rain';
+    if (document.hidden || now - R.last < (state.quality === 'low' ? 50 : 32)) {
+      R.raf = requestAnimationFrame(rainTick); return;
+    }
     const dt = Math.min(0.2, Math.max(0.001, (now - R.last) / 1000 || 0.016)); // real-time driven; stays correct at 4–10 fps
     R.last = now;
     const t = now / 1000;
     const wind = -264 + 30 * Math.sin(t * 0.42); // v5.2 ④ wind drift −294…−234 px/s
     const ctx = rainCtx;
     ctx.clearRect(0, 0, R.w, R.h);
-    // splashes spawn
-    const nSpawn = Math.min(5, Math.floor(dt * 42 + Math.random()));
-    for (let i = 0; i < nSpawn; i++) {
-      if (R.splashes.length < 40) {
-        R.splashes.push({ x: Math.random() * R.w, y: R.h * (0.42 + Math.random() * 0.6), r0: 1, r1: 6 + Math.random() * 12, age: 0, life: 0.42 + Math.random() * 0.32, alpha: 0.55 + Math.random() * 0.45 });
-      }
-    }
-    for (let i = R.splashes.length - 1; i >= 0; i--) {
-      const s = R.splashes[i];
-      s.age += dt;
-      if (s.age >= s.life) { R.splashes.splice(i, 1); continue; }
-      rainDrawSplash(ctx, s);
-    }
     // rain streaks (3 depth bands)
     for (const d of R.drops) {
       d.y += d.speed * dt;
@@ -1945,21 +1932,25 @@ async function initWaterOverlay() {
 
   /* ------------------------------------------------------------ QUALITY */
   function qualityParams() {
-    const dpr = window.devicePixelRatio || 1;
-    const narrow = isNarrow();
-    // v9: auto lowered from 12 to 32 after a controlled A/B (home selected 2.15M -> 1.99M,
-    // commands 681 -> 627, visually near-identical at home); high keeps 8 for close inspection.
-    if (state.quality === 'low') return { sse: narrow ? 38 : 40, scale: narrow ? 0.8 : 0.85 };
-    if (state.quality === 'high') return { sse: 8, scale: narrow ? Math.min(dpr, 2) : clamp(Math.max(dpr, 1.25), 1, 2) };
-    return { sse: narrow ? 30 : 32, scale: narrow ? Math.min(dpr, 1.5) : Math.min(dpr, 1.5) };
+    const narrow = isNarrow(), low = state.quality === 'low', high = state.quality === 'high';
+    const limit = low ? 920000 : high ? 3700000 : narrow ? 1100000 : 2073600;
+    const ratio = low ? 0.82 : high ? 1.75 : narrow ? 1.35 : 1;
+    const scale = Math.min(window.devicePixelRatio || 1, ratio, Math.sqrt(limit / Math.max(1, window.innerWidth * window.innerHeight)));
+    return { scale, sse: low ? 42 : high ? 10 : narrow ? 30 : 28,
+      cache: (low || narrow ? 96 : high ? 256 : 160) * 1048576,
+      overflow: (low || narrow ? 32 : high ? 96 : 64) * 1048576 };
   }
   function applyQuality() {
     const q = qualityParams();
-    if (state.viewer) { try { state.viewer.resolutionScale = q.scale; } catch (e) { /* noop */ } }
+    if (state.viewer) { try { state.viewer.resolutionScale = q.scale;
+      state.viewer.targetFrameRate = state.quality === 'low' ? 30 : 60;
+      state.viewer.scene.postProcessStages.fxaa.enabled = true;
+      state.viewer.scene.requestRender(); } catch (e) { /* noop */ } }
     if (state.tileset) {
       try {
         state.tileset.maximumScreenSpaceError = q.sse;
-        state.tileset.maximumMemoryUsage = state.quality === 'high' ? 1024 : state.quality === 'low' ? 320 : (isNarrow() ? 384 : 640);
+        state.tileset.cacheBytes = q.cache;
+        state.tileset.maximumCacheOverflowBytes = q.overflow;
       } catch (e) { /* noop */ }
     }
     $$('.quality-switch button').forEach((b) => b.classList.toggle('is-active', b.dataset.quality === state.quality));
@@ -1967,8 +1958,8 @@ async function initWaterOverlay() {
       qualityNote.textContent = state.quality === 'low'
         ? '流畅：降低渲染分辨率与细节精度，并关闭阴影与光效，适合集成显卡与移动网络。'
         : state.quality === 'high'
-          ? '高清：提高渲染分辨率、细节精度与阴影质量，保留环境光遮蔽与泛光，需要较好的显卡与网络。'
-          : '自动：按设备选择分辨率、细节精度与阴影（移动端降低贴图并关闭环境光遮蔽），优先保证流畅。';
+          ? '高清：提高渲染分辨率、细节精度与阴影质量，保留环境光遮蔽与窗面发光，需要较好的显卡与网络。'
+          : '自动：按设备选择分辨率、细节精度与阴影（移动端限制总像素并关闭环境光遮蔽），优先保证流畅。';
     }
     if (layerQualityNote) {
       layerQualityNote.textContent = state.quality === 'low'
@@ -2070,8 +2061,8 @@ async function initWaterOverlay() {
     const frustum = cam.frustum;
     if (!frustum || !frustum.fov) return;
     const aspect = frustum.aspectRatio || (window.innerWidth / Math.max(1, window.innerHeight));
-    const tanH = Math.tan(frustum.fov / 2);
-    const tanV = tanH / Math.max(0.2, aspect);
+    const tanV = Math.tan(frustum.fovy / 2);
+    const tanH = tanV * aspect;
     const pitch = cam.pitch || 0;
     // screen fraction (0 top .. 1 bottom) of the geometric horizon (elevation 0°); negative = above viewport
     let yh = 0.5 * (1 - Math.tan(-pitch) / tanV);
@@ -2112,6 +2103,7 @@ async function initWaterOverlay() {
     if (window.__LUOJIA_WEB__) window.__LUOJIA_WEB__.__sky = { yh: +yh.toFixed(4), vis, plain, isMoon, body: +bo.toFixed(2), bx: +bx.toFixed(3), by: +by.toFixed(3), pitchDeg: +(pitch * 180 / Math.PI).toFixed(2) };
   }
   function updateMarkers() {
+    if (!state.layers.markers || !state.layers.heroes) return;
     if (!state.viewer || !state.entered || !C) return;
     if (scratchScr === null) scratchScr = new C.Cartesian2();
     const scene = state.viewer.scene;
@@ -2355,7 +2347,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     try {
       const u = new URL(location.href);
       const vis = LAYER_IDS.filter((id) => state.layers[id]);
-      if (vis.length === LAYER_IDS.length) u.searchParams.delete('layers');
+      if (LAYER_IDS.every(id => state.layers[id] === DEFAULT_LAYERS[id])) u.searchParams.delete('layers');
+      else if (vis.length === LAYER_IDS.length) u.searchParams.set('layers', 'all');
       else u.searchParams.set('layers', vis.length ? vis.join(',') : 'none');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) { /* noop */ }
@@ -2442,7 +2435,14 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         }
       } catch (e) { /* keep layer state; tiles remain as-is */ }
     }
-  if (markersEl) markersEl.classList.toggle('is-off', !state.layers.markers);
+    if (markersEl) {
+      const hide = !state.layers.markers || !state.layers.heroes;
+      markersEl.classList.toggle('is-off', hide);
+      if (hide) for (const el of markersEl.children) el.classList.remove('is-on');
+    }
+    if (state.water.v8.prim) state.water.v8.prim.show = state.layers.env;
+    if (state.lights.billboards) state.lights.billboards.show = state.layers.traffic && state.lights.factor > 0.02;
+    if (state.viewer) state.viewer.scene.requestRender();
   if (state.boundary && state.boundary.sync) state.boundary.sync();
   renderLayerPanel();
 }
@@ -2462,11 +2462,11 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     return ok;
   }
   function resetLayers() {
-    LAYER_IDS.forEach((id) => { state.layers[id] = true; });
+    Object.assign(state.layers, DEFAULT_LAYERS);
     applyLayers();
     saveLayerPrefs();
     syncLayersUrl();
-    showToast('已恢复全部图层', 1600);
+    showToast('已恢复默认图层', 1600);
   }
   function openLayers() {
     if (!layerPanel) return;
@@ -2637,8 +2637,11 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     if (!state.viewer) return 0;
     const token = ++state.flyToken;
     const duration = reducedMotion ? 0.05 : (o.duration == null ? 2.4 : o.duration);
+    const destination = enuToWorld(...view.cam);
+    const distance = C.Cartesian3.distance(destination,state.viewer.camera.positionWC);
     state.viewer.camera.flyTo({
-      destination: enuToWorld(view.cam[0], view.cam[1], view.cam[2]),
+      destination,
+      ...(distance > 1050 ? {pitchAdjustHeight:135, maximumHeight:Math.min(650,distance*0.5)} : {}),
       orientation: viewToOrientation(view),
       duration,
       easingFunction: C.EasingFunction ? C.EasingFunction.QUADRATIC_IN_OUT : undefined,
@@ -2833,9 +2836,25 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   }
 
   /* ----------------------------------------------------------- BOOT ENTER */
+  // Optional local inspection views. Normal scene, landmark and tour links keep priority.
+  const detailViews = new Map([
+    ['fence', [[419,558,55],[372,485,30]]],
+    ['aerial', [[220,-2990,2260],[0,0,43]]],
+    ['main', [[-232,-1647,116],[-235,-1560,39]]],
+    ['roofs', [[-36,-1760,322],[-259,-1490,53]]],
+    ['club', [[-120,-1534,123],[-120,-1456,43]]],
+    ['lab', [[-277,-1455,43.6],[-303,-1448.5,43.3]]],
+    ['bayi', [[1540,-1760,439],[1550,-1295,23]]],
+    ['deck', [[1520,-1420,66],[1550,-1260,24]]],
+    ['lake', [[1590,-1200,492],[1590,-663,22]]],
+    ['green', [[1590,-718,42],[1590,-660,23]]],
+    ['twin', [[-986,1305,114],[-904,1090,23]]]
+  ]);
+  const detailView = detailViews.get(new URLSearchParams(location.search).get('view'));
   function enterApp(reason) {
     if (state.entered) return;
     state.entered = true;
+    if (state.viewer) state.viewer.scene.requestRender();
     if (state.tilesFailed) updateStreamPill(true);
     if (reason === 'skip' || reason === 'api') { state.bootTarget = Math.max(state.bootTarget, 100); state.bootShown = Math.max(state.bootShown, 100); updateBootProgress(); }
     clearTimeout(state.autoEnterTimer);
@@ -2845,7 +2864,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     setTimeout(function () { boot.hidden = true; }, 1000);
     if (reason !== 'api') {
       const htarget = readHashTarget();
-      if (!htarget && state.viewer) {
+      if (!htarget && !detailView && state.viewer) {
         const base = overviewView(false);
         const t = base.tgt, c = base.cam;
         const start = { cam: [t[0] + (c[0] - t[0]) * 1.24, t[1] + (c[1] - t[1]) * 1.24, t[2] + (c[2] - t[2]) * 1.24 + 80], tgt: t };
@@ -2880,9 +2899,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   }
   async function initCesium() {
     if (!C) throw new Error('CesiumJS 未能载入');
-    fetch('tileset/validation.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((v) => {
-      if (v && v.content_tiles) { state.tileTotal = v.content_tiles; updateBootProgress(); }
-    }).catch(() => {});
+    state.tileTotal = state.meta.tiles;
     const narrow = isNarrow();
     const viewer = new C.Viewer('cesium', {
       animation: false, timeline: false, baseLayerPicker: false, geocoder: false, homeButton: false,
@@ -2890,9 +2907,9 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       selectionIndicator: false, baseLayer: false, skyBox: false, skyAtmosphere: false,
       terrainProvider: new C.EllipsoidTerrainProvider(),
       creditContainer: $('#cesiumCredits'),
-      msaaSamples: narrow ? 2 : 4,
-      useBrowserRecommendedResolution: false,
-      contextOptions: { webgl: { alpha: true, antialias: true, powerPreference: 'high-performance' } },
+      msaaSamples: 1,
+      useBrowserRecommendedResolution: true, requestRenderMode: true, maximumRenderTimeChange: Infinity,
+      contextOptions: { webgl: { alpha: true, antialias: false, powerPreference: 'high-performance' } },
     });
     state.viewer = viewer;
     const scene = viewer.scene;
@@ -2939,7 +2956,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       const sc = sceneBySlug(htarget.slug);
       state.scene = sc.slug; state.current = -1;
       const v = sceneView(sc, false); setCameraDirect(v.cam, v.tgt);
-    } else { const v = overviewView(false); setCameraDirect(v.cam, v.tgt); }
+    } else if (detailView) setCameraDirect(...detailView);
+    else { const v = overviewView(false); setCameraDirect(v.cam, v.tgt); }
     renderCurrent({ silentSwap: true });
     renderTourUI();
 
@@ -2962,11 +2980,26 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         const v = state.viewer; if (!v) return;
         const pp = v.scene.postProcessStages; const ao = pp && pp.ambientOcclusion; if (!ao) return;
         const h = v.camera.positionCartographic.height;
-        const want = !!state.fx.ao && h <= 420;
-        if (ao.enabled !== want) ao.enabled = want;
+        const want = !!state.fx.ao && h <= 420 && !state.moving;
+        if (ao.enabled !== want) { ao.enabled = want; v.scene.requestRender(); }
       } catch (e) { /* keep silent */ }
     }
     scene.postRender.addEventListener(function () { updateSkyOverlay(); updateMarkers(); guardAoByDistance(); });
+    const localEye = new C.Cartesian3();
+    const localFrame = C.Matrix4.inverseTransformation(state.enuFrame,new C.Matrix4());
+    scene.preRender.addEventListener(() => {
+      if (state.surface) state.surface.setUniform('uEyeENU',
+        C.Matrix4.multiplyByPoint(localFrame,viewer.camera.positionWC,localEye));
+    });
+    scene.renderError.addEventListener((s,e)=>state.errors.push('render: '+e.message));
+    viewer.camera.moveStart.addEventListener(()=>{state.moving=true;scene.requestRender();});
+    viewer.camera.moveEnd.addEventListener(()=>{state.moving=false;scene.requestRender();});
+    // The boundary has its own layer switch. Plain freezes the water and atmosphere.
+    setInterval(()=>{
+      if (document.hidden || !state.entered || reducedMotion || state.quality==='low') return;
+      if (state.boundary.wall?.show || (state.preset !== 'plain' && state.water.v8.prim?.show)) scene.requestRender();
+    }, 64);
+    document.addEventListener('visibilitychange',()=>{if (!document.hidden) scene.requestRender();});
     viewer.canvas.addEventListener('pointerdown', onCanvasPointerDown, { passive: true });
     viewer.canvas.addEventListener('wheel', onCanvasWheel, { passive: true });
     window.addEventListener('resize', onResizeDebounced);
@@ -2974,7 +3007,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     state.bootTarget = Math.max(state.bootTarget, 14);
     updateBootProgress();
     loadTileset();
-    loadNightLights();
+
   }
 
   // One watchdog for the whole boot/loading phase (started BEFORE fromUrl so a slow or hung
@@ -3003,9 +3036,9 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     }
     if (state.tileset) {
       const loaded = !!state.tileset.tilesLoaded;
-      // v7：任一图层 overview 就绪即可进入；不依赖 env 文件名 / tile 数量 / env 是否被隐藏
-      const settled = nLoads >= 4 && state.lastTileLoadAt && (now - state.lastTileLoadAt > 1000);
-      if ((loaded || settled) && !state.tilesReady && !state.retrying) {
+      const layersOff = !state.tileset.root.children.length;
+      const covered = !state.layers.env || state.envLoaded;
+      if (loaded && covered && (nLoads || layersOff) && !state.tilesReady && !state.retrying && !state.tilesFailed) {
         state.tilesReady = true; state.tilesFailed = false; state.bootSlow = false; state.bootTarget = 100;
         updateBootProgress();
         if (state.quality === 'auto' && isNarrow()) applyQuality();
@@ -3016,10 +3049,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     }
     if (!state.tilesReady && !state.tilesFailed) {
       if (elapsed > 7000 && !state.bootSlow) { state.bootSlow = true; updateBootProgress(); }
-      if (!state.entered && elapsed > 7000 && bootEnter.hidden && !state.bootFail) {
-        bootEnter.hidden = false; bootSkip.hidden = true;
-        bootHint.textContent = '网络较慢 · 可先进入，场景继续载入';
-      }
+      if (!state.entered && elapsed > 7000) bootHint.textContent = '正在拼合当前视野的地形和建筑…';
+      if (state.tileFailCount && idle > 12000 && elapsed > 15000) markTilesFailed();
       const noTile = nLoads === 0 && elapsed > 26000 && idle > 12000;
       if (noTile || (nLoads === 0 && state.tileFailCount >= 2 && elapsed > 15000)) markTilesFailed();
     }
@@ -3033,15 +3064,16 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       state.tileLoads = 0; state.tileFailCount = 0; state.envLoaded = false;
       state.tilePoll = setInterval(watchTiles, 180);
       const q = qualityParams();
-      const tileset = await C.Cesium3DTileset.fromUrl('tileset/tileset.json', {
+      const tileset = await C.Cesium3DTileset.fromUrl('tileset/tileset.json?v=' + encodeURIComponent(state.meta.buildId), {
         maximumScreenSpaceError: q.sse,
         /* v6-lod: progressive coarse->fine; per-layer overview content + d1/d2 spatial cells */
         skipLevelOfDetail: false, baseScreenSpaceError: 1024, skipScreenSpaceErrorFactor: 16, skipLevels: 1,
         loadSiblings: false, cullWithChildrenBounds: true, dynamicScreenSpaceError: false,
-        maximumMemoryUsage: isNarrow() ? 384 : 640,
-        maximumCacheOverflowBytes: isNarrow() ? 128 * 1024 * 1024 : 256 * 1024 * 1024,
+        cacheBytes: q.cache,
+        maximumCacheOverflowBytes: q.overflow,
+        customShader: campusMaterial(),
         preloadWhenHidden: false,
-        shadows: C.ShadowMode.ENABLED,
+        shadows: state.fx.shadows ? C.ShadowMode.ENABLED : C.ShadowMode.DISABLED,
       });
       if (!state.viewer) return;
       state.tileset = tileset;
@@ -3149,7 +3181,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       if (state.snow.active) snowResize();
       if (state.rain.active) rainResize();
       if (isNarrow() && state.exploreOpen) setExploreOpen(false);
-      if (state.quality === 'auto') applyQuality();
+      applyQuality();
     }, 180);
   }
   function toggleFullscreen() {
@@ -3444,11 +3476,14 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       state.date = validDate(q.get('date')) ? q.get('date') : today;
       state.minutes = q.has('time') && parseHM(q.get('time')) != null ? parseHM(q.get('time')) : 720;
       state.weather = 'clear';
-      state.preset = 'sunny';
       // ?preset= / ?theme= (all 8 modes; legacy 4 covered by the same map)
       const direct = q.get('preset') || q.get('theme');
       const mapped = direct && (presetById(direct) ? direct : L.legacyThemes[direct]);
-      const plainInit = mapped === 'plain';
+      const qw = q.get('weather');
+      const hasMoment = qw === 'live' || !!weatherById(qw) ||
+        (q.has('time') && parseHM(q.get('time')) != null) || validDate(q.get('date'));
+      // Keep explicit climate and legacy theme links, including only a time/date.
+      const plainInit = mapped === 'plain' || (!presetById(mapped) && !hasMoment);
       if (plainInit) {
         // 无特效深链优先于 weather / time / date / theme（固定标准日光，不接受覆盖）
         state.preset = 'plain'; state.weather = 'clear'; state.live = null; state.date = today; state.minutes = 720;
@@ -3457,7 +3492,6 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         if (pr) { state.preset = pr.id; state.weather = pr.weather; state.minutes = parseHM(pr.time); if (pr.date) state.date = pr.date; }
       }
       // explicit ?weather= / ?time= override (weather=live → fetch after boot)
-      const qw = q.get('weather');
       if (!plainInit) {
         if (qw === 'live') wantLive = true;
         else if (qw && weatherById(qw)) { state.weather = qw; state.preset = matchPreset(); }
@@ -3491,8 +3525,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
 
   async function main() {
     readInitialMoment();
-    await loadMeta();
-    await syncLandmarksFromPlacement();
+    await Promise.all([loadMeta(),syncLandmarksFromPlacement()]);
     buildMarkers();
     renderStaticLists();
     buildLayerUI();
@@ -3522,7 +3555,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     app.dataset.theme = state.preset;
     app.dataset.weather = state.weather;
     try {
-      bootSkip.hidden = false;
+      bootSkip.hidden = true;
       bootEnter.hidden = true;
       state.bootTarget = 10; state.bootShown = 1;
       requestAnimationFrame(bootTick);
@@ -3545,3 +3578,4 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', main);
   else main();
 })();
+

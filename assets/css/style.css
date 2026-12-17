@@ -809,8 +809,6 @@ kbd { display: inline-block; padding: 2px 7px; border-radius: 5px; border: 1px s
     linear-gradient(180deg, #0d1a30 0%, #182b4a 30%, #2c4468 58%, rgba(64, 82, 112, .90) 85%, rgb(88, 96, 120) 100%);
 }
 /* R2.1b: Bloom makes the canvas alpha=1 → lift sky above canvas only while Bloom is on (night/blue/rain/snow) */
-.app.bloom-on .sky-layer { z-index: 4; }
-.app.bloom-on .sun-glow { z-index: 5; }
 
 /* --- projected sun / moon glow: positioned from world direction by app.js; hidden when behind camera / outside --- */
 .sun-glow {
@@ -840,12 +838,6 @@ kbd { display: inline-block; padding: 2px 7px; border-radius: 5px; border: 1px s
 .app[data-weather="rain"] .atmos::before {
   opacity: 1;
   background:
-    /* wet-surface glints / puddles (R2-10): soft elongated reflections near the lower frame */
-    radial-gradient(15% 3.0% at 14% 74%, rgba(255, 214, 170, .42) 0%, transparent 70%),
-    radial-gradient(19% 3.4% at 34% 83%, rgba(214, 232, 255, .38) 0%, transparent 72%),
-    radial-gradient(13% 2.6% at 56% 71%, rgba(255, 220, 182, .40) 0%, transparent 70%),
-    radial-gradient(23% 3.8% at 76% 88%, rgba(200, 222, 250, .36) 0%, transparent 72%),
-    radial-gradient(12% 2.4% at 91% 76%, rgba(255, 210, 165, .38) 0%, transparent 70%),
     linear-gradient(180deg, rgba(30, 42, 56, .62) 0%, rgba(40, 54, 70, .44) 18%, rgba(36, 50, 66, .18) 44%, transparent 62%),
     linear-gradient(0deg, rgba(78, 102, 130, .40) 0%, rgba(52, 72, 96, .16) 22%, transparent 44%);
 }

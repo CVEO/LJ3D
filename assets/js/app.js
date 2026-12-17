@@ -16,7 +16,27 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPref = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = motionPref.matches;
+  let wallMode = 'system';
+  try { wallMode = localStorage.getItem('luojia_fence_motion') || 'system'; } catch {}
+  if (!['system','on','off'].includes(wallMode)) wallMode='system';
+  const wallActive = () => wallMode === 'on' || (wallMode === 'system' && !motionPref.matches);
+  function syncWallControls() {
+    for (const el of $$('[data-wall]')) {
+      el.classList.toggle('is-active',el.dataset.wall===wallMode);
+      el.setAttribute('aria-pressed',String(el.dataset.wall===wallMode));
+    }
+    $('#wallStatus').textContent = !state.layers.boundary ? '围栏图层已隐藏' :
+      wallActive() ? '流光扫描中' : wallMode==='system' ? '系统已减少动态效果' : '静态显示';
+  }
+  function selectWallMode(value) {
+    wallMode=value;
+    try { localStorage.setItem('luojia_fence_motion',value); } catch {}
+    syncWallControls();
+    state.boundary.sync?.();
+    state.viewer?.scene.requestRender();
+  }
   const NO_AUTO_ENTER = new URLSearchParams(location.search).has('stay');
   const RAD = Math.PI / 180;
   const isNarrow = () => window.innerWidth <= 900;
@@ -462,11 +482,30 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
   function campusMaterial() {
     const shader = new C.CustomShader({
       uniforms: {
+        uSitePads: {type: C.UniformType.FLOAT, value: 0},
         uCampus: {type: C.UniformType.VEC4, value: new C.Cartesian4()},
         uSkyTint: {type: C.UniformType.VEC3, value: new C.Cartesian3()},
         uEyeENU: {type: C.UniformType.VEC3, value: new C.Cartesian3()}
       },
       fragmentShaderText: `
+        bool inPad(vec2 xy, vec2 center, vec2 halfSize, float angle) {
+          vec2 d = xy-center;
+          vec2 a = vec2(cos(angle),sin(angle));
+          return all(lessThan(abs(vec2(dot(d,a),dot(d,vec2(-a.y,a.x)))),halfSize));
+        }
+        // The entrance positions are read from the DSH L2 facade panels.
+        // Set the paving on the existing terrain, without adding a second deck.
+        void apron(inout czm_modelMaterial material, vec2 p, vec2 center, vec2 limits, float angle, float dist) {
+          vec2 axis = vec2(cos(angle),sin(angle));
+          vec2 q = vec2(dot(p-center,axis),dot(p-center,vec2(-axis.y,axis.x)));
+          vec2 edge = limits-abs(q);
+          if (min(edge.x,edge.y)<0.) return;
+          float rim = 1.-smoothstep(.24,.33,min(edge.x,edge.y));
+          vec2 tile = abs(fract(q/vec2(1.6,.8))-.5);
+          float line = smoothstep(.465,.5,max(tile.x,tile.y)) * (1.-smoothstep(26.,68.,dist));
+          vec3 stone = vec3(.48,.437,.364)*(1.-.18*rim-.11*line);
+          material.diffuse = mix(material.diffuse,stone,smoothstep(0.,.08,min(edge.x,edge.y)));
+        }
         void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
           vec3 eye = fsInput.attributes.positionEC;
           vec3 delta = czm_inverseViewRotation * eye;
@@ -474,22 +513,106 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
           vec3 worldNormal = czm_inverseViewRotation * material.normalEC;
           float exposure = smoothstep(.37,.93,dot(worldNormal,up));
           float dist = length(eye);
-          vec3 pos = uEyeENU + vec3(dot(delta,vec3(-.911,-.4124,0.)),dot(delta,vec3(.2096,-.463,.8611)),dot(delta,up));
+          vec3 pos = uEyeENU + vec3(dot(delta,vec3(-.91098516,-.41243914,0.)),dot(delta,vec3(.20959239,-.46294238,.86125222)),dot(delta,up));
+          // The school pads are flat DSH assets. Clip the competing ground layer
+          // strictly inside their footprints, in metres in the common ENU frame.
+          if (material.emissive.b > .001 && material.emissive.r < .00001 && material.emissive.g < .00001) {
+            material.emissive = vec3(0.);
+            if (uSitePads > .5 && dist < 1250.) {
+              if (pos.x > -145. && pos.x < 28. && pos.y < -442. && pos.y > -665. && pos.z > 40.51) {
+                // Trim only inside the transformed library base slab. The east
+                // return wall closes the cut where the hillside rises above it.
+                vec2 v = pos.xy - vec2(-58.,-546.);
+                vec2 axis = vec2(.97811,-.20808);
+                vec2 q = vec2(dot(v,axis)/.80,dot(v,vec2(-axis.y,axis.x))/.94);
+                if ((q.x > -76.95 && q.x < 75.98 && q.y > -82.98 && q.y < 88.96) ||
+                    (q.x > -18.96 && q.x < 32.98 && q.y > -97.98 && q.y <= -82.98)) discard;
+              }
+              // A single material across the overlapping ground survey sheets at the gate.
+              if (pos.x > -568. && pos.x < -485. && pos.y > -800. && pos.y < -717. && exposure > .6)
+                apron(material,pos.xy,vec2(-534.0,-764.5),vec2(21.0,12.0),-.87965,dist);
+              if (pos.x > -164. && pos.x < -66. && pos.y > 148. && pos.y < 197. && exposure > .6)
+                apron(material,pos.xy,vec2(-115.1,177.3),vec2(19.,7.7),.1082,dist);
+              if (pos.x > -1100. && pos.x < -735. && pos.y > 1390. && pos.y < 1830.) {
+                apron(material,pos.xy,vec2(-875.74,1431.0),vec2(13.0,6.4),.04245,dist);
+                apron(material,pos.xy,vec2(-985.69,1433.3),vec2(6.2,5.6),.043,dist);
+                apron(material,pos.xy,vec2(-1080.4,1418.5),vec2(10.,6.),1.61,dist);
+                apron(material,pos.xy,vec2(-975.98,1610.9),vec2(12.,6.5),.038,dist);
+                apron(material,pos.xy,vec2(-771.38,1807.2),vec2(12.,6.4),.11,dist);
+              } else if (pos.x>0. && pos.x<80. && pos.y< -706. && pos.y> -795.) {
+                apron(material,pos.xy,vec2(41.8,-766.1),vec2(11.7,6.2),-.614,dist);
+                apron(material,pos.xy,vec2(26.1,-723.3),vec2(6.4,4.6),-.958,dist);
+              }
+            }
+            if (uSitePads > .5 && pos.x > -573. && pos.x < 228. && pos.y > -1250. && pos.y < 403.) {
+              vec2 p = pos.xy;
+              if (inPad(p,vec2(-525.80,16.62),vec2(41.25,39.48),.03718) ||
+                  inPad(p,vec2(-190.70,-895.81),vec2(19.10,24.40),-.36652) ||
+                  inPad(p,vec2(-21.91,-1204.10),vec2(35.78,37.95),0.) ||
+                  inPad(p,vec2(182.94,-909.09),vec2(27.29,21.86),-.49794) ||
+                  inPad(p,vec2(-535.22,372.12),vec2(27.29,21.86),.07767) ||
+                  inPad(p,vec2(-106.45,-1102.54),vec2(22.87,18.34),-.00192)) discard;
+            }
+          }
+          if (material.emissive.r>.001 && material.emissive.g>.001 && material.emissive.b<.00001) {
+            // Saw cuts in the concrete slab. Filter them when narrower than a pixel.
+            vec2 d = pos.xy - vec2(754.1,399.);
+            vec2 g = vec2(dot(d,vec2(.9506,-.3104)),dot(d,vec2(.3104,.9506)))/3.5;
+            vec2 line = abs(fract(g+.5)-.5);
+            vec2 aa = max(fwidth(g),vec2(.001));
+            vec2 edge = (1.-smoothstep(vec2(.0),aa+.007,line))*(1.-smoothstep(.012,.06,aa));
+            float grain = sin(g.x*11.+g.y*9.)*sin(g.y*13.-g.x*7.);
+            material.diffuse *= 1.-exposure*(.26*max(edge.x,edge.y)+.03*grain*(1.-smoothstep(32.,96.,dist)));
+            material.emissive = vec3(0.);
+          }
           float patches = .5 + .25*sin(pos.x*.71+pos.y*.24) + .25*sin(pos.y*.39-pos.x*.2);
           bool pane = material.emissive.r > .0001 && material.emissive.g < .00001 && material.emissive.b < .00001;
           bool proxy = material.emissive.g > .0001 && material.emissive.r < .00001 && material.emissive.b < .00001;
+          // Every context wall has the same facade UVs at all five levels.
+          // Each 96-unit range encodes a window style. U counts whole bays,
+          // V counts storeys relative to this building's own ground floor.
+          vec2 wallUV = fsInput.attributes.texCoord_0;
           if (proxy) {
-            // Filter the repeating bands by their screen-space footprint. Fade to average tone at distance.
-            vec2 normal = vec2(dot(worldNormal,vec3(-.911,-.4124,0.)),dot(worldNormal,vec3(.2096,-.463,.8611)));
-            vec2 grid = vec2(dot(pos.xy,vec2(-normal.y,normal.x)),pos.z)/vec2(3.25,3.6);
-            vec2 pixel = max(fwidth(grid)*.55,vec2(.018));
-            vec2 stripe = 1.-smoothstep(vec2(.32,.26)-pixel,vec2(.32,.26)+pixel,abs(fract(grid)-.5));
-            float facade = 1.-smoothstep(.12,.42,abs(dot(worldNormal,up)));
-            float visible = 1.-smoothstep(.18,.54,max(pixel.x,pixel.y));
-            float windowMask = facade * mix(.3,stripe.x*stripe.y,visible);
-            material.diffuse = mix(material.diffuse,vec3(.07,.115,.15),windowMask*.78);
-            float lit = step(.76,fract(sin(dot(floor(grid),vec2(15.91,27.14)))*348.17));
-            material.emissive = vec3(.37,.21,.08)*lit*windowMask*visible*uCampus.z;
+            material.emissive = vec3(0.);
+            pane = wallUV.x > 8. && wallUV.x < 24.;
+          }
+          if (proxy && wallUV.x > 90.) {
+            float family = floor((wallUV.x + .1) / 96.);
+            vec2 grid = wallUV - vec2(family * 96.,0.);
+            vec2 pixel = max(fwidth(grid)*.56,vec2(.001));
+            vec2 offset = fract(grid)-.5;
+            vec2 cell = abs(offset);
+            vec2 visible = 1.-smoothstep(vec2(.12),vec2(.42),pixel);
+            float detail = min(visible.x,visible.y);
+            bool curtain = family == 3.;
+            vec2 halfSize = curtain ? vec2(.466,.411) : (family == 2. ? vec2(.427,.297) : vec2(.283,.285));
+            if (family==4. && offset.y>.15) cell.y += .14*pow(cell.x/.295,2.);
+            vec2 opening = 1.-smoothstep(halfSize-pixel,halfSize+pixel,cell);
+            opening = mix(2.*halfSize,opening,visible);
+            float edge = smoothstep(-pixel.y,pixel.y,grid.y);
+            float glazing = opening.x*opening.y*edge;
+            float seed = floor(dot(worldNormal,vec3(53.,131.,89.))+.5);
+            float variation = fract(sin(dot(floor(grid),vec2(15.91,27.14))+seed)*348.17);
+            float bright = 1.+(variation-.5)*.32*detail;
+            vec3 tint = (curtain ? vec3(.067,.155,.186) : vec3(.037,.085,.101))*bright;
+            // The frame and glass share a single opaque triangle surface.
+            if (curtain) {
+              float band = mix(.18,smoothstep(.408-pixel.y,.408+pixel.y,cell.y),visible.y);
+              vec3 frame = mix(vec3(.32,.399,.405),vec3(.102,.181,.206),band);
+              material.diffuse = mix(material.diffuse,frame,edge);
+              tint *= 1.+.19*offset.y*detail;
+            } else {
+              float sharp = 1.-smoothstep(.015,.065,max(pixel.x,pixel.y));
+              float bar = (1.-smoothstep(.006,.018,cell.x))*sharp;
+              tint = mix(tint,material.diffuse*.68,bar);
+              vec2 bevel = 1.-smoothstep(halfSize+.02-pixel,halfSize+.02+pixel,cell);
+              float rim = max(0.,bevel.x*bevel.y-glazing)*sharp*edge;
+              material.diffuse *= 1.-rim*.36;
+            }
+            material.diffuse = mix(material.diffuse,tint,glazing);
+            material.roughness = mix(material.roughness,.34,glazing);
+            float lit = mix(.115,step(.76,variation)*.53,detail);
+            material.emissive = vec3(1.,.64,.29)*lit*glazing*uCampus.z;
           } else if (pane) {
             vec3 cell = floor(pos / vec3(4.8,4.8,3.4));
             float occupancy = fract(sin(dot(cell,vec3(11.12,7.17,19.41)))*873.21);
@@ -643,10 +766,10 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     // keep boot light while tiles stream in: enable shadows/AO/bloom after initial settle
     if (!state.tilesReady && state.tileLoads < 14) return { shadows: false, ao: false, bloom: false, shadowSize: 2048 };
     const shadows = true;
-    const shadowSize = narrow ? 1024 : 2048;
+    const shadowSize = narrow || (q === 'auto' && state.autoReduced) ? 1024 : 2048;
     const nightish = env.lamp > 0.5;
     if (nightish) return { shadows: false, ao: false, bloom: false, shadowSize };
-    return { shadows, ao: !narrow, bloom: false, shadowSize };
+    return { shadows, ao: shadowSize > 1024, bloom: false, shadowSize };
   }
   function applyFxFor(env, force) {
     if (!state.viewer) return;
@@ -878,7 +1001,8 @@ const WATER_V8_SHADER = [
   '  czm_material m = czm_getDefaultMaterial(materialInput);',
   '  vec2 P = materialInput.st * 100.0;',
   '  float shore = 1.0 - smoothstep(0.0, .95, texture(uDistanceField,(P+vec2(1900.,2700.))/5120.).r);',
-  '  vec3 W = vec3(P.x, P.y, uZ);',
+  '  bool xinghu = P.x > -431. && P.x < -340. && P.y > -1463. && P.y < -1406.;',
+  '  vec3 W = vec3(P.x, P.y, xinghu ? 35.40 : uZ);',
   '  vec3 V = normalize(uCamENU - W);',
   // viewGrazing is 0 for a plan-view/near-nadir camera and 1 toward the horizon.
   // The mirror/glint fans are only physically wanted at grazing angles; testing
@@ -912,6 +1036,11 @@ const WATER_V8_SHADER = [
   // body color: soft, non-repeating broad luminance drift; no lane-like product stripes
   '  float lanes = 0.5 + 0.22 * sin(P.x * 0.0043 + P.y * 0.0061 + t * 0.025) + 0.16 * sin(P.x * 0.0074 - P.y * 0.0052 - t * 0.019 + 1.3) + 0.12 * sin(length(P) * 0.011 - t * 0.016);',
   '  vec3 body = mix(uDeep, uShallow, clamp(0.20 + 0.22 * lanes + 0.05 * h + .4*shore, 0.0, 1.0));',
+  '  if (xinghu) {',
+  '    float ripple = sin(dot(P,vec2(.78,1.67))+h*6.)*.018*(1.-smoothstep(.5,1.8,px));',
+  '    vec3 pond = mix(vec3(.044,.194,.240),vec3(.185,.426,.403),clamp(.19+.63*shore+h*.108+ripple,0.,1.));',
+  '    body = mix(body,pond,(1.-uNight)*.88);',
+  '  }',
   '  vec3 col = mix(body, sky, clamp(F * 1.08, 0.0, 0.86));',
   // sun / moon highlight: broad, band-limited lobes only; no pow(...,420) or raster sparkles
   '  vec3 L = normalize(uSunENU);',
@@ -1028,7 +1157,7 @@ async function initLakeV8() {
     const geom = new C.Geometry({ attributes: attrs, indices: idx, primitiveType: C.PrimitiveType.TRIANGLES, boundingSphere: C.BoundingSphere.fromVertices(ecef) });
     const sun0 = waterSunENU();
     const mat = new C.Material({ fabric: { type: 'WaterLakeV8', source: WATER_V8_SHADER, uniforms: {
-      uDistanceField: 'assets/water/shore.png?v=r19',
+      uDistanceField: 'assets/water/shore.png?v=r20',
       uTime: 0, uNight: 0, uWarm: 0, uPlain: 0, uRain: 0, uSnow: 0, uStrength: 1, uSlope: 1, uSpec: 1.1, uAlpha: 1.0, uZ: 20.3,
       uCamENU: new C.Cartesian3(420, -820, 235), uSunENU: C.Cartesian3.fromArray(sun0),
       uSkyZen: new C.Cartesian3(0.16, 0.37, 0.62), uSkyHor: new C.Cartesian3(0.64, 0.80, 0.91),
@@ -1046,6 +1175,7 @@ async function initLakeV8() {
       // so no removed ground/background bleeds through and scene lights cannot wash
       // it out. Bridges/roads above water still order correctly via the depth test.
       appearance: new C.MaterialAppearance({ material: mat, translucent: false, closed: false, flat: true, vertexFormat: C.MaterialAppearance.MaterialSupport.TEXTURED.vertexFormat }),
+      compressVertices: false, // ST holds signed ENU hectometres, outside normalized UV range.
       asynchronous: false, allowPicking: false, releaseGeometryInstances: false,
     });
     state.viewer.scene.primitives.add(prim);
@@ -1126,8 +1256,8 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial mat) {
   float ribs = bdBar(s*5.0,mix(0.068,0.012,detail));
   float fine = bdBar(s*25.0,0.038);
   // Broad fronts survive minification. Close up, read denser travelling chevrons.
-  float phaseFar = u*max(1.0,floor(len/330.0+0.5)) - uTime*.225;
-  float phaseNear = u*max(1.0,floor(len/106.0+0.5)) - uTime*.29;
+  float phaseFar = u*max(1.0,floor(len/205.0+0.5)) - uTime*.36;
+  float phaseNear = u*max(1.0,floor(len/38.0+0.5)) - uTime*.39;
   float crest = abs(v-.5)*.085;
   float farBand = fract(-phaseFar-crest+.5)-.5;
   float nearBand = fract(-phaseNear-crest+.5)-.5;
@@ -1160,6 +1290,19 @@ void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial mat) {
   mat.diffuse = mix(mat.diffuse,vec3(1.0,.80,.29),max(head,diamond));
   mat.alpha = min(.98,.24+.16*foot+.59*light+.10*edge+.57*diamond+.52*head+.33*halo)
               *(1.0-.12*uNight*(1.-head));
+  // A continuous vertical readout plus a rising front, visible even on a single bay.
+  float track = fract(v - uTime*.52 + .045*sin(s*6.2831853));
+  float line = 1.-smoothstep(.008,.034+px*.52,abs(track-.53));
+  float tail = smoothstep(.21,.51,track)*(1.-smoothstep(.51,.54,track));
+  float liftBand = (line*.93+tail*.36)*uScan;
+  float column = mix(1.-smoothstep(.015,.058,abs(farBand)),
+                     1.-smoothstep(.012,.052,abs(nearBand)),detail)*uScan;
+  float energy = clamp(.77*glow + .52*halo + liftBand + column,0.,1.);
+  vec3 neon = mix(vec3(.008,.49,.61),vec3(.12,1.,.85),v);
+  mat.diffuse = mix(mat.diffuse,neon,energy*.77);
+  mat.diffuse = mix(mat.diffuse,vec3(.73,1.,1.),clamp(liftBand,0.,1.));
+  mat.diffuse = mix(mat.diffuse,vec3(1.,.69,.155),max(column,diamond));
+  mat.alpha = min(.98,mat.alpha*.88+.55*energy+.2*column);
   mat.specular = vec3(0.0);
 }
 `;
@@ -1239,7 +1382,7 @@ async function initBoundary() {
         for (const e of B.subSolid) e.show = showFar && !showWall;
       }
       if (B.shader) {
-        const animate = showWall && state.quality !== 'low' && !reducedMotion && !document.hidden;
+        const animate = showWall && wallActive() && !document.hidden;
         let dt = Math.max(0, (now - lastNow) / 1000);
         dt = Math.min(dt,0.2);
         lastNow = now;
@@ -1665,6 +1808,7 @@ async function initWaterOverlay() {
     const o = opts || {};
     if (state.autoTime && (o.reason === 'time' || o.reason === 'date')) stopAutoTime();
     applyMomentNow(!!o.immediate);
+    if (state.autoReduced && state.quality === 'auto') applyQuality();
     if (o.sync !== false) syncClimateUrl();
     if (o.toast) showToast(o.toast, 2000);
   }
@@ -1933,10 +2077,11 @@ async function initWaterOverlay() {
   /* ------------------------------------------------------------ QUALITY */
   function qualityParams() {
     const narrow = isNarrow(), low = state.quality === 'low', high = state.quality === 'high';
-    const limit = low ? 920000 : high ? 3700000 : narrow ? 1100000 : 2073600;
+    const reduced = state.quality === 'auto' && state.autoReduced && state.preset !== 'plain';
+    const limit = low ? 920000 : high ? 3700000 : reduced ? 1000000 : narrow ? 1100000 : 2073600;
     const ratio = low ? 0.82 : high ? 1.75 : narrow ? 1.35 : 1;
     const scale = Math.min(window.devicePixelRatio || 1, ratio, Math.sqrt(limit / Math.max(1, window.innerWidth * window.innerHeight)));
-    return { scale, sse: low ? 42 : high ? 10 : narrow ? 30 : 28,
+    return { scale, sse: low ? 42 : high ? 10 : reduced ? 35 : narrow ? 30 : 28,
       cache: (low || narrow ? 96 : high ? 256 : 160) * 1048576,
       overflow: (low || narrow ? 32 : high ? 96 : 64) * 1048576 };
   }
@@ -1953,7 +2098,7 @@ async function initWaterOverlay() {
         state.tileset.maximumCacheOverflowBytes = q.overflow;
       } catch (e) { /* noop */ }
     }
-    $$('.quality-switch button').forEach((b) => b.classList.toggle('is-active', b.dataset.quality === state.quality));
+    $$('[data-quality]').forEach((b) => b.classList.toggle('is-active', b.dataset.quality === state.quality));
     if (qualityNote) {
       qualityNote.textContent = state.quality === 'low'
         ? '流畅：降低渲染分辨率与细节精度，并关闭阴影与光效，适合集成显卡与移动网络。'
@@ -1973,6 +2118,7 @@ async function initWaterOverlay() {
   function setQuality(mode, silent) {
     if (!['auto', 'low', 'high'].includes(mode)) return;
     state.quality = mode;
+    if (mode === 'auto') state.autoReduced = false;
     try { localStorage.setItem('luojia_quality', mode); } catch (e) { /* noop */ }
     applyQuality();
     if (!silent) showToast('细节与流畅度 · ' + ({ auto: '自动（按设备平衡）', low: '流畅（优先帧率）', high: '高清（优先画质）' })[mode], 2000);
@@ -2026,7 +2172,7 @@ async function initWaterOverlay() {
       if (NO_AUTO_ENTER) return;
       state.autoEnterTimer = setTimeout(() => {
         if (!state.entered && !state.modalOpen && !state.posterOpen && !state.climateOpen) enterApp('auto');
-      }, state.tilesFailed ? 3200 : 2400);
+      }, state.tilesFailed ? 3200 : 500);
     }
   }
   function showBootError(err) {
@@ -2375,6 +2521,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     return state.layers[id] ? '已显示' : '已隐藏';
   }
   function renderLayerPanel() {
+    syncWallControls();
     if (!layerList) return;
     const avail = state.layersAvailable || {};
     $$('.layer-row', layerList).forEach((row) => {
@@ -2401,6 +2548,22 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     if (trafficPendingNote) trafficPendingNote.hidden = !!avail.traffic;
     if (btnLayers) btnLayers.classList.toggle('has-pending', !avail.traffic);
   }
+  // R20: let Cesium select a complete low-bandwidth view before traversing
+  // finer levels. A low camera can be inside an ancestor's volume (infinite
+  // SSE), so an initial SSE override alone would not guarantee this.
+  function holdOverview(ts) {
+    const roots = ts.root.children;
+    if (!roots.length || !roots.every(t => t.extras?.lod === 'world')) return;
+    const saved = roots.map(t => [t, t.children.splice(0)]);
+    state.releaseOverview = function () {
+      if (state.tileset !== ts) return;
+      for (const [tile, children] of saved) tile.children.push(...children);
+      state.releaseOverview = null;
+      initBoundary();
+      applyLayers();
+      state.viewer.scene.requestRender();
+    };
+  }
   function detectLayers() {
     const ts = state.tileset;
     const root = ts && ts.root;
@@ -2422,6 +2585,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     if (root && state.allRootChildren && state.allRootChildren.length) {
       const keep = state.allRootChildren.filter((t) => {
         const l = layerIdOfTile(t);
+        if (state.releaseOverview && state.layers.env && (l === 'traffic' || l === 'forest')) return false;
         if (l === 'hero') return !!state.layers.heroes;
         if (l === 'ctx' || l === 'traffic' || l === 'forest' || l === 'env') return !!state.layers[l];
         return true;
@@ -2440,6 +2604,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       markersEl.classList.toggle('is-off', hide);
       if (hide) for (const el of markersEl.children) el.classList.remove('is-on');
     }
+    if (state.surface) state.surface.setUniform('uSitePads',state.layers.heroes && state.tilesReady ? 1 : 0);
     if (state.water.v8.prim) state.water.v8.prim.show = state.layers.env;
     if (state.lights.billboards) state.lights.billboards.show = state.layers.traffic && state.lights.factor > 0.02;
     if (state.viewer) state.viewer.scene.requestRender();
@@ -2463,6 +2628,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   }
   function resetLayers() {
     Object.assign(state.layers, DEFAULT_LAYERS);
+    selectWallMode('system');
     applyLayers();
     saveLayerPrefs();
     syncLayersUrl();
@@ -2838,6 +3004,37 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   /* ----------------------------------------------------------- BOOT ENTER */
   // Optional local inspection views. Normal scene, landmark and tour links keep priority.
   const detailViews = new Map([
+    ['physics', [[-103,-804,170],[-99,-692,46]]],
+    ['physicsFar', [[-103,-934,421],[-99,-692,46]]],
+    ['library', [[-68,-628,453],[-68,-546,53]]],
+    ['plaza', [[-210,-576,107],[-138,-521,39]]],
+    ['librarySouth', [[-85,-698,84],[-72,-633,42]]],
+    ['lingboPier', [[735,347,62],[748,380,21]]],
+    ['junction', [[748,384,29],[754,399,21]]],
+    ['pierWest', [[639,356,45],[659,375,22]]],
+    ['pierEast', [[810,285,45],[812,315,22]]],
+    ['landing', [[-397,-1450,55],[-416,-1447,36]]],
+    ['bayLow', [[770,377,24],[748,377,20]]],
+    ['eastSlope', [[68,-628,99],[-24,-557,51]]],
+    ['underpass', [[49,-1113,277],[49,-1090,36]]],
+    ['ramp', [[120,-1108,75],[-50,-1045,33]]],
+    ['luoshi', [[-656,-1155,393],[-729,-522,36]]],
+    ['network', [[464,-2292,4813],[0,-169,36]]],
+    ['gate', [[-529,-834,96],[-524,-748,25]]],
+    ['fenceFar', [[665,932,262],[372,485,30]]],
+    ['towerNear', [[-827,-802,148],[-666,-791,77]]],
+    ['towerMid', [[-976,-812,211],[-666,-791,77]]],
+    ['towerFar', [[-1465,-845,437],[-666,-791,77]]],
+    ['science', [[268,-105,96],[227,-8,80]]],
+    ['waterEntry', [[-133,130,82],[-117,218,56]]],
+    ['campus', [[70,-848,104],[35,-743,58]]],
+    ['clinic', [[34,-787.5,59.9],[42,-765,54.65]]],
+    ['zhongnan', [[-775,1055,268],[-947,1488,56]]],
+    ['outpatient', [[-892,1441.8,39.4],[-875.5,1426,35.65]]],
+    ['xinghu', [[-369,-1528,109],[-386,-1436,35]]],
+    ['bridge', [[-373,-1455,47],[-397,-1430,37]]],
+    ['park', [[-235,-1290,280],[-235,-1225,39]]],
+    ['hill', [[635,-1130,1120],[635,-260,71]]],
     ['fence', [[419,558,55],[372,485,30]]],
     ['aerial', [[220,-2990,2260],[0,0,43]]],
     ['main', [[-232,-1647,116],[-235,-1560,39]]],
@@ -2888,7 +3085,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         const h = heroes.find((x) => x.id === lm.id);
         if (!h) continue;
         lm.x = h.x; lm.y = h.y; lm.base_z = h.base_z;
-        const top = h.local_bounds && h.local_bounds[1] ? h.local_bounds[1][2] : (lm.markerZ - (h.base_z || 0) - 6);
+        const top = h.markerHeight ? h.markerHeight - 6 : h.local_bounds && h.local_bounds[1] ? h.local_bounds[1][2] : (lm.markerZ - (h.base_z || 0) - 6);
         lm.markerZ = +(h.base_z + top + (lm.id === 'luojia_gate' ? 4.5 : 6)).toFixed(1);
       }
     } else {
@@ -2985,6 +3182,22 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       } catch (e) { /* keep silent */ }
     }
     scene.postRender.addEventListener(function () { updateSkyOverlay(); updateMarkers(); guardAoByDistance(); });
+    // Measure only the active effects loop. Gaps on a still plain scene are intentional.
+    let lastFxFrame = 0, slowFrames = 0;
+    scene.postRender.addEventListener(() => {
+      if (!state.entered || !state.tilesReady || document.hidden || reducedMotion ||
+          state.preset === 'plain' || state.quality !== 'auto' || state.autoReduced) {
+        lastFxFrame = slowFrames = 0;
+        return;
+      }
+      const now = performance.now(), dt = now - lastFxFrame;
+      slowFrames = lastFxFrame && dt > 110 && dt < 2000 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      lastFxFrame = now;
+      if (slowFrames >= 8) {
+        state.autoReduced = true;
+        requestAnimationFrame(applyQuality);
+      }
+    });
     const localEye = new C.Cartesian3();
     const localFrame = C.Matrix4.inverseTransformation(state.enuFrame,new C.Matrix4());
     scene.preRender.addEventListener(() => {
@@ -2995,10 +3208,19 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     viewer.camera.moveStart.addEventListener(()=>{state.moving=true;scene.requestRender();});
     viewer.camera.moveEnd.addEventListener(()=>{state.moving=false;scene.requestRender();});
     // The boundary has its own layer switch. Plain freezes the water and atmosphere.
-    setInterval(()=>{
-      if (document.hidden || !state.entered || reducedMotion || state.quality==='low') return;
-      if (state.boundary.wall?.show || (state.preset !== 'plain' && state.water.v8.prim?.show)) scene.requestRender();
-    }, 64);
+    // The scene still runs Cesium updates in requestRenderMode. Only wake the GPU
+    // for the next visible tick. Saving detail must not freeze the fence clock.
+    let nextTick = 0;
+    scene.postUpdate.addEventListener(()=>{
+      if (document.hidden || !state.entered) return;
+      const water = !motionPref.matches && state.quality!=='low' && state.preset !== 'plain' && state.water.v8.prim?.show;
+      if (!water && !(state.boundary.wall?.show && wallActive())) return;
+      const now = performance.now();
+      if (now < nextTick) return;
+      nextTick = now + (state.quality==='low'||state.autoReduced ? 78 : 38);
+      scene.requestRender();
+    });
+    motionPref.addEventListener('change',()=>{syncWallControls();scene.requestRender()});
     document.addEventListener('visibilitychange',()=>{if (!document.hidden) scene.requestRender();});
     viewer.canvas.addEventListener('pointerdown', onCanvasPointerDown, { passive: true });
     viewer.canvas.addEventListener('wheel', onCanvasWheel, { passive: true });
@@ -3041,6 +3263,11 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       if (loaded && covered && (nLoads || layersOff) && !state.tilesReady && !state.retrying && !state.tilesFailed) {
         state.tilesReady = true; state.tilesFailed = false; state.bootSlow = false; state.bootTarget = 100;
         updateBootProgress();
+        if (state.releaseOverview) {
+          const resume = state.releaseOverview;
+          // Preserve a full overview even in a fast camera jump.
+          setTimeout(resume, 100);
+        }
         if (state.quality === 'auto' && isNarrow()) applyQuality();
         state.fx.key = '';
         if (state.env.cur) { applyFxFor(state.env.cur, true); }
@@ -3067,7 +3294,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       const tileset = await C.Cesium3DTileset.fromUrl('tileset/tileset.json?v=' + encodeURIComponent(state.meta.buildId), {
         maximumScreenSpaceError: q.sse,
         /* v6-lod: progressive coarse->fine; per-layer overview content + d1/d2 spatial cells */
-        skipLevelOfDetail: false, baseScreenSpaceError: 1024, skipScreenSpaceErrorFactor: 16, skipLevels: 1,
+        skipLevelOfDetail: true, immediatelyLoadDesiredLevelOfDetail: true,
         loadSiblings: false, cullWithChildrenBounds: true, dynamicScreenSpaceError: false,
         cacheBytes: q.cache,
         maximumCacheOverflowBytes: q.overflow,
@@ -3082,7 +3309,9 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   // initWaterOverlay();
   initLakeV8();
   // v8: 武大主校区边界（贴地暖金细线；独立图层，失败静默）
-  initBoundary();
+  // Delay optional fence geometry until the base map is visible.
+      holdOverview(tileset);
+      if (!state.releaseOverview) initBoundary();
       state.viewer.scene.primitives.add(tileset);
       detectLayers();
       applyQuality();
@@ -3095,6 +3324,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         if (!state.tilesReady) { state.bootTarget = Math.max(state.bootTarget, Math.min(94, 16 + state.tileLoads * 3.8)); updateBootProgress(); }
       });
       tileset.tileFailed.addEventListener(function (err) {
+        // If a proxy failed, allow ordinary traversal to request its descendants.
+        if (state.releaseOverview) state.releaseOverview();
         state.tileFailCount = (state.tileFailCount || 0) + 1;
         state.lastTileFailAt = performance.now();
         state.errors.push('tileFailed: ' + (err && (err.message || err.url || JSON.stringify(err))));
@@ -3231,6 +3462,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       if (id === 'markers' || state.layersAvailable[id]) setLayer(id, !state.layers[id]);
     });
     layerReset.addEventListener('click', resetLayers);
+    $$('[data-wall]').forEach(el=>el.addEventListener('click',()=>selectWallMode(el.dataset.wall)));
     $$('#btnHideUi2, #btnHideUi3').forEach((b) => b.addEventListener('click', () => setUiHidden(true)));
     uiRestore.addEventListener('click', () => setUiHidden(false));
     document.addEventListener('pointerdown', (e) => {
@@ -3278,7 +3510,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     });
     $$('[data-close]', modal).forEach((el) => el.addEventListener('click', closeModal));
     $$('[data-poster-close]', posterModal).forEach((el) => el.addEventListener('click', closePoster));
-    $$('.quality-switch button').forEach((b) => b.addEventListener('click', () => setQuality(b.dataset.quality)));
+    $$('[data-quality]').forEach((b) => b.addEventListener('click', () => setQuality(b.dataset.quality)));
     // climate
     btnClimate.addEventListener('click', (e) => { e.stopPropagation(); toggleClimate(); });
     cpClose.addEventListener('click', closeClimate);
@@ -3369,6 +3601,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       preset: state.preset,
       theme: state.preset,
       plain: state.preset === 'plain',
+      autoReduced: !!state.autoReduced && state.quality === 'auto' && state.preset !== 'plain',
       weather: state.weather,
       date: state.date,
       minutes: state.minutes,

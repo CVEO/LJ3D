@@ -1,1 +1,1 @@
-{"build_id":"r19-092a1c796d0b","version":"19.0","generated_at":"2026-12-17T04:36:57+00:00","content_tiles":363,"total_tris":9552726,"total_bytes":53731148,"ok":true,"errors":[],"decode":{"checked":363,"failed":0},"gates":{"geometry":true,"no_orphans":true,"monotonic_errors":true}}
+{"build_id":"r21-09d5944ff22b","version":"21.0","generated_at":"2026-12-17T07:09:20+00:00","content_tiles":394,"total_tris":7203540,"total_bytes":42562680,"ok":true,"errors":[],"decode":{"checked":394,"failed":0},"gates":{"geometry":true,"no_orphans":true,"monotonic_errors":true}}

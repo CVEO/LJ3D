@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=r19">
+  <link rel="stylesheet" href="assets/css/style.css?v=r21">
   <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
 </head>
 <body>
@@ -328,6 +328,14 @@
       <button type="button" class="modal-close layer-close" id="layersClose" aria-label="关闭图层"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
     </div>
     <div class="layer-list" id="layerList" role="group" aria-label="内容图层"></div>
+    <div class="layer-quality">
+      <div class="layer-sec-head"><span>围栏动效</span><small id="wallStatus" aria-live="polite"></small></div>
+      <div class="quality-switch" role="group" aria-label="围栏动效">
+        <button type="button" data-wall="system">跟随系统</button>
+        <button type="button" data-wall="on">开启</button>
+        <button type="button" data-wall="off">静止</button>
+      </div>
+    </div>
     <div class="layer-legend" id="layerLegend" aria-label="道路与桥隧图例">
       <div class="layer-sec-head"><span>道路与桥隧 · 图例</span><small>与场景内道路材质对应</small></div>
       <ul class="road-legend" id="roadLegend"></ul>
@@ -465,8 +473,9 @@
   <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
 </noscript>
 <script src="vendor/cesium/Cesium.js"></script>
-<script src="assets/js/data.js?v=r19"></script>
-<script src="assets/js/app.js?v=r19"></script>
+<script src="assets/js/data.js?v=r21"></script>
+<script src="assets/js/app.js?v=r21"></script>
 </body>
 </html>
+
 

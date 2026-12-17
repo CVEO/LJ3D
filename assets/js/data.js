@@ -163,7 +163,17 @@ window.LUOJIA = {
     {
       id: 'library_main', no: '13', name: '图书馆总馆', en: 'Main Library · A–E',
       tag: '万林之南、物理学院之北，A–E 栋围合庭院的新馆，珞珈山下的知识客厅。',
-      x: -72, y: -550, markerZ: 101.6, cam: [30, -805, 135], tgt: [-72, -560, 56],
+      x: -58, y: -546, markerZ: 101.6, cam: [0, -815, 165], tgt: [-66, -552, 56],
+    },
+    {
+      id: 'zhongnan_hospital', no: '14', name: '武汉大学中南医院', en: 'Zhongnan Hospital',
+      tag: '沿东湖路看向中南医院，门诊楼与住院楼分布在湖畔。',
+      x: -868.82, y: 1390.57, markerZ: 99, cam: [-775,1055,268], tgt: [-947,1488,56],
+    },
+    {
+      id: 'campus_hospital', no: '15', name: '武汉大学医院（文理学部）', en: 'Wuhan University Hospital',
+      tag: '从物理学院往东南走，校医院坐落在文理学部的坡地上。',
+      x: 35.11, y: -740.77, markerZ: 79, cam: [70,-848,104], tgt: [35,-743,58],
     },
   ],
 

@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=r25">
+  <link rel="stylesheet" href="assets/css/style.css?v=r26">
   <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
 </head>
 <body>
@@ -119,6 +119,8 @@
       </div>
       <div class="explore-sec">
         <div class="explore-sec-head"><span>地标</span><small id="exploreGroupCount">LANDMARKS</small></div>
+        <input class="place-search" id="placeSearch" type="search" autocomplete="off" placeholder="查找学院、宿舍、校门…" aria-label="查找校园地名" aria-controls="placeList">
+        <p id="placeEmpty" hidden>没找到匹配的地名，试试楼号或简称。</p>
         <ol class="place-list" id="placeList"></ol>
       </div>
     </div>
@@ -220,12 +222,12 @@
         <span class="brand-sub">武汉大学三维校园</span>
       </div>
       <div class="boot-main">
-        <p class="boot-kicker"><i></i> 三维艺术重建 · 从秋晨到冬夜</p>
+        <p class="boot-kicker"><i></i> 武汉大学 · 四季漫游</p>
         <h1 class="boot-title">
           <span class="bt-l1">如果武大，</span>
           <span class="bt-l2">是一个<span class="gold">开放世界</span></span>
         </h1>
-        <p class="boot-sub">从秋晨到冬夜，造一个可进入的珞珈</p>
+        <p class="boot-sub">沿樱花大道拾级而上，从樱顶望向东湖。</p>
 <p class="boot-desc" id="bootDesc">多处地标 <i>·</i> 数千栋建筑 <i>·</i> 一整座珞珈山<br>此刻，在你的浏览器里醒来。</p>
       </div>
       <div class="boot-foot">
@@ -256,11 +258,11 @@
         </div>
       </div>
     </div>
-    <div class="boot-caption" aria-hidden="true"><i></i> 珞珈山 <span>·</span> 金暮 <small>实机场景 · <span id="bootVer">v7</span></small></div>
+    <div class="boot-caption" aria-hidden="true"><i></i> 樱顶 <span>·</span> 春日 <small>实机场景 · <span id="bootVer">R26</span></small></div>
     <div class="boot-error" id="bootError" hidden>
       <p class="be-title">三维场景未能启动</p>
       <p class="be-body" id="bootErrorBody">当前浏览器未能启用 WebGL。请更新显卡驱动，或换用最新版 Chrome / Edge / Safari 后再来。</p>
-      <p class="be-actions"><button type="button" class="boot-skip" id="bootRetry">重新载入</button><span>仍可阅读 <button type="button" class="link-btn" id="bootCover">概念海报</button></span></p>
+      <p class="be-actions"><button type="button" class="boot-skip" id="bootRetry">重新载入</button><span>仍可阅读 <button type="button" class="link-btn" id="bootCover">三维校园实景渲染</button></span></p>
     </div>
   </section>
 
@@ -465,11 +467,11 @@
     </div>
   </div>
 
-  <!-- 概念海报（降级查看） -->
+  <!-- 三维校园实景渲染（降级查看） -->
   <div class="poster-modal" id="posterModal" hidden>
     <div class="modal-backdrop" data-poster-close></div>
     <figure class="poster-figure">
-      <img src="assets/img/cover.jpg" alt="《如果武大，是一个开放世界》概念海报" loading="lazy">
+      <img src="assets/img/cover.jpg" alt="《如果武大，是一个开放世界》三维校园实景渲染" loading="lazy">
       <button type="button" class="modal-close" data-poster-close aria-label="关闭"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
     </figure>
   </div>
@@ -482,10 +484,11 @@
   <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
 </noscript>
 <script src="vendor/cesium/Cesium.js"></script>
-<script src="assets/js/data.js?v=r25"></script>
-<script src="assets/js/campus.js?v=r25"></script>
-<script src="assets/js/flight.js?v=r25"></script>
-<script src="assets/js/app.js?v=r25"></script>
+<script src="assets/js/data.js?v=r26"></script>
+<script src="assets/js/campus.js?v=r26"></script>
+<script src="assets/js/places.js?v=r26"></script>
+<script src="assets/js/flight.js?v=r26"></script>
+<script src="assets/js/app.js?v=r26"></script>
 </body>
 </html>
 

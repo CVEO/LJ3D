@@ -81,19 +81,19 @@
   1495941966,
   1496250566
  ],
- "version": "25.0",
- "generatedAt": "2026-12-18T05:16:48.506514+00:00",
- "buildId": "r25-7f27c376fc79",
- "build_id": "r25-7f27c376fc79",
+ "version": "26.0",
+ "generatedAt": "2026-12-18T16:49:31.333227+00:00",
+ "buildId": "r26-d3a5c4b1aeec",
+ "build_id": "r26-d3a5c4b1aeec",
  "tileset": {
-  "buildId": "r25-7f27c376fc79",
+  "buildId": "r26-d3a5c4b1aeec",
   "heroCount": 35,
-  "contentTiles": 278,
-  "totalTriangles": 10466597,
-  "bytes": 65850823,
+  "contentTiles": 256,
+  "totalTriangles": 9884996,
+  "bytes": 62786079,
   "validationOk": true,
-  "validationSha256": "4c4371fa80fe28f2c0f49209a69e634048472a8f08bbe6b44cac90eb4ec1db63",
-  "validationBytes": 394,
-  "buildInfoSha256": "47e32f28710ea4208fecbb74fbaf83cb49af3f224613d84e4e4e4b693650eecb"
+  "validationSha256": "890956d70034b5d254ea9f50d6621350f1d21d60b7ddfbd0e74f859045aa3d4a",
+  "validationBytes": 393,
+  "buildInfoSha256": "b9d8d434c3697ef16f9ab75fa46f1ad762ce72a7dfdb3e27d2f7dbc2c9c406bd"
  }
 }

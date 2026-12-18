@@ -600,8 +600,16 @@
             material.diffuse *= 1.-.24*wet;
             if(crown && uSeason>.5){
               vec3 leaf=material.diffuse;
+              if (dist<170.) {
+                vec3 d=pos*vec3(6.1,7.3,5.3);
+                float s=sin(d.x+cos(d.y))*sin(d.z+d.y)+.42*cos(2.9*d.y+d.x)*sin(d.z*3.1);
+                float grain=fract(sin(dot(floor(pos*5.7),vec3(13.21,3.15,23.19)))*7501.);
+                float fade=1.-smoothstep(35.,170.,dist);
+                leaf*=1.+(.18*s+.16*sin(d.z*.48+d.x*.4)*cos(d.y*.33)+.35*(grain-.5))*fade;
+                if(kind==1. && uSeason==1.) leaf=mix(vec3(.51,.23,.28),vec3(1.,.83,.84),clamp(.57+.22*s+.34*(grain-.5),0.,1.));
+              }
               float luma=dot(leaf,vec3(.25,.64,.11));
-              if(uSeason==1.) leaf=kind==1.?mix(vec3(.58,.28,.34),vec3(1.,.84,.85),patches):leaf*vec3(1.14,1.19,.93);
+              if(uSeason==1.) leaf=kind==1.?mix(leaf,mix(vec3(.59,.26,.33),vec3(1.,.81,.83),patches),smoothstep(102.,170.,dist)):leaf*vec3(1.14,1.19,.93);
               if(uSeason==2.) leaf*=vec3(.84,.99,.96);
               if(uSeason==3. && kind<4.5) {
                 vec3 tone=kind==2.?vec3(.71,.119,.026):kind==3.?vec3(.67,.239,.043):vec3(.86,.5,.059);
@@ -2132,10 +2140,10 @@ async function initWaterOverlay() {
   function qualityParams() {
     const narrow = isNarrow(), low = state.quality === 'low', high = state.quality === 'high';
     const reduced = state.quality === 'auto' && state.autoReduced && state.preset !== 'plain';
-    const limit = low ? 920000 : high ? 3700000 : reduced ? 1000000 : narrow ? 1100000 : 2073600;
+    const limit = low ? 920000 : high ? 3700000 : reduced ? 920000 : narrow ? 1100000 : 2073600;
     const ratio = low ? 0.82 : high ? 1.75 : narrow ? 1.35 : 1;
     const scale = Math.min(window.devicePixelRatio || 1, ratio, Math.sqrt(limit / Math.max(1, window.innerWidth * window.innerHeight)));
-    return { scale, sse: low ? 22 : high ? 7 : reduced ? 18 : 16,
+    return { scale, sse: low ? 22 : high ? 7 : reduced ? 20 : 16,
       // Mixed tiles include the complete street block. Allow room for the
       // ancestors and the incoming block to coexist during a REPLACE transition.
       cache: (low ? 160 : high ? 384 : 256) * 1048576,
@@ -2304,6 +2312,9 @@ async function initWaterOverlay() {
     }
     if (window.__LUOJIA_WEB__) window.__LUOJIA_WEB__.__sky = { yh: +yh.toFixed(4), vis, plain, isMoon, body: +bo.toFixed(2), bx: +bx.toFixed(3), by: +by.toFixed(3), pitchDeg: +(pitch * 180 / Math.PI).toFixed(2) };
   }
+  // Rebuild the candidate list only when the camera leaves its 64 m cell.
+  // A full-cell margin covers movement up to the next refresh in all three axes.
+  let labelCell='', labelCandidates=[];
   function updateMarkers() {
     if (!state.layers.markers) return;
     if (!state.viewer || !state.entered || !C) return;
@@ -2319,6 +2330,8 @@ async function initWaterOverlay() {
     const narrow = isNarrow();
     const activeIdx = state.current;
     const closeMode = activeIdx >= 0;
+    const eye = C.Matrix4.multiplyByPoint(state.enuInv || (state.enuInv = C.Matrix4.inverseTransformation(state.enuFrame, new C.Matrix4())),camPos,scratchTo);
+    const ex=eye.x, ey=eye.y, ez=eye.z;
     // v7：遮挡区随折叠后的探索胶囊 / dock / 图层面板动态收放
     try {
       const mb = state.markerBlock || (state.markerBlock = {});
@@ -2327,18 +2340,34 @@ async function initWaterOverlay() {
       if (layerPanel && state.layerPanelOpen) { const r2 = layerPanel.getBoundingClientRect(); mb.layerLeft = r2.left; } else mb.layerLeft = 0;
     } catch (e) { /* noop */ }
     const items = [];
-    for (let i = 0; i < L.landmarks.length; i++) {
+    const cell=[Math.floor(ex/64),Math.floor(ey/64),Math.floor(ez/64),activeIdx,narrow,L.landmarks.length].join('/');
+    const radius=narrow?315:465;
+    if (cell!==labelCell) {
+      labelCell=cell;
+      for (const i of labelCandidates) els[i]?.classList.remove('is-on');
+      labelCandidates=[];
+      for (let i=0;i<L.landmarks.length;i++) {
+        const lm=L.landmarks[i];
+        if (closeMode ? i===activeIdx : !lm.extra || (ex-lm.x)**2+(ey-lm.y)**2+(ez-lm.markerZ)**2<(radius+112)**2)
+          labelCandidates.push(i);
+      }
+    }
+    for (const i of labelCandidates) {
       const lm = L.landmarks[i];
       const el = els[i];
       if (!el) continue;
-      if (hideAll || !state.layers[lm.layer || "heroes"]) { el.classList.remove('is-on'); continue; }
+      if (lm.extra && i!==activeIdx && (closeMode || (ex-lm.x)**2+(ey-lm.y)**2+(ez-lm.markerZ)**2 > radius**2)) {
+        if(el.classList.contains('is-on')) el.classList.remove('is-on');
+        continue;
+      }
+      if ((narrow && state.exploreOpen) || hideAll || !state.layers[lm.layer || "heroes"]) { el.classList.remove('is-on'); continue; }
       // close-up: label the active building at mid-height (its roof marker would sit above the frame);
       // other markers are hidden while focused so distant sites don't distract.
       const midHeight = lm.markerZ - .4 * Math.max(8, lm.markerZ - (lm.base_z ?? lm.markerZ - 32));
       // At a doorway the roof can be well above the frustum.
       const closeAnchor = lm.local ? Math.min(midHeight,lm.tgt[2]+.15*Math.hypot(lm.cam[0]-lm.tgt[0],lm.cam[1]-lm.tgt[1])) : midHeight;
       const anchorZ = closeMode && i === activeIdx ? closeAnchor : lm.markerZ;
-      const world = enuToWorld(lm.x, lm.y, anchorZ);
+      const world = anchorZ===lm.markerZ ? (lm.anchor || (lm.anchor=enuToWorld(lm.x,lm.y,anchorZ))) : enuToWorld(lm.x,lm.y,anchorZ);
       const to = C.Cartesian3.subtract(world, camPos, scratchTo);
       if (C.Cartesian3.dot(to, camDir) <= 0) { el.classList.remove('is-on'); continue; }
       const scr = scene.cartesianToCanvasCoordinates(world, scratchScr);
@@ -2346,7 +2375,7 @@ async function initWaterOverlay() {
       let blocked;
       if (narrow) {
         const dockH = state.markerBlock ? state.markerBlock.dockH || 0 : 0;
-        blocked = scr.y < 64 || scr.y > h - dockH - 18 || scr.x < 30 || scr.x > w - 30;
+        blocked = scr.y < 64 || (scr.x<156 && scr.y<132) || scr.y > h - dockH - 18 || scr.x < 30 || scr.x > w - 30;
       } else {
         const exOpen = !!state.exploreOpen;
         const exBottom = exOpen && state.markerBlock && state.markerBlock.explorerBottom ? state.markerBlock.explorerBottom : 0;
@@ -2360,9 +2389,9 @@ async function initWaterOverlay() {
       blocked ||= scr.x < width/2+7 || scr.x > w-width/2-7;
       items.push({ i, el, width, distance:C.Cartesian3.magnitude(to), x: scr.x, y: scr.y, active: i === activeIdx, show: !blocked && !offscreen && !tooNear });
     }
-    items.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0) || a.distance-b.distance || a.i - b.i);
+    items.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0) || Number(!!L.landmarks[a.i].extra)-Number(!!L.landmarks[b.i].extra) || a.distance-b.distance || a.i - b.i);
     const placed = [];
-    const minY = 43, cap=narrow?5:10;
+    const minY = 43, cap=narrow?6:14;
     for (const it of items) {
       let show = it.show;
       if (show && (placed.length>=cap || placed.some((p) => Math.abs(p.x-it.x)<(p.width+it.width)*.5+12 && Math.abs(p.y-it.y)<minY))) show = false;
@@ -2447,7 +2476,7 @@ async function initWaterOverlay() {
 
   /* ---- 探索面板（默认折叠；选场景/地标后自动收起） ---- */
   function setExploreOpen(open) {
-    const want = !!open && !isNarrow();
+    const want = !!open;
     state.exploreOpen = want;
     if (explorerEl) explorerEl.classList.toggle('is-open', want);
     if (exploreToggle) exploreToggle.setAttribute('aria-expanded', want ? 'true' : 'false');
@@ -2733,7 +2762,7 @@ async function initWaterOverlay() {
     infoKicker.textContent = kicker;
     if (cur < 0 && !sc) infoTitle.innerHTML = '一座山，一片湖，<br>一座校园。';
     else infoTitle.textContent = title;
-    infoEn.textContent = en;
+    infoEn.textContent = en || 'WUHAN UNIVERSITY';
     infoTag.textContent = tag;
     infoBack.hidden = cur < 0 && !sc;
     if (infoBadge) {
@@ -3417,7 +3446,7 @@ async function initWaterOverlay() {
       if (state.viewer) { try { state.viewer.resize(); } catch (e) { /* noop */ } }
       if (state.snow.active) snowResize();
       if (state.rain.active) rainResize();
-      if (isNarrow() && state.exploreOpen) setExploreOpen(false);
+      // Keep the search panel open when the on-screen keyboard changes the viewport.
       applyQuality();
     }, 180);
   }
@@ -3476,6 +3505,24 @@ async function initWaterOverlay() {
       if (layerPanel.contains(e.target) || btnLayers.contains(e.target)) return;
       closeLayers();
     }, true);
+    const search = $('#placeSearch');
+    const normalize = s => s.trim().toLowerCase().replace(/信部/g,'信息学部').replace(/国重/g,'全国重点实验室').replace(/[ ·、]/g,'');
+    search.addEventListener('input', () => {
+      const key = normalize(search.value);
+      if(key) search.scrollIntoView({block:'nearest'});
+      let count = 0;
+      L.landmarks.forEach((lm,i) => {
+        const text = normalize([lm.name,lm.short,lm.hist,lm.en,lm.id==='liesmars_main'?'测绘遥感国重':''].join(' '));
+        placeList.children[i].hidden = !text.includes(key);
+        if (!placeList.children[i].hidden) count++;
+      });
+      $('#placeEmpty').hidden=!!count;
+      exploreGroupCount.textContent = count+'处 · LANDMARKS';
+    });
+    search.addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key==='Enter') placeList.querySelector('li:not([hidden]) button')?.click();
+    });
     placeList.addEventListener('click', (e) => { const b = e.target.closest('.place'); if (b) selectLandmark(Number(b.dataset.idx), { scrollChip: true }); });
     dockChips.addEventListener('click', (e) => {
       const b = e.target.closest('.chip'); if (!b) return;

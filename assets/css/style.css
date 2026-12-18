@@ -1325,6 +1325,13 @@ kbd { display: inline-block; padding: 2px 7px; border-radius: 5px; border: 1px s
 
 /* ---- 图层关闭（地标标记） ---- */
 .markers.is-off { display: none !important; }
+.markers .marker:not(.is-on) {visibility:hidden;pointer-events:none}
+.markers .marker.is-on .mk-name {opacity:1;max-width:164px}
+.markers .marker.is-on .mk-no {display:none}
+.markers .marker:not(.is-active) .mk-body {background:rgba(22,45,43,.84);border-color:rgba(255,251,211,.55);box-shadow:0 2px 8px rgba(12,28,26,.19)}
+.markers .marker.is-on .mk-body {padding-inline:10px;letter-spacing:.03em}
+.markers .marker.is-on .mk-pin {width:5px;height:5px;background:#ffe9ac;box-shadow:0 0 0 2px #1b3c39a8}
+.markers .marker:focus-visible .mk-body {outline:2px solid white}
 
 /* ---- 隐藏界面（H / ?ui=clean）：只留 3D 画面 + 角落「显示界面」 ---- */
 .ui-restore {

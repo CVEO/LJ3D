@@ -1,1 +1,12 @@
-{"build_id":"r21-09d5944ff22b","version":"21.0","generated_at":"2026-12-17T07:09:20+00:00","content_tiles":394,"total_tris":7203540,"total_bytes":42562680,"pipeline":"WHU3D static HLOD","layers":{"env":{"files":37,"bytes":5660360,"tris":836924,"by_lod":{"world":{"count":1,"bytes":272000,"tris":28973},"region":{"count":4,"bytes":512588,"tris":28973},"L0":{"count":16,"bytes":2261588,"tris":325598},"L1":{"count":16,"bytes":2614184,"tris":453380}}},"ctx":{"files":84,"bytes":11485480,"tris":1721086,"by_lod":{"world":{"count":1,"bytes":361480,"tris":53999},"region":{"count":4,"bytes":601484,"tris":81271},"L0":{"count":14,"bytes":704992,"tris":87136},"L1":{"count":14,"bytes":2813072,"tris":428790},"L2":{"count":51,"bytes":7004452,"tris":1069890}}},"forest":{"files":134,"bytes":7435828,"tris":1593060,"by_lod":{"world":{"count":1,"bytes":51896,"tris":11544},"region":{"count":4,"bytes":223236,"tris":47280},"L0":{"count":13,"bytes":341128,"tris":89400},"L1":{"count":13,"bytes":2729208,"tris":626298},"L2":{"count":103,"bytes":4090360,"tris":818538}}},"traffic":{"files":29,"bytes":3184736,"tris":800733,"by_lod":{"world":{"count":1,"bytes":275016,"tris":60206},"region":{"count":4,"bytes":342876,"tris":77351},"L0":{"count":12,"bytes":1217228,"tris":315367},"L1":{"count":12,"bytes":1349616,"tris":347809}}},"hero":{"files":110,"bytes":14796276,"tris":2251737,"by_lod":{"world":{"count":1,"bytes":145440,"tris":19486},"region":{"count":4,"bytes":470868,"tris":63520},"L0":{"count":35,"bytes":1277352,"tris":169995},"L1":{"count":35,"bytes":4740696,"tris":690985},"L2":{"count":35,"bytes":8161920,"tris":1307751}}}}}
+{
+ "build_id": "r25-7f27c376fc79",
+ "version": "25.0",
+ "generated_at": "2026-12-18T05:16:48.506514+00:00",
+ "content_tiles": 278,
+ "total_tris": 10466597,
+ "total_bytes": 65850823,
+ "subtrees": 13,
+ "textures": 37,
+ "pipeline": "WHU spatial compiler",
+ "heroCount": 35
+}

@@ -12,12 +12,12 @@ window.LUOJIA = {
   /* 场景预设（顶栏气候按钮 / 面板 8 枚）：time = 北京时间 HH:MM，weather = 天气态；plain = 无特效模式（固定标准日光） */
   presets: [
     { id: 'sunny', label: '大晴', icon: 'sun',   time: '12:00', weather: 'clear',  date: null,         desc: '正午大晴 · 高日照 · 清晰阴影' },
-    { id: 'dawn',  label: '晨雾', icon: 'mist',  time: '07:10', weather: 'mist',   date: '2026-11-07', desc: '秋晨薄雾 · 低角度暖阳 · 湖面氤氲' },
-    { id: 'dusk',  label: '金黄昏', icon: 'dusk', time: '17:20', weather: 'clear',  date: '2026-11-07', desc: '金黄昏 · 低角度暖阳 · 长影与剪影' },
-    { id: 'blue',  label: '蓝调', icon: 'blue',  time: '18:05', weather: 'clear',  date: '2026-11-07', desc: '蓝调 · 日落之后 · 冷暖交界，灯火初上' },
-    { id: 'night', label: '夜',   icon: 'moon',  time: '21:30', weather: 'clear',  date: '2026-11-07', desc: '夜 · 冷月光 · 窗灯与路灯 · 星月同框' },
-    { id: 'rain',  label: '雨',   icon: 'rain',  time: '18:40', weather: 'rain',   date: '2026-11-07', desc: '雨夜 · 斜雨丝 · 湿润街面 · 远处闪电' },
-    { id: 'snow',  label: '雪',   icon: 'snow',  time: '19:10', weather: 'snow',   date: '2026-11-07', desc: '雪 · 冷蓝冬夜 · 分层飘雪 · 暖灯' },
+    { id: 'dawn',  label: '晨雾', icon: 'mist',  time: '07:10', weather: 'mist',   date: null, desc: '晨间薄雾 · 低角度暖阳 · 湖面氤氲' },
+    { id: 'dusk',  label: '金黄昏', icon: 'dusk', time: '17:20', weather: 'clear',  date: null, desc: '金黄昏 · 低角度暖阳 · 长影与剪影' },
+    { id: 'blue',  label: '蓝调', icon: 'blue',  time: '18:05', weather: 'clear',  date: null, desc: '蓝调 · 日落之后 · 冷暖交界，灯火初上' },
+    { id: 'night', label: '夜',   icon: 'moon',  time: '21:30', weather: 'clear',  date: null, desc: '夜 · 冷月光 · 窗灯与路灯 · 星月同框' },
+    { id: 'rain',  label: '雨',   icon: 'rain',  time: '18:40', weather: 'rain',   date: null, desc: '雨夜 · 斜雨丝 · 湿润街面 · 远处闪电' },
+    { id: 'snow',  label: '雪',   icon: 'snow',  time: '19:10', weather: 'snow',   date: null, desc: '雪 · 冷蓝冬夜 · 分层飘雪 · 暖灯' },
     { id: 'plain', label: '无特效', icon: 'plain', time: '12:00', weather: 'clear', date: null, chip: '标准', plain: true, desc: '无特效 · 固定标准日光 · 关闭天气 / 雨雪 / 晨昏 / 夜灯' },
   ],
 
@@ -83,7 +83,7 @@ window.LUOJIA = {
   { id: 'forest', name: '森林与绿地', desc: '珞珈山林木与校园绿地' },
   { id: 'env', name: '地面与水面', desc: '地形、铺装、运动场与湖面' },
   { id: 'boundary', name: '武大边界', desc: '青玉光栅围墙 · 墨青基座 · 月白顶轨' },
-  { id: 'markers', name: '地标标记', desc: '场景中的地标名牌' },
+  { id: 'markers', name: '地标导航', desc: '统一显示校园地名，点击可飞往该处' },
 ],
 
   /* 道路与桥隧图例（4 类；取色对齐 traffic 层实测材质：asphalt #46494E+#B2AC9D / concrete #BCBEC0+#E6E4DE / asphalt_tun #34373C+#7A8088 / plaza #BEB6A5+#CCD4DC，仅在图层面板内展示） */

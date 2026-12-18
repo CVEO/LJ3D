@@ -134,6 +134,8 @@
   const cpTimeLabel = $('#cpTimeLabel');
   const cpTimeHint = $('#cpTimeHint');
   const cpWeathers = $('#cpWeathers');
+  const seasons = ['spring','summer','autumn','winter'];
+  const seasonDates = ['03-24','07-18','11-18','01-20'];
   const cpLive = $('#cpLive');
   const cpLiveLabel = $('#cpLiveLabel');
   const cpLiveNote = $('#cpLiveNote');
@@ -162,14 +164,12 @@
   const aboutStats = $('#aboutStats');
 
   /* -------------------------------------------------------------- CONST */
-// R2.1 A-02: desktop overview raised (z 300→235, pitch −16.9°→−12.5°) so the true horizon / sky band (~8%) is in frame
-// (stars at night, sunset at dusk, no dark top band); mobile keeps its own overview (already has sky).
-const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
-  const OVERVIEW_MOBILE = { cam: [760, -1400, 450], tgt: [30, -145, 66] };
+  const OVERVIEW_DESKTOP = { cam: [75,-421,263], tgt: [14,-36,81] };
+  const OVERVIEW_MOBILE = { cam: [68,-378,253], tgt: [8,-55,81] };
   const AERIAL_DESKTOP = L.overview.aerial;
-  const AERIAL_MOBILE = { cam: [960, -1580, 660], tgt: [30, -125, 55] };
+  const AERIAL_MOBILE = { cam: [212,-845,860], tgt: [6,-214,58] };
   let TILE_TOTAL = 0; /* v7: 由 tileset/validation.json + assets/manifest.json 动态填充（见 loadMeta） */
-  const TOUR = { overviewFly: 3.0, fly: 2.6, dwell: 5.0, overviewDwell: 4.0 };
+
   const TINTS = (L.lightTints || ['#ffd08a']).map((h) => { const c = hexToRgb(h); return c; });
   const DIRS = ['北', '东北', '东', '东南', '南', '西南', '西', '西北'];
   const LIVE_URL = 'https://api.open-meteo.com/v1/forecast?latitude=30.5425&longitude=114.35805&current=weather_code,cloud_cover,precipitation,wind_speed_10m,is_day,temperature_2m&timezone=Asia%2FShanghai&forecast_days=1';
@@ -212,7 +212,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
 
   /* -------------------------------------------------------------- STATE */
   const DEFAULT_LAYERS = Object.freeze({
-    heroes: true, ctx: true, traffic: true, forest: true, env: true, boundary: true, markers: false
+    heroes: true, ctx: true, traffic: true, forest: true, env: true, boundary: false, markers: true
   });
   const state = {
     entered: false,
@@ -220,6 +220,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     preset: 'plain',
     weather: 'clear',
     date: '2026-12-15',
+    season: '',
     minutes: 720,
     autoTime: false,
     autoTimer: 0,
@@ -267,7 +268,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     dockWasCollapsed: false,
     toastTimer: 0,
     streamSince: 0,
-    tour: { active: false, paused: false, idx: 0, phase: 'idle', raf: 0, timer: 0, orbit: null, flyToken: 0, resumePhase: 'fly' },
+    tour: { active: false, paused: false, idx: 0, phase: 'idle', raf: 0, path: null, elapsed: 0, fraction: 0 },
     pendingLive: false,
     // v7 UI：探索 / 场景 / 图层 / 隐藏界面 / 动态元数据
     scene: null,
@@ -327,12 +328,13 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
   }
   function stationView(stationIdx) {
     if (stationIdx <= 0) return overviewView(false);
-    return landmarkView(stationIdx - 1, false);
+    return landmarkView(stationMeta(stationIdx).idx, false);
   }
   function stationMeta(stationIdx) {
     if (stationIdx <= 0) return { kicker: '序 · 珞珈山', name: '一座山，一片湖，一座校园', no: '00', tag: L.overview.tag, idx: -1 };
-    const lm = L.landmarks[stationIdx - 1];
-    return { kicker: '探索 ' + lm.no + ' / ' + state.total, name: lm.name, no: lm.no, tag: lm.tag, idx: stationIdx - 1 };
+    const [chapter,id]=L.guide[stationIdx-1];
+    const idx=L.landmarks.findIndex(x=>x.id===id),lm=L.landmarks[idx];
+    return { kicker: chapter, name: lm.name, no: pad2(stationIdx), tag: lm.tag, idx };
   }
   const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五'];
   function cnNum(n) { return CN_NUM[n] || String(n); }
@@ -377,7 +379,9 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     az = ((az % 360) + 360) % 360;
     return { alt, az, decl };
   }
+  let cachedSun;
   function solarDay(dateStr) {
+    if(cachedSun?.date===dateStr)return cachedSun.value;
     let rise = null, set = null, noon = null, maxAlt = -99;
     let prev = null;
     for (let m = 0; m < 1440; m += 2) {
@@ -389,7 +393,8 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
       if (s > maxAlt) { maxAlt = s; noon = m; }
       prev = s;
     }
-    return { rise: rise === null ? 0 : rise, set: set === null ? 1439 : set, noon: noon === null ? 720 : noon, maxAlt };
+    cachedSun={date:dateStr,value:{rise:rise??0,set:set??1439,noon:noon??720,maxAlt}};
+    return cachedSun.value;
   }
   function azLabel(az) { return DIRS[Math.round((((az % 360) + 360) % 360) / 45) % 8]; }
   function sunDirWorld(az, el, travel) {
@@ -440,50 +445,41 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     const w = state.weather;
     const W = WEATHER_TUNE[w] || WEATHER_TUNE.clear;
     const phase = phaseOf(alt, state.minutes, w);
-    const moon = alt < -3.5;
-    const az = moon ? 166 : azSun;
-    const el = moon ? 38 : Math.max(alt, 1.2); // keep low sun slightly lifted for a clean grazing light
-    const dir = sunDirWorld(az, el, true); // DirectionalLight.direction = travel direction (verified with shadows)
-    let col, intensity, ibl, fog, bg;
-    if (!moon) {
-      const d = smooth(-3.5, 26, alt);
-      col = sunColor(alt);
-      intensity = (3.0 + 5.8 * d) * W.att;
-      if (alt < 12 && alt > -1) intensity *= 1.85; // golden-hour facades (grazing light)
-      ibl = (0.80 + 0.42 * d) * W.ibl;
-      if (alt < 12 && alt > -1) ibl += 0.26;
-      fog = (0.00013 - 0.00008 * d) + W.fogAdd;
-      const pb = PHASE_BG[phase] || PHASE_BG.day;
-      bg = [pb[0], pb[1], pb[2]];
-    } else {
-      const m = smooth(-4, -20, alt);
-      col = [0.64, 0.76, 1.0];
-      intensity = (1.95 + 0.9 * m) * W.nightAtt;
-      ibl = (0.60 + 0.10 * m) * W.nightIbl;
-      fog = 0.00013 + W.fogAdd;
-      bg = PHASE_BG[phase] ? PHASE_BG[phase].slice() : [0.025, 0.04, 0.075];
+    // Continuous blue hour. Keep wet surfaces, lamp onset and the sky on the same clock.
+    const daylight=smooth(-9,6,alt), sun=smooth(-6,1,alt), high=smooth(0,38,alt);
+    const moon=alt < -4;
+    const blend=(a,b,f)=>a.map((x,i)=>lerp(x,b[i],f));
+    const lunar=sunDirWorld(166,38,true), direct=sunDirWorld(azSun,Math.max(alt,1.2),true);
+    const mixed=blend(lunar,direct,sun);
+    const dir=mixed.map(v=>v/Math.max(.001,Math.hypot(...mixed)));
+    const col=blend([.66,.76,.98],sunColor(alt),sun);
+    const glow=1.2*smooth(-3,6,alt)*(1-smooth(7,24,alt));
+    const bounce=.21*W.att*smooth(-5,1,alt)*(1-smooth(7,22,alt));
+    const intensity=lerp(1.52*W.nightAtt, (3.5+3.65*high+glow)*W.att,daylight);
+    const ibl=lerp(.66*W.nightIbl,(1.18+.1*high)*W.ibl,daylight);
+    const fog=.000115-.000068*high+W.fogAdd;
+    const twilight=state.minutes<day.noon?'dawn':'dusk';
+    function sky(palette,tint){
+      const dark=blend(palette.night,palette.twilight,smooth(-14,-5,alt));
+      const warm=blend(palette[twilight],palette.day,smooth(1,17,alt));
+      let tone=blend(dark,warm,smooth(-5,2,alt));
+      return tint?blend(tone,tint,.18+.56*daylight):tone;
     }
-    if (w === 'mist') { ibl = Math.max(ibl, 1.30); intensity *= 0.76; fog = Math.max(fog, 0.00046); }
-    if (w === 'cloudy') { ibl = Math.max(ibl, 1.14); intensity *= 0.58; fog = Math.max(fog, 0.00018); }
-    if (w === 'rain') { ibl = Math.max(ibl, 1.00); intensity *= 0.56; fog = Math.max(fog, 0.00042); }
-    if (w === 'snow') { ibl = Math.max(ibl, 1.00); intensity *= 0.70; fog = Math.max(fog, 0.00032); }
-    if (W.bg) bg = W.bg.slice();
-    let haze = (PHASE_HAZE[phase] || PHASE_HAZE.day).slice();
-    if (WEATHER_HAZE[w]) haze = WEATHER_HAZE[w].slice();
-    let lamp;
-    const l0 = w === 'rain' ? 11 : w === 'snow' ? 9 : (w === 'mist' || w === 'cloudy') ? 6 : 5.5;
-    const l1 = w === 'rain' ? -1 : w === 'snow' ? -2 : -3.5;
-    lamp = smooth(l0, l1, alt);
-    if ((w === 'rain' || w === 'snow') && alt < 6) lamp = Math.max(lamp, 0.62);
-    return { dir, color: col, intensity, ibl, fog, bg, haze, lamp, phase, weather: w, alt, az: azSun, moon, day };
+    const bg=sky(PHASE_BG,W.bg),haze=sky(PHASE_HAZE,WEATHER_HAZE[w]);
+    const lamp=1-smooth(-5,w==='clear'?5:w==='rain'?11:8,alt);
+    return { dir, color: col, intensity, bounce, ibl, fog, bg, haze, lamp, phase, weather: w, alt, az: azSun, moon, day };
   }
 
   // Surface weather and atmospheric perspective. Use eye-relative coordinates for precision.
   function campusMaterial() {
     const shader = new C.CustomShader({
       uniforms: {
+        uLayers: {type:C.UniformType.VEC4, value:new C.Cartesian4(1,1,1,1)},
+        uGround: {type:C.UniformType.FLOAT, value:1},
         uSitePads: {type: C.UniformType.FLOAT, value: 0},
+        uSeason: {type: C.UniformType.FLOAT, value: 0},
         uCampus: {type: C.UniformType.VEC4, value: new C.Cartesian4()},
+        uSkylight: {type: C.UniformType.FLOAT, value: 0},
         uSkyTint: {type: C.UniformType.VEC3, value: new C.Cartesian3()},
         uEyeENU: {type: C.UniformType.VEC3, value: new C.Cartesian3()}
       },
@@ -509,16 +505,30 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
         void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
           vec3 eye = fsInput.attributes.positionEC;
           vec3 delta = czm_inverseViewRotation * eye;
-          vec3 up = vec3(-.355, .785, .508);
+          vec3 up = vec3(-.35521412, .78458799, .50817774);
           vec3 worldNormal = czm_inverseViewRotation * material.normalEC;
           float exposure = smoothstep(.37,.93,dot(worldNormal,up));
           float dist = length(eye);
           vec3 pos = uEyeENU + vec3(dot(delta,vec3(-.91098516,-.41243914,0.)),dot(delta,vec3(.20959239,-.46294238,.86125222)),dot(delta,up));
           // The school pads are flat DSH assets. Clip the competing ground layer
           // strictly inside their footprints, in metres in the common ENU frame.
-          if (material.emissive.b > .001 && material.emissive.r < .00001 && material.emissive.g < .00001) {
+          // R23 opaque GLBs store a per-surface class in the unused alpha byte.
+          float kind=floor(255.*(1.-fsInput.attributes.color_0.a)+.5);
+          bool forest=kind>=1. && kind<=8.;
+          bool crown=forest && kind<=6.;
+          bool context=kind==9. || kind==10. || kind==14. || kind==17.;
+          bool ground=kind==13. || kind==15.;
+          if ((forest && uLayers.x<.5) || (context && uLayers.y<.5) ||
+              (kind==11. && uLayers.z<.5) || ((kind==12. || kind==16.) && uLayers.w<.5) ||
+              (ground && uGround<.5)) discard;
+          if (crown && kind<4.5 && uSeason==4.) discard;
+          if (kind==8. && uSeason!=4.) discard;
+          material.alpha=1.;
+          bool substrate=kind==13.;
+          if (crown) material.emissive=vec3(0.);
+          if (substrate) {
             material.emissive = vec3(0.);
-            if (uSitePads > .5 && dist < 1250.) {
+            if (uSitePads > .5) {
               if (pos.x > -145. && pos.x < 28. && pos.y < -442. && pos.y > -665. && pos.z > 40.51) {
                 // Trim only inside the transformed library base slab. The east
                 // return wall closes the cut where the hillside rises above it.
@@ -533,8 +543,8 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
                 apron(material,pos.xy,vec2(-534.0,-764.5),vec2(21.0,12.0),-.87965,dist);
               if (pos.x > -164. && pos.x < -66. && pos.y > 148. && pos.y < 197. && exposure > .6)
                 apron(material,pos.xy,vec2(-115.1,177.3),vec2(19.,7.7),.1082,dist);
-              if (pos.x > -1100. && pos.x < -735. && pos.y > 1390. && pos.y < 1830.) {
-                apron(material,pos.xy,vec2(-875.74,1431.0),vec2(13.0,6.4),.04245,dist);
+              if (pos.x > -1100. && pos.x < -735. && pos.y > 1320. && pos.y < 1830.) {
+                apron(material,pos.xy,vec2(-873.5,1355.25),vec2(22.0,7.4),-.2869,dist);
                 apron(material,pos.xy,vec2(-985.69,1433.3),vec2(6.2,5.6),.043,dist);
                 apron(material,pos.xy,vec2(-1080.4,1418.5),vec2(10.,6.),1.61,dist);
                 apron(material,pos.xy,vec2(-975.98,1610.9),vec2(12.,6.5),.038,dist);
@@ -566,53 +576,18 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
             material.emissive = vec3(0.);
           }
           float patches = .5 + .25*sin(pos.x*.71+pos.y*.24) + .25*sin(pos.y*.39-pos.x*.2);
-          bool pane = material.emissive.r > .0001 && material.emissive.g < .00001 && material.emissive.b < .00001;
-          bool proxy = material.emissive.g > .0001 && material.emissive.r < .00001 && material.emissive.b < .00001;
-          // Every context wall has the same facade UVs at all five levels.
-          // Each 96-unit range encodes a window style. U counts whole bays,
-          // V counts storeys relative to this building's own ground floor.
-          vec2 wallUV = fsInput.attributes.texCoord_0;
-          if (proxy) {
-            material.emissive = vec3(0.);
-            pane = wallUV.x > 8. && wallUV.x < 24.;
-          }
-          if (proxy && wallUV.x > 90.) {
-            float family = floor((wallUV.x + .1) / 96.);
-            vec2 grid = wallUV - vec2(family * 96.,0.);
-            vec2 pixel = max(fwidth(grid)*.56,vec2(.001));
-            vec2 offset = fract(grid)-.5;
-            vec2 cell = abs(offset);
-            vec2 visible = 1.-smoothstep(vec2(.12),vec2(.42),pixel);
-            float detail = min(visible.x,visible.y);
-            bool curtain = family == 3.;
-            vec2 halfSize = curtain ? vec2(.466,.411) : (family == 2. ? vec2(.427,.297) : vec2(.283,.285));
-            if (family==4. && offset.y>.15) cell.y += .14*pow(cell.x/.295,2.);
-            vec2 opening = 1.-smoothstep(halfSize-pixel,halfSize+pixel,cell);
-            opening = mix(2.*halfSize,opening,visible);
-            float edge = smoothstep(-pixel.y,pixel.y,grid.y);
-            float glazing = opening.x*opening.y*edge;
-            float seed = floor(dot(worldNormal,vec3(53.,131.,89.))+.5);
-            float variation = fract(sin(dot(floor(grid),vec2(15.91,27.14))+seed)*348.17);
-            float bright = 1.+(variation-.5)*.32*detail;
-            vec3 tint = (curtain ? vec3(.067,.155,.186) : vec3(.037,.085,.101))*bright;
-            // The frame and glass share a single opaque triangle surface.
-            if (curtain) {
-              float band = mix(.18,smoothstep(.408-pixel.y,.408+pixel.y,cell.y),visible.y);
-              vec3 frame = mix(vec3(.32,.399,.405),vec3(.102,.181,.206),band);
-              material.diffuse = mix(material.diffuse,frame,edge);
-              tint *= 1.+.19*offset.y*detail;
-            } else {
-              float sharp = 1.-smoothstep(.015,.065,max(pixel.x,pixel.y));
-              float bar = (1.-smoothstep(.006,.018,cell.x))*sharp;
-              tint = mix(tint,material.diffuse*.68,bar);
-              vec2 bevel = 1.-smoothstep(halfSize+.02-pixel,halfSize+.02+pixel,cell);
-              float rim = max(0.,bevel.x*bevel.y-glazing)*sharp*edge;
-              material.diffuse *= 1.-rim*.36;
-            }
-            material.diffuse = mix(material.diffuse,tint,glazing);
-            material.roughness = mix(material.roughness,.34,glazing);
-            float lit = mix(.115,step(.76,variation)*.53,detail);
-            material.emissive = vec3(1.,.64,.29)*lit*glazing*uCampus.z;
+          bool pane = kind==14. || kind==16.;
+          bool proxy = context;
+          if (kind==9.) {
+            // Texture filtering supplies the wall colour at every distance.
+            float value=dot(material.diffuse,vec3(.25,.63,.12));
+            float glass=(1.-smoothstep(.15,.34,value))*smoothstep(-.015,.05,material.diffuse.b-material.diffuse.r);
+            vec3 room=floor(pos/vec3(4.8,4.8,3.4));
+            float occ=fract(sin(dot(room,vec3(5.7,19.2,31.1)))*9431.);
+            material.emissive=vec3(1.,.65,.34)*glass*uCampus.z*(.04+.46*step(.7,occ));
+            material.roughness=mix(.84,.32,glass);
+          } else if(kind==17.) {
+            material.emissive=material.diffuse*(.17+uCampus.z*1.15);
           } else if (pane) {
             vec3 cell = floor(pos / vec3(4.8,4.8,3.4));
             float occupancy = fract(sin(dot(cell,vec3(11.12,7.17,19.41)))*873.21);
@@ -623,11 +598,35 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
             float wet = exposure*uCampus.x*(.55+.45*patches);
             material.roughness = mix(material.roughness,.25,wet);
             material.diffuse *= 1.-.24*wet;
+            if(crown && uSeason>.5){
+              vec3 leaf=material.diffuse;
+              float luma=dot(leaf,vec3(.25,.64,.11));
+              if(uSeason==1.) leaf=kind==1.?mix(vec3(.58,.28,.34),vec3(1.,.84,.85),patches):leaf*vec3(1.14,1.19,.93);
+              if(uSeason==2.) leaf*=vec3(.84,.99,.96);
+              if(uSeason==3. && kind<4.5) {
+                vec3 tone=kind==2.?vec3(.71,.119,.026):kind==3.?vec3(.67,.239,.043):vec3(.86,.5,.059);
+                leaf=mix(leaf,tone*clamp(.42+luma*2.,.4,1.),.64+.27*patches);
+              }
+              if(uSeason==4.) leaf*=vec3(.76,.88,.93);
+              material.diffuse=leaf;
+            }
+            if(substrate && uSeason==3. && dist<375.){
+              float fleck=fract(sin(dot(floor(pos.xy*7.),vec2(35.61,73.23)))*357.91);
+              float litter=smoothstep(.63,.88,patches)*exposure*(.22+.58*step(.76,fleck)*(1.-smoothstep(15.,60.,dist)));
+              material.diffuse=mix(material.diffuse,vec3(.43,.19,.035),litter*(1.-smoothstep(210.,375.,dist)));
+            }
             float snow = exposure*uCampus.y*(.65+.26*patches);
+            if (kind==11.) snow*=.13;
+            if (kind==15.) snow*=.36;
+            if (crown) snow*=.57;
+            if (kind==7. || kind==8.) snow*=.2;
+            if(!crown && !substrate && !proxy) snow*=smoothstep(.04,.20,material.diffuse.g);
             material.diffuse = mix(material.diffuse,vec3(.81,.87,.96),snow);
             material.roughness = mix(material.roughness,.98,snow);
           }
           float fog = min(.68,1.-exp(-uCampus.w*max(0.,dist-95.)*(1.-smoothstep(1300.,4500.,uEyeENU.z))));
+          // Low-angle skylight fills shadows before lamps take over at dusk.
+          material.emissive += material.diffuse * vec3(1.,.79,.62) * uSkylight;
           material.emissive += material.diffuse * (.07-.06*uCampus.z) * (1.-exposure);
           material.emissive = mix(material.emissive,uSkyTint,fog);
           material.diffuse *= 1.-fog;
@@ -642,9 +641,11 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     const plain = state.preset === 'plain';
     const weather = plain ? '' : state.weather;
     const haze = v.haze || v.bg;
+    state.surface.setUniform('uSkylight',plain ? 0 : v.bounce || 0);
     state.surface.setUniform('uSkyTint',new C.Cartesian3(...haze.map(x=>x*x)));
+    state.surface.setUniform('uSeason',plain?0:seasons.indexOf(state.season)+1);
     state.surface.setUniform('uCampus',new C.Cartesian4(
-      +(weather==='rain'), +(weather==='snow'), plain ? 0 : v.lamp,
+      +(weather==='rain'), +(state.season==='winter' && !plain), plain ? 0 : v.lamp,
       plain ? 0 : weather==='mist' ? .00072 : weather==='rain' ? .00042 : weather==='snow' ? .00036 : .00009));
   }
   function applyEnvValues(v) {
@@ -696,6 +697,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     a.ibl = mix(a.ibl, b.ibl);
     a.fog = mix(a.fog, b.fog, 1200);
     a.lamp = mix(a.lamp, b.lamp);
+    a.bounce = mix(a.bounce, b.bounce || 0);
     for (let i = 0; i < 3; i++) {
       a.color[i] = mix(a.color[i], b.color[i]);
       a.bg[i] = mix(a.bg[i], b.bg[i]);
@@ -715,7 +717,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     env.raf = requestAnimationFrame(envTick);
   }
   function cloneEnv(v) {
-    return { dir: v.dir.slice(), color: v.color.slice(), bg: v.bg.slice(), haze: (v.haze || v.bg).slice(), intensity: v.intensity, ibl: v.ibl, fog: v.fog, lamp: v.lamp, phase: v.phase, weather: v.weather, alt: v.alt, az: v.az, moon: v.moon, day: v.day, plain: !!v.plain };
+    return { dir: v.dir.slice(), color: v.color.slice(), bg: v.bg.slice(), haze: (v.haze || v.bg).slice(), intensity: v.intensity, ibl: v.ibl, fog: v.fog, bounce: v.bounce || 0, lamp: v.lamp, phase: v.phase, weather: v.weather, alt: v.alt, az: v.az, moon: v.moon, day: v.day, plain: !!v.plain };
   }
   function applyMomentNow(immediate) {
     const tgt = computeEnvTarget();
@@ -765,7 +767,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     if (q === 'low') return { shadows: false, ao: false, bloom: false, shadowSize: 1024 };
     // keep boot light while tiles stream in: enable shadows/AO/bloom after initial settle
     if (!state.tilesReady && state.tileLoads < 14) return { shadows: false, ao: false, bloom: false, shadowSize: 2048 };
-    const shadows = true;
+    const shadows = env.weather==='clear' && env.alt>2;
     const shadowSize = narrow || (q === 'auto' && state.autoReduced) ? 1024 : 2048;
     const nightish = env.lamp > 0.5;
     if (nightish) return { shadows: false, ao: false, bloom: false, shadowSize };
@@ -788,16 +790,18 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
         // Cesium shader: visibility = max(visibility, darkness) → LARGER value = LIGHTER shadows.
         // 0.55→0.62 lifts noon shadows ~3–4% luminance (oldlib contrast .302→.274) so shaded paving keeps detail;
         // (0.45–0.50 would make shadows darker, not lighter).
-        scene.shadowMap.darkness = 0.62;
+        scene.shadowMap.darkness = 0.68;
         scene.shadowMap.fadingEnabled = true;
         scene.shadowMap.normalOffset = true;
         // Fade the last cascade before its texels become visible on the sports fields.
         // Keep soft shadows locally and suppress striping when sunlight grazes a wall.
-        scene.shadowMap.maximumDistance = want.shadowSize === 1024 ? 540 : 930;
+        scene.shadowMap.maximumDistance = want.shadowSize === 1024 ? 390 : 580;
         const bias = scene.shadowMap._primitiveBias; // bundled Cesium 1.148.1
         if (bias && typeof bias.normalShadingSmooth === 'number' && typeof bias.normalOffsetScale === 'number') {
           bias.normalShadingSmooth = 0.38;
-          bias.normalOffsetScale = 0.21;
+          bias.normalOffsetScale = 0.45;
+          // Tested against both the school field and the LIESMARS roof.
+          if (typeof bias.depthBias === 'number') bias.depthBias = 0.00012;
         }
       }
       if (ts) ts.shadows = want.shadows ? C.ShadowMode.ENABLED : C.ShadowMode.DISABLED;
@@ -954,7 +958,7 @@ const OVERVIEW_DESKTOP = { cam: [420, -820, 235], tgt: [40, -130, 60] };
     const s = state.solar || { alt: 40, az: 165 };
     let az = s.az, alt = s.alt;
     if (state.env.cur && state.env.cur.moon) { az = 166; alt = 38; }
-    if (state.preset === 'plain') { az = 165; alt = 48; }
+    if (state.preset === 'plain') { az = 190; alt = 48; }
     const a = az * Math.PI / 180, e = alt * Math.PI / 180;
     return [Math.sin(a) * Math.cos(e), Math.cos(a) * Math.cos(e), Math.sin(e)];
   }
@@ -1776,9 +1780,34 @@ async function initWaterOverlay() {
   }
 
   /* ============================================================ MOMENTS (preset / time / weather / live) */
+  function seasonAt(date) {
+    return seasons[Math.floor((Number(date.slice(5,7))+9)%12/3)];
+  }
+  function presetMinute(p) {
+    const day=solarDay(state.date);
+    const hours={dawn:day.rise+21,sunny:day.noon,dusk:day.set-26,blue:day.set+22,rain:day.set+49};
+    return hours[p.id] ?? parseHM(p.time);
+  }
   function matchPreset() {
-    const p = L.presets.find((x) => !x.plain && x.weather === state.weather && parseHM(x.time) === state.minutes && (!x.date || x.date === state.date));
-    return p ? p.id : 'custom';
+    const p=L.presets.find(x=>!x.plain && x.weather===state.weather && presetMinute(x)===state.minutes);
+    return p?p.id:'custom';
+  }
+  function seasonDate(season){return state.date.slice(0,5)+seasonDates[seasons.indexOf(season)]}
+  function alignDate(){
+    state.season=seasonAt(state.date);
+    if(state.season!=='winter' && state.weather==='snow')state.weather='clear';
+  }
+  function alignSnow(){
+    if(state.weather==='snow' && state.season!=='winter'){
+      state.season='winter';state.date=seasonDate('winter');
+    }
+  }
+  function dropLive(){
+    if(state.liveLoading){
+      state.weatherRequest?.abort();state.liveLoading=false;
+      cpLive.classList.remove('is-loading');cpLiveLabel.textContent='实时天气';
+    }
+    state.live=null;
   }
   function presetById(id) { return L.presets.find((p) => p.id === id); }
   function weatherById(id) { return L.weathers.find((w) => w.id === id); }
@@ -1786,6 +1815,9 @@ async function initWaterOverlay() {
     try {
       const url = new URL(location.href);
       url.searchParams.delete('theme');
+      url.searchParams.delete('cover');
+      if(state.season && state.preset!=='plain')url.searchParams.set('season',state.season);
+      else url.searchParams.delete('season');
       if (state.preset === 'plain') {
         // 无特效：URL 只保留 ?preset=plain（去掉 weather/time/date/theme；保留 hash）
         url.searchParams.delete('weather');
@@ -1816,9 +1848,11 @@ async function initWaterOverlay() {
     const o = opts || {};
     const p = presetById(id);
     if (!p) return;
+    dropLive();
     if (p.plain) {
       stopAutoTime();
       state.preset = 'plain';
+      state.season='';
       state.weather = 'clear';
       state.live = null;
       state.liveLoading = false;
@@ -1827,24 +1861,31 @@ async function initWaterOverlay() {
       commitMoment({ immediate: !!o.immediate, sync: o.sync !== false, toast: o.toast === false ? '' : '无特效 · 标准光照（关闭天气 / 雨雪 / 晨昏 / 夜灯）' });
       return;
     }
-    state.preset = p.id;
-    state.weather = p.weather;
-    state.minutes = parseHM(p.time);
-    if (p.date) state.date = p.date;
-    state.live = null;
-    commitMoment({ immediate: !!o.immediate, sync: o.sync !== false, toast: o.toast === false ? '' : (p.label + ' · ' + p.time + ' · ' + p.desc.split(' · ')[0]) });
-    if (state.weather === 'snow' || state.weather === 'rain') { /* canvases handled in applyMomentNow */ }
+    stopAutoTime();
+    state.preset=p.id;state.weather=p.weather;
+    if(!state.season)state.season=seasonAt(state.date);
+    alignSnow();
+    state.minutes=presetMinute(p);
+    commitMoment({immediate:!!o.immediate,sync:o.sync!==false,toast:o.toast===false?'':p.label+' · '+fmtHM(state.minutes)});
   }
-  function setWeather(id, opts) {
-    if (state.preset === 'plain') return false; // 无特效：天气控件锁定
-    if (!weatherById(id)) return;
-    state.weather = id;
-    state.live = null;
-    state.preset = matchPreset();
-    commitMoment({ immediate: false, sync: true, toast: '天气 · ' + weatherById(id).label });
+  function setSeason(id) {
+    if(!seasons.includes(id))return;
+    dropLive();
+    const previous=presetById(state.preset);
+    state.date=seasonDate(id);alignDate();
+    if(previous && !previous.plain && previous.weather===state.weather) state.minutes=presetMinute(previous);
+    state.preset=matchPreset();
+    commitMoment({immediate:false,reason:'date'});
+  }
+  function setWeather(id) {
+    if(!weatherById(id)||state.preset==='plain')return false;
+    dropLive();state.weather=id;alignSnow();
+    state.preset=matchPreset();
+    commitMoment({immediate:false,sync:true,toast:'天气 · '+weatherById(id).label});
   }
   function setTime(minutes, opts) {
     if (state.preset === 'plain') return false; // 无特效：时间控件锁定
+    dropLive();
     state.minutes = clamp(Math.round(minutes), 0, 1439);
     state.live = null;
     state.preset = matchPreset();
@@ -1853,8 +1894,10 @@ async function initWaterOverlay() {
   function setDate(dateStr, opts) {
     if (state.preset === 'plain') return false; // 无特效：日期控件锁定
     if (!validDate(dateStr)) return;
-    state.date = dateStr;
-    state.live = null;
+    dropLive();
+    const chosen=presetById(state.preset);
+    state.date = dateStr;alignDate();
+    if(chosen && state.weather===chosen.weather)state.minutes=presetMinute(chosen);
     state.preset = matchPreset();
     commitMoment({ immediate: false, sync: true, reason: 'date' });
   }
@@ -1870,7 +1913,7 @@ async function initWaterOverlay() {
   function startAutoTime() {
     if (state.preset === 'plain') return; // 无特效：时光流逝锁定
     if (state.autoTime) return;
-    state.autoTime = true;
+    dropLive();state.autoTime = true;
     cpPlay.classList.add('is-playing');
     cpPlay.setAttribute('aria-label', '暂停时光流逝');
     cpTimeHint.textContent = '时光流逝中 · 1 秒 ≈ 4 分钟';
@@ -1880,7 +1923,7 @@ async function initWaterOverlay() {
         m -= 1440;
         const [Y, M, D] = state.date.split('-').map(Number);
         const nd = new Date(Date.UTC(Y, M - 1, D + 1));
-        state.date = nd.toISOString().slice(0, 10);
+        state.date = nd.toISOString().slice(0, 10);alignDate();
       }
       state.minutes = m;
       state.live = null;
@@ -1902,19 +1945,21 @@ async function initWaterOverlay() {
     if (state.preset === 'plain') return; // 无特效：实时天气锁定
     const o = opts || {};
     if (state.liveLoading) return;
-    state.liveLoading = true;
+    stopAutoTime();state.liveLoading = true;
     cpLive.classList.add('is-loading');
     cpLiveLabel.textContent = '正在获取…';
     cpLiveNote.classList.remove('is-ok', 'is-err');
     cpLiveNote.textContent = '请求 Open-Meteo · 3 秒超时 · 经纬度 30.54°N 114.36°E';
-    const ctl = new AbortController();
+    const ctl = state.weatherRequest = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 3000);
     try {
       const r = await fetch(LIVE_URL, { signal: ctl.signal, cache: 'no-store' });
       clearTimeout(timer);
+      if (state.weatherRequest!==ctl || !state.liveLoading)return;
       if (state.preset === 'plain') { state.liveLoading = false; cpLive.classList.remove('is-loading'); cpLiveLabel.textContent = '实时天气'; return; }
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const j = await r.json();
+      if (state.weatherRequest!==ctl || !state.liveLoading)return;
       const cur = j.current || {};
       const [w, wt] = mapWmo(cur.weather_code);
       const nowD = new Date(Date.now() + 8 * 3600 * 1000);
@@ -1925,7 +1970,7 @@ async function initWaterOverlay() {
       };
       state.date = nowD.toISOString().slice(0, 10);
       state.minutes = nowD.getUTCHours() * 60 + nowD.getUTCMinutes();
-      state.weather = w;
+      state.weather = w;state.season=seasonAt(state.date);
       state.preset = 'live';
       state.liveLoading = false;
       cpLive.classList.remove('is-loading');
@@ -1935,6 +1980,7 @@ async function initWaterOverlay() {
       renderClimateUI();
     } catch (e) {
       clearTimeout(timer);
+      if (state.weatherRequest!==ctl || !state.liveLoading)return;
       if (state.preset === 'plain') { state.liveLoading = false; cpLive.classList.remove('is-loading'); cpLiveLabel.textContent = '实时天气'; return; }
       const timeout = e && (e.name === 'AbortError' || /abort/i.test(String(e)));
       state.live = { ok: false, error: timeout ? 'timeout' : String(e && e.message || e) };
@@ -1967,6 +2013,7 @@ async function initWaterOverlay() {
     return (w ? w.label : '') + ' · ' + (PHASE_LABEL[ph] || '');
   }
   function buildClimateUI() {
+    $('#cpSeasons').addEventListener('click',e=>setSeason(e.target.dataset.season));
     cpPresets.innerHTML = L.presets.map((p) =>
       '<button type="button" class="cp-preset" data-preset="' + p.id + '" title="' + p.desc + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + p.icon + '"/></svg>' +
@@ -2015,7 +2062,7 @@ async function initWaterOverlay() {
     const lifted = !sol.moon && sol.alt < 0;
     const altTxt = plain ? '固定光位 +48°' : '太阳高度 ' + (sol.alt >= 0 ? '+' : '') + sol.alt.toFixed(0) + '°' + (lifted ? ' · 已落山' : '');
     if (cpAlt.textContent !== altTxt) cpAlt.textContent = altTxt;
-    const azTxt = plain ? '方位 165° · 标准' : '方位 ' + Math.round(sol.az) + '° · ' + azLabel(sol.az);
+    const azTxt = plain ? '方位 190° · 标准' : '方位 ' + Math.round(sol.az) + '° · ' + azLabel(sol.az);
     if (cpAz.textContent !== azTxt) cpAz.textContent = azTxt;
     if (cpTitle.textContent !== title) cpTitle.textContent = title;
     const sub = plain ? '标准光照 · 不随日期 / 时间 / 天气变化' : ('北京时间 · ' + state.date + ' ' + hm + ' · ' + (sol.moon ? '月光' : lifted ? '暮光（艺术化）' : '日光') + (liveOn ? ' · 实时' : ''));
@@ -2029,6 +2076,8 @@ async function initWaterOverlay() {
     if (cpTime && document.activeElement !== cpTime) cpTime.value = String(state.minutes);
     if (cpTimeLabel) cpTimeLabel.textContent = plain ? '标准' : hm;
     $$('.cp-preset', cpPresets).forEach((b) => {
+      const pr=presetById(b.dataset.preset);
+      if(pr && !pr.plain)b.querySelector('small').textContent=fmtHM(presetMinute(pr));
       const on = b.dataset.preset === state.preset;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -2042,6 +2091,11 @@ async function initWaterOverlay() {
     });
     // v5.2 ① 无特效：日期 / 时间 / 时光流逝 / 天气 / 实时天气 控件锁定 + 提示条
     if (cpDate) cpDate.disabled = plain;
+    for(const btn of $$('#cpSeasons button')){
+      const active=!plain && btn.dataset.season===state.season;
+      btn.classList.toggle('is-active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    }
     if (cpTime) cpTime.disabled = plain;
     if (cpPlay) { cpPlay.disabled = plain; cpPlay.setAttribute('aria-disabled', plain ? 'true' : 'false'); }
     if (cpLive) { cpLive.disabled = plain; cpLive.setAttribute('aria-disabled', plain ? 'true' : 'false'); }
@@ -2081,9 +2135,11 @@ async function initWaterOverlay() {
     const limit = low ? 920000 : high ? 3700000 : reduced ? 1000000 : narrow ? 1100000 : 2073600;
     const ratio = low ? 0.82 : high ? 1.75 : narrow ? 1.35 : 1;
     const scale = Math.min(window.devicePixelRatio || 1, ratio, Math.sqrt(limit / Math.max(1, window.innerWidth * window.innerHeight)));
-    return { scale, sse: low ? 42 : high ? 10 : reduced ? 35 : narrow ? 30 : 28,
-      cache: (low || narrow ? 96 : high ? 256 : 160) * 1048576,
-      overflow: (low || narrow ? 32 : high ? 96 : 64) * 1048576 };
+    return { scale, sse: low ? 22 : high ? 7 : reduced ? 18 : 16,
+      // Mixed tiles include the complete street block. Allow room for the
+      // ancestors and the incoming block to coexist during a REPLACE transition.
+      cache: (low ? 160 : high ? 384 : 256) * 1048576,
+      overflow: (low ? 128 : 160) * 1048576 };
   }
   function applyQuality() {
     const q = qualityParams();
@@ -2093,7 +2149,7 @@ async function initWaterOverlay() {
       state.viewer.scene.requestRender(); } catch (e) { /* noop */ } }
     if (state.tileset) {
       try {
-        state.tileset.maximumScreenSpaceError = q.sse;
+        state.tileset.maximumScreenSpaceError = state.tilesReady ? q.sse : 1500;
         state.tileset.cacheBytes = q.cache;
         state.tileset.maximumCacheOverflowBytes = q.overflow;
       } catch (e) { /* noop */ }
@@ -2190,7 +2246,7 @@ async function initWaterOverlay() {
   function buildMarkers() {
     markersEl.innerHTML = L.landmarks.map((lm, i) =>
       '<button type="button" class="marker" data-idx="' + i + '" aria-label="' + lm.no + ' ' + lm.name + '">' +
-        '<span class="mk-body"><span class="mk-no">' + lm.no + '</span><span class="mk-name">' + lm.name + '</span></span>' +
+        '<span class="mk-body"><span class="mk-no">' + lm.no + '</span><span class="mk-name">' + (lm.short || lm.name) + '</span></span>' +
         '<i class="mk-pin" aria-hidden="true"></i>' +
       '</button>'
     ).join('');
@@ -2249,7 +2305,7 @@ async function initWaterOverlay() {
     if (window.__LUOJIA_WEB__) window.__LUOJIA_WEB__.__sky = { yh: +yh.toFixed(4), vis, plain, isMoon, body: +bo.toFixed(2), bx: +bx.toFixed(3), by: +by.toFixed(3), pitchDeg: +(pitch * 180 / Math.PI).toFixed(2) };
   }
   function updateMarkers() {
-    if (!state.layers.markers || !state.layers.heroes) return;
+    if (!state.layers.markers) return;
     if (!state.viewer || !state.entered || !C) return;
     if (scratchScr === null) scratchScr = new C.Cartesian2();
     const scene = state.viewer.scene;
@@ -2275,10 +2331,12 @@ async function initWaterOverlay() {
       const lm = L.landmarks[i];
       const el = els[i];
       if (!el) continue;
-      if (hideAll) { el.classList.remove('is-on'); continue; }
+      if (hideAll || !state.layers[lm.layer || "heroes"]) { el.classList.remove('is-on'); continue; }
       // close-up: label the active building at mid-height (its roof marker would sit above the frame);
       // other markers are hidden while focused so distant sites don't distract.
-      const closeAnchor = lm.markerZ - 0.40 * Math.max(8, lm.markerZ - (lm.base_z != null ? lm.base_z : lm.markerZ - 32));
+      const midHeight = lm.markerZ - .4 * Math.max(8, lm.markerZ - (lm.base_z ?? lm.markerZ - 32));
+      // At a doorway the roof can be well above the frustum.
+      const closeAnchor = lm.local ? Math.min(midHeight,lm.tgt[2]+.15*Math.hypot(lm.cam[0]-lm.tgt[0],lm.cam[1]-lm.tgt[1])) : midHeight;
       const anchorZ = closeMode && i === activeIdx ? closeAnchor : lm.markerZ;
       const world = enuToWorld(lm.x, lm.y, anchorZ);
       const to = C.Cartesian3.subtract(world, camPos, scratchTo);
@@ -2298,14 +2356,16 @@ async function initWaterOverlay() {
       }
       const offscreen = !(scr.x > -60 && scr.x < w + 60 && scr.y > 24 && scr.y < h + 20);
       const tooNear = closeMode && i !== activeIdx;
-      items.push({ i, el, x: scr.x, y: scr.y, active: i === activeIdx, show: !blocked && !offscreen && !tooNear });
+      const width = 45 + 13 * (lm.short || lm.name).length;
+      blocked ||= scr.x < width/2+7 || scr.x > w-width/2-7;
+      items.push({ i, el, width, distance:C.Cartesian3.magnitude(to), x: scr.x, y: scr.y, active: i === activeIdx, show: !blocked && !offscreen && !tooNear });
     }
-    items.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0) || a.i - b.i);
+    items.sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0) || a.distance-b.distance || a.i - b.i);
     const placed = [];
-    const minX = narrow ? 52 : 58, minY = narrow ? 30 : 34;
+    const minY = 43, cap=narrow?5:10;
     for (const it of items) {
       let show = it.show;
-      if (show && placed.some((p) => Math.abs(p.x - it.x) < minX && Math.abs(p.y - it.y) < minY)) show = false;
+      if (show && (placed.length>=cap || placed.some((p) => Math.abs(p.x-it.x)<(p.width+it.width)*.5+12 && Math.abs(p.y-it.y)<minY))) show = false;
       if (show) {
         placed.push(it);
         it.el.style.transform = 'translate3d(' + it.x.toFixed(1) + 'px,' + it.y.toFixed(1) + 'px,0) translate(-50%,-100%)';
@@ -2444,30 +2504,15 @@ async function initWaterOverlay() {
     return true;
   }
 
-  /* ---- 图层：只切 tileset 根节点（root._children 过滤），不整包重载 ---- */
-const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'markers'];
-  function layerIdOfTile(t) {
-    const ex = (t && t.extras) || {};
-    let l = ex.layer || '';
-    if (!l) {
-      const nm = String((t && t.name) || '').toLowerCase();
-      if (nm.indexOf('traffic') >= 0) l = 'traffic';
-      else if (nm.indexOf('forest') >= 0) l = 'forest';
-      else if (nm.indexOf('ctx') >= 0 || nm.indexOf('context') >= 0) l = 'ctx';
-      else if (nm.indexOf('env') >= 0) l = 'env';
-      else if (nm.indexOf('hero') >= 0) l = 'hero';
-    }
-    if (l === 'context') l = 'ctx';
-    if (l === 'heroes') l = 'hero';
-    return l || null;
-  }
+  // Layer visibility is independent of Cesium traversal.
+  const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'markers'];
   function readLayerPrefs() {
     let fromUrl = false, raw = null;
     try {
       const q = new URLSearchParams(location.search).get('layers');
       if (q != null) { fromUrl = true; raw = q; }
       else {
-        const s = localStorage.getItem('luojia_layers_v7');
+        const s = localStorage.getItem('luojia_layers_v24');
         if (s) raw = s;
       }
     } catch (e) { /* noop */ }
@@ -2487,7 +2532,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     }
   }
   function saveLayerPrefs() {
-    try { localStorage.setItem('luojia_layers_v7', JSON.stringify(state.layers)); } catch (e) { /* noop */ }
+    try { localStorage.setItem('luojia_layers_v24', JSON.stringify(state.layers)); } catch (e) { /* noop */ }
   }
   function syncLayersUrl() {
     try {
@@ -2551,60 +2596,22 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   // R20: let Cesium select a complete low-bandwidth view before traversing
   // finer levels. A low camera can be inside an ancestor's volume (infinite
   // SSE), so an initial SSE override alone would not guarantee this.
-  function holdOverview(ts) {
-    const roots = ts.root.children;
-    if (!roots.length || !roots.every(t => t.extras?.lod === 'world')) return;
-    const saved = roots.map(t => [t, t.children.splice(0)]);
-    state.releaseOverview = function () {
-      if (state.tileset !== ts) return;
-      for (const [tile, children] of saved) tile.children.push(...children);
-      state.releaseOverview = null;
-      initBoundary();
-      applyLayers();
-      state.viewer.scene.requestRender();
-    };
-  }
   function detectLayers() {
-    const ts = state.tileset;
-    const root = ts && ts.root;
-    const children = root && root.children ? Array.from(root.children) : [];
-    if (children.length) state.allRootChildren = children;
-  const avail = { heroes: false, ctx: false, traffic: false, forest: false, env: false, boundary: true, markers: true };
-    const all = state.allRootChildren || children;
-    for (const t of all) {
-      const l = layerIdOfTile(t);
-      if (l === 'hero' || l === 'heroes') avail.heroes = true;
-      else if (l === 'ctx' || l === 'traffic' || l === 'forest' || l === 'env') avail[l] = true;
-    }
-    state.layersAvailable = avail;
+    state.layersAvailable=Object.fromEntries(LAYER_IDS.map(id=>[id,true]));
     applyLayers();
   }
   function applyLayers() {
-    const ts = state.tileset;
-    const root = ts && ts.root;
-    if (root && state.allRootChildren && state.allRootChildren.length) {
-      const keep = state.allRootChildren.filter((t) => {
-        const l = layerIdOfTile(t);
-        if (state.releaseOverview && state.layers.env && (l === 'traffic' || l === 'forest')) return false;
-        if (l === 'hero') return !!state.layers.heroes;
-        if (l === 'ctx' || l === 'traffic' || l === 'forest' || l === 'env') return !!state.layers[l];
-        return true;
-      });
-      try {
-        if (root._children && Array.isArray(root._children)) {
-          const same = root._children.length === keep.length && keep.every((t, i) => root._children[i] === t);
-          if (!same) root._children = keep.slice();
-        } else if (root.children && root.children.length !== keep.length) {
-          root.children = keep.slice();
-        }
-      } catch (e) { /* keep layer state; tiles remain as-is */ }
+    if (state.surface) {
+      const l=state.layers;
+      state.surface.setUniform('uLayers',new C.Cartesian4(+l.forest,+l.ctx,+l.traffic,+l.heroes));
+      state.surface.setUniform('uGround',+l.env);
     }
     if (markersEl) {
-      const hide = !state.layers.markers || !state.layers.heroes;
+      const hide = !state.layers.markers;
       markersEl.classList.toggle('is-off', hide);
       if (hide) for (const el of markersEl.children) el.classList.remove('is-on');
     }
-    if (state.surface) state.surface.setUniform('uSitePads',state.layers.heroes && state.tilesReady ? 1 : 0);
+    if (state.surface) state.surface.setUniform('uSitePads',state.layers.heroes ? 1 : 0);
     if (state.water.v8.prim) state.water.v8.prim.show = state.layers.env;
     if (state.lights.billboards) state.lights.billboards.show = state.layers.traffic && state.lights.factor > 0.02;
     if (state.viewer) state.viewer.scene.requestRender();
@@ -2678,21 +2685,21 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
         '<span class="no">' + lm.no + '</span><span>' + lm.name + '</span></button>'
     ).join('');
     let seg = '';
-    for (let i = 0; i < L.landmarks.length + 1; i++) seg += '<i></i>';
+    for (let i = 0; i < L.guide.length + 1; i++) seg += '<i></i>';
     tourProgress.innerHTML = seg;
     if (exploreTotal) exploreTotal.textContent = String(L.landmarks.length);
     if (explorePillCount) explorePillCount.textContent = String(L.landmarks.length);
     if (exploreEyebrow) exploreEyebrow.innerHTML = 'EXPLORE <i>·</i> 探索';
     if (exploreGroupCount) exploreGroupCount.textContent = cnNum(L.landmarks.length) + '处 · LANDMARKS';
-    const dur = Math.round((10.2 + 7.6 * L.landmarks.length) / 10) * 10;
-    if (btnTourSub && !state.tour.active) btnTourSub.textContent = '约 ' + dur + ' 秒 · ' + L.landmarks.length + ' 站';
+    const dur = tourSeconds();
+    if (btnTourSub && !state.tour.active) btnTourSub.textContent = '约 ' + dur + ' 秒 · ' + L.guide.length + ' 站';
     applyMetaCopy();
   }
   function updateDockLabels() {
     const t = state.tour;
     if (t.active) {
       const meta = stationMeta(t.idx);
-      dockKicker.textContent = '自动导览 · ' + (meta.idx < 0 ? '序' : meta.no + ' / ' + state.total);
+      dockKicker.textContent = '自动导览 · ' + (meta.idx < 0 ? '序' : meta.no + ' / ' + L.guide.length);
       dockTitle.textContent = meta.name;
       dockTag.textContent = meta.tag;
       return;
@@ -2773,8 +2780,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     tourbar.hidden = !t.active;
     if (t.active) {
       const meta = stationMeta(t.idx);
-      tourName.textContent = meta.idx < 0 ? '序 · 珞珈山' : meta.no + ' ' + meta.name;
-      tourCount.textContent = meta.idx < 0 ? '序' : meta.no + ' / ' + state.total;
+      tourName.textContent = meta.idx < 0 ? '序 · 珞珈山' : meta.kicker + '  ·  ' + meta.name;
+      tourCount.textContent = meta.idx < 0 ? '序' : meta.no + ' / ' + L.guide.length;
       const segs = tourProgress.children;
       for (let i = 0; i < segs.length; i++) {
         segs[i].classList.toggle('is-done', i < t.idx);
@@ -2785,9 +2792,9 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       btnTourPause.textContent = t.paused ? '继续' : '暂停';
       dockPlay.setAttribute('aria-label', t.paused ? '继续自动导览' : '暂停自动导览');
     } else {
-      const dur = Math.round((10.2 + 7.6 * L.landmarks.length) / 10) * 10;
+      const dur = tourSeconds();
       btnTourLabel.textContent = '自动导览';
-      btnTourSub.textContent = '约 ' + dur + ' 秒 · ' + L.landmarks.length + ' 站';
+      btnTourSub.textContent = '约 ' + dur + ' 秒 · ' + L.guide.length + ' 站';
       dockPlay.setAttribute('aria-label', '开始自动导览');
     }
     updateDockLabels();
@@ -2805,9 +2812,10 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     const duration = reducedMotion ? 0.05 : (o.duration == null ? 2.4 : o.duration);
     const destination = enuToWorld(...view.cam);
     const distance = C.Cartesian3.distance(destination,state.viewer.camera.positionWC);
+
     state.viewer.camera.flyTo({
       destination,
-      ...(distance > 1050 ? {pitchAdjustHeight:135, maximumHeight:Math.min(650,distance*0.5)} : {}),
+      ...(distance > 180 ? {pitchAdjustHeight:125, maximumHeight:clamp(distance*.32,175,445)} : {}),
       orientation: viewToOrientation(view),
       duration,
       easingFunction: C.EasingFunction ? C.EasingFunction.QUADRATIC_IN_OUT : undefined,
@@ -2863,124 +2871,96 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
 
   /* ----------------------------------------------------------------- TOUR */
   function tourClearTimers() {
-    const t = state.tour;
-    if (t.raf) { cancelAnimationFrame(t.raf); t.raf = 0; }
-    clearTimeout(t.timer); t.timer = 0;
+    cancelAnimationFrame(state.tour.raf);
+    state.tour.raf=0;
     clearTimeout(state.autoEnterTimer);
   }
+  function liveCamera() {
+    const c=state.viewer.camera;
+    const inv=C.Matrix4.inverseTransformation(state.enuFrame,new C.Matrix4());
+    const p=C.Matrix4.multiplyByPoint(inv,c.positionWC,new C.Cartesian3());
+    return [p.x,p.y,p.z,c.heading,c.pitch];
+  }
+  function tourPath(start){
+    return L.flight.route(start,Array.from({length:L.guide.length+1},(_,i)=>stationView(i)),motionPref.matches);
+  }
+  function tourSeconds(){
+    const view=overviewView(false),a=viewToOrientation(view);
+    return Math.round(tourPath([...view.cam,a.heading,a.pitch]).seconds/5)*5;
+  }
   function startTour() {
-    if (!state.entered || !state.viewer) return;
-    const t = state.tour;
-    t.active = true; t.paused = false; t.idx = 0; t.phase = 'fly'; t.orbit = null;
-    if (isNarrow()) {
-      state.dockWasCollapsed = dock.classList.contains('collapsed');
-      dock.classList.add('collapsed');
-      dockToggle.setAttribute('aria-expanded', 'false');
+    if(!state.entered || !state.viewer || state.tour.active)return;
+    const t=state.tour;
+    state.scene=null;
+    state.flyToken++;
+    state.viewer.camera.cancelFlight();
+    tourClearTimers();
+    if(isNarrow()){
+      state.dockWasCollapsed=dock.classList.contains('collapsed');
+      dock.classList.add('collapsed');dockToggle.setAttribute('aria-expanded','false');
     }
-    if (state.climateOpen) closeClimate();
+    if(state.climateOpen)closeClimate();
+    if(state.layerPanelOpen)closeLayers();
     setExploreOpen(false);
-    if (state.layerPanelOpen) closeLayers();
-    renderTourUI();
-    runStation();
+    Object.assign(t,{active:true,paused:false,idx:-1,phase:'start',elapsed:0,
+      path:tourPath(liveCamera()),last:performance.now(),rejoin:null});
+    flightTick(t.last);
   }
-  function runStation() {
-    const t = state.tour;
-    if (!t.active) return;
-    tourClearTimers();
-    t.phase = 'fly'; t.paused = false;
-    app.classList.remove('is-paused');
-    const i = t.idx;
-    const meta = stationMeta(i);
-    state.current = meta.idx;
-    state.presetView = 'near';
-    renderCurrent({ silentSwap: false });
-    renderTourUI();
-    const view = stationView(i);
-    const flyDur = i === 0 ? TOUR.overviewFly : TOUR.fly;
-    t.flyToken = flyToView(view, { duration: flyDur, onComplete: function () { if (t.active && t.idx === i && t.phase === 'fly') beginDwell(); } });
-    t.timer = setTimeout(function () { if (t.active && t.idx === i && t.phase === 'fly') beginDwell(); }, flyDur * 1000 + 420);
-  }
-  function beginDwell() {
-    const t = state.tour;
-    if (!t.active || t.paused) return;
-    clearTimeout(t.timer); t.timer = 0;
-    t.phase = 'dwell';
-    const i = t.idx;
-    const view = stationView(i);
-    const tx = view.tgt[0], ty = view.tgt[1], tz = view.tgt[2];
-    const dx = view.cam[0] - tx, dy = view.cam[1] - ty;
-    const radius = Math.hypot(dx, dy);
-    const baseAngle = Math.atan2(dx, dy);
-    const baseZ = view.cam[2] - tz;
-    const isOverview = i === 0;
-    t.dwellStart = performance.now();
-    t.dwellDur = (isOverview ? TOUR.overviewDwell : TOUR.dwell) * 1000;
-    t.orbit = { tx, ty, tz, radius, baseZ, baseAngle, sweep: (isOverview ? 5 : 7) * Math.PI / 180, lift: isOverview ? 8 : 5 };
-    if (t.raf) cancelAnimationFrame(t.raf);
-    t.raf = requestAnimationFrame(dwellTick);
-  }
-  function dwellTick(now) {
-    const t = state.tour;
-    if (!t.active || t.paused || t.phase !== 'dwell' || !t.orbit) return;
-    const o = t.orbit;
-    const p = clamp((now - t.dwellStart) / t.dwellDur, 0, 1);
-    const e = p * p * (3 - 2 * p);
-    const ang = o.baseAngle - o.sweep / 2 + o.sweep * e;
-    const cam = [o.tx + o.radius * Math.sin(ang), o.ty + o.radius * Math.cos(ang), o.tz + o.baseZ + o.lift * e];
-    setCameraDirect(cam, [o.tx, o.ty, o.tz]);
-    if (p >= 1) { t.raf = 0; t.phase = 'idle'; tourNext(); }
-    else t.raf = requestAnimationFrame(dwellTick);
-  }
-  function tourNext() {
-    const t = state.tour;
-    if (!t.active) return;
-    t.idx += 1;
-    if (t.idx >= L.landmarks.length + 1) {
-      t.idx = 0; t.phase = 'return';
-      state.current = -1;
-      renderCurrent({});
-      renderTourUI();
-      const view = overviewView(false);
-      t.flyToken = flyToView(view, { duration: 3.2, onComplete: function () { if (t.active && t.phase === 'return') stopTour(true, false); } });
-      t.timer = setTimeout(function () { if (t.active && t.phase === 'return') stopTour(true, false); }, 3700);
-      return;
+  function flightTick(now) {
+    const t=state.tour;
+    if(!t.active||t.paused)return;
+    const dt=document.hidden?0:clamp((now-t.last)/1000,0,.10);
+    t.last=now;
+    let sample;
+    if(t.rejoin){
+      const r=t.rejoin;r.clock=Math.min(r.seconds,r.clock+dt);
+      sample={...t.path.sample(t.elapsed),point:r.fn(r.clock)};
+      if(r.clock>=r.seconds)t.rejoin=null;
+    }else{
+      t.elapsed=Math.min(t.path.seconds,t.elapsed+dt);
+      sample=t.path.sample(t.elapsed);
     }
-    runStation();
+    if(t.idx!==sample.idx){
+      t.idx=sample.idx;
+      state.current=stationMeta(t.idx).idx;
+      state.presetView='near';
+      renderCurrent({silentSwap:false});renderTourUI();
+    }
+    t.phase=sample.phase;t.fraction=sample.fraction;
+    const [x,y,z,heading,pitch]=sample.point;
+    state.viewer.camera.setView({destination:enuToWorld(x,y,z),orientation:{heading,pitch,roll:0}});
+    state.viewer.scene.requestRender();
+    if(t.elapsed>=t.path.seconds){stopTour(true,false);return;}
+    t.raf=requestAnimationFrame(flightTick);
   }
-  function pauseTour(silent) {
-    const t = state.tour;
-    if (!t.active || t.paused) return;
-    t.resumePhase = t.phase === 'return' ? 'return' : (t.phase === 'dwell' ? 'dwell' : 'fly');
-    t.paused = true; t.phase = 'paused';
-    tourClearTimers();
-    try { state.viewer.camera.cancelFlight(); } catch (e) { /* noop */ }
-    renderTourUI();
-    if (!silent) showToast('自动导览已暂停 · 点「继续导览」接着走', 2200);
+  function pauseTour(silent){
+    const t=state.tour;
+    if(!t.active||t.paused)return;
+    t.paused=true;t.phase='paused';tourClearTimers();renderTourUI();
+    if(!silent)showToast('自动导览已暂停 · 点「继续导览」接着走',2200);
   }
-  function resumeTour() {
-    const t = state.tour;
-    if (!t.active || !t.paused) return;
-    t.paused = false;
-    app.classList.remove('is-paused');
-    if (t.resumePhase === 'return') {
-      t.phase = 'return';
-      renderTourUI();
-      const view = overviewView(false);
-      t.flyToken = flyToView(view, { duration: 2.4, onComplete: function () { if (t.active && t.phase === 'return') stopTour(true, false); } });
-      t.timer = setTimeout(function () { if (t.active && t.phase === 'return') stopTour(true, false); }, 2900);
-    } else runStation();
+  function resumeTour(){
+    const t=state.tour;
+    if(!t.active||!t.paused)return;
+    const a=liveCamera(),b=t.path.sample(t.elapsed).point;
+    const d=L.flight.distance(a,b),v=[0,0,0,0,0];
+    const seconds=Math.max(2.4,Math.sqrt(d)*.15,Math.abs(L.flight.delta(a[3],b[3]))*1.88);
+    t.rejoin=(d>.15||Math.abs(L.flight.delta(a[3],b[3]))>.005||Math.abs(a[4]-b[4])>.005)?
+      {clock:0,seconds,fn:L.flight.bridge(a,b,v,t.path.velocity(t.elapsed),seconds,Math.min(320,d*.35))}:null;
+    t.paused=false;t.last=performance.now();
+    renderTourUI();flightTick(t.last);
   }
   function stopTour(finished, silent) {
     const t = state.tour;
     if (!t.active) return;
     const lastIdx = t.idx;
-    t.active = false; t.paused = false; t.phase = 'idle'; t.orbit = null;
+    t.active = false; t.paused = false; t.phase = 'idle'; t.path=null; t.rejoin=null;
     tourClearTimers();
     try { state.viewer.camera.cancelFlight(); } catch (e) { /* noop */ }
     app.classList.remove('is-touring', 'is-paused');
     tourbar.hidden = true;
     if (isNarrow()) { dock.classList.add('collapsed'); dockToggle.setAttribute('aria-expanded', 'false'); }
-    state.current = finished ? -1 : (lastIdx > 0 ? lastIdx - 1 : -1);
+    state.current = finished ? -1 : stationMeta(lastIdx).idx;
     state.presetView = 'near';
     renderCurrent({});
     renderTourUI();
@@ -3004,6 +2984,28 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   /* ----------------------------------------------------------- BOOT ENTER */
   // Optional local inspection views. Normal scene, landmark and tour links keep priority.
   const detailViews = new Map([
+    ['workshop', [[270,354,86],[205,399,37]]],
+    ['museum', [[-141,-327,64],[-58,-395,48]]],
+    ['duo', [[-341,-672,326],[-64,-492,47]]],
+    ['yintai', [[-276,-2325,392],[-693,-1527,67]]],
+    ['survey', [[-197,-1575,45],[-165,-1578,41.8]]],
+    ['eastStairs', [[-446,-1439,45],[-482,-1435,39]]],
+    ['studio', [[175,25,97],[119,134,55]]],
+    ['shops', [[-343,-1398,46.5],[-351,-1374.63,42.8]]],
+    ['passage', [[-351.25,-1382,42.25],[-351.25,-1359,42.1]]],
+    ['roofLM', [[-325,-1753,270],[-324,-1454,48]]],
+    ['roofPU', [[-393,-1005,437],[-99,-692,47]]],
+    ['roofP2', [[-451,-125,141],[-532,8,35]]],
+    ['xing', [[-526,1453,80],[-578,1543,37]]],
+    ['mei', [[-33,-634,135],[84,-517,50]]],
+    ['feng', [[782,-469,110],[803,-342,50]]],
+    ['eng4', [[-344,242,120],[-239,323,48]]],
+    ['dorm', [[-506,-1410,60],[-525,-1340,41]]],
+    ['stand', [[236,-189,94],[248,-82,53]]],
+    ['infoStand', [[-217,-1405,65],[-179,-1388,36]]],
+    ['portal', [[-455,-1690,48],[-522,-1669,34]]],
+    ['ramp', [[-935,-1342,56],[-907,-1278,40]]],
+    ['garden', [[-103,-526,135],[5,-254,53]]],
     ['physics', [[-103,-804,170],[-99,-692,46]]],
     ['physicsFar', [[-103,-934,421],[-99,-692,46]]],
     ['library', [[-68,-628,453],[-68,-546,53]]],
@@ -3030,7 +3032,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     ['campus', [[70,-848,104],[35,-743,58]]],
     ['clinic', [[34,-787.5,59.9],[42,-765,54.65]]],
     ['zhongnan', [[-775,1055,268],[-947,1488,56]]],
-    ['outpatient', [[-892,1441.8,39.4],[-875.5,1426,35.65]]],
+    ['outpatient', [[-888,1312,47],[-872,1362,38]]],
     ['xinghu', [[-369,-1528,109],[-386,-1436,35]]],
     ['bridge', [[-373,-1455,47],[-397,-1430,37]]],
     ['park', [[-235,-1290,280],[-235,-1225,39]]],
@@ -3047,7 +3049,17 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     ['green', [[1590,-718,42],[1590,-660,23]]],
     ['twin', [[-986,1305,114],[-904,1090,23]]]
   ]);
-  const detailView = detailViews.get(new URLSearchParams(location.search).get('view'));
+  function inspectionView(query) {
+    const name=query.get('view');
+    if(name!=='entry')return detailViews.get(name);
+    const values=(query.get('pose')||'').split(',').map(Number);
+    if(values.length!==6||!values.every(Number.isFinite))return;
+    const a=values.slice(0,3),b=values.slice(3);
+    if(![a,b].every(([x,y,z])=>Math.abs(x)<2500&&Math.abs(y)<2600&&z>0&&z<300))return;
+    const d=L.flight.distance(a,b);
+    if(d>1&&d<120)return [a,b];
+  }
+  const detailView=inspectionView(new URLSearchParams(location.search));
   function enterApp(reason) {
     if (state.entered) return;
     state.entered = true;
@@ -3061,12 +3073,12 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     setTimeout(function () { boot.hidden = true; }, 1000);
     if (reason !== 'api') {
       const htarget = readHashTarget();
-      if (!htarget && !detailView && state.viewer) {
+      if (!htarget && !detailView && state.viewer && !reducedMotion) {
         const base = overviewView(false);
         const t = base.tgt, c = base.cam;
-        const start = { cam: [t[0] + (c[0] - t[0]) * 1.24, t[1] + (c[1] - t[1]) * 1.24, t[2] + (c[2] - t[2]) * 1.24 + 80], tgt: t };
+        const start = { cam: [t[0] + (c[0] - t[0]) * 1.045, t[1] + (c[1] - t[1]) * 1.045, t[2] + (c[2] - t[2]) * 1.045 + 8], tgt: t };
         setCameraDirect(start.cam, start.tgt);
-        setTimeout(function () { if (state.tour.active || !state.entered) return; flyToView(base, { duration: 3.6 }); }, 120);
+        setTimeout(function () { if (state.tour.active || state.current>=0 || state.scene || !state.entered) return; flyToView(base, { duration: 2.4 }); }, 120);
       }
     }
   }
@@ -3080,19 +3092,28 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     } catch (e) { /* offline fallback */ }
     if (heroes) {
       const ids = new Set(heroes.map((h) => h.id));
-      L.landmarks = L.landmarks.filter((lm) => ids.has(lm.id));
+      L.landmarks = L.landmarks.filter((lm) => lm.local || ids.has(lm.id));
       for (const lm of L.landmarks) {
         const h = heroes.find((x) => x.id === lm.id);
         if (!h) continue;
         lm.x = h.x; lm.y = h.y; lm.base_z = h.base_z;
+        if (!lm.cam) {
+          const [a,b]=h.worldBounds, r=Math.max(44,b[0]-a[0],b[1]-a[1]);
+          lm.cam=[h.x+.38*r,h.y-1.32*r,b[2]+.67*r];
+          lm.tgt=[h.x,h.y,(h.base_z+b[2])/2];
+        }
+        if(lm.id==='lakefront'){lm.x=750;lm.y=378;lm.markerZ=33;continue}
+        if(lm.id==='youyi_plaza'){lm.x=-234;lm.y=-1625}
         const top = h.markerHeight ? h.markerHeight - 6 : h.local_bounds && h.local_bounds[1] ? h.local_bounds[1][2] : (lm.markerZ - (h.base_z || 0) - 6);
         lm.markerZ = +(h.base_z + top + (lm.id === 'luojia_gate' ? 4.5 : 6)).toFixed(1);
       }
     } else {
-      L.landmarks = L.landmarks.filter((lm) => lm.id !== 'library_main');
+      L.landmarks = L.landmarks.filter(lm=>lm.cam && Number.isFinite(lm.x));
     }
     L.landmarks.forEach((lm, i) => { lm.no = pad2(i + 1); });
     state.total = L.landmarks.length;
+    L.guide=L.guide.filter(([,id])=>L.landmarks.some(lm=>lm.id===id));
+    L.layers.sort((a,b)=>Number(b.id==='markers')-Number(a.id==='markers'));
   }
   async function initCesium() {
     if (!C) throw new Error('CesiumJS 未能载入');
@@ -3240,35 +3261,21 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
     const elapsed = now - (state.loadStartAt || now);
     const idle = state.lastTileLoadAt ? now - state.lastTileLoadAt : elapsed;
     const nLoads = state.tileLoads || 0;
-    if (state.tileset && !state.envLoaded) {
-      try {
-        let seen = 0;
-        let anyReady = false;
-        const walk = function (t) {
-          if (!t || seen > 400 || anyReady) return;
-          seen++;
-          const l = layerIdOfTile(t);
-          if (l === 'env' && (t.contentReady === true || (t.content && t.content.ready === true))) { anyReady = true; return; }
-          const ch = t.children || [];
-          for (let i = 0; i < ch.length; i++) walk(ch[i]);
-        };
-        walk(state.tileset.root);
-        if (anyReady) state.envLoaded = true;
-      } catch (e) { /* noop */ }
-    }
     if (state.tileset) {
       const loaded = !!state.tileset.tilesLoaded;
       const layersOff = !state.tileset.root.children.length;
       const covered = !state.layers.env || state.envLoaded;
-      if (loaded && covered && (nLoads || layersOff) && !state.tilesReady && !state.retrying && !state.tilesFailed) {
+      if (loaded && covered && (state.visibleContent || layersOff) && !state.tilesReady && !state.retrying && !state.tilesFailed) {
         state.tilesReady = true; state.tilesFailed = false; state.bootSlow = false; state.bootTarget = 100;
         updateBootProgress();
-        if (state.releaseOverview) {
-          const resume = state.releaseOverview;
-          // Preserve a full overview even in a fast camera jump.
-          setTimeout(resume, 100);
-        }
-        if (state.quality === 'auto' && isNarrow()) applyQuality();
+        // Wait for the overview to be drawn before requesting the desired resolution.
+        const active=state.tileset;
+        requestAnimationFrame(()=>{
+          if (active!==state.tileset || active.isDestroyed()) return;
+          active.skipLevelOfDetail=true;
+          active.immediatelyLoadDesiredLevelOfDetail=true;
+          applyQuality();
+        });
         state.fx.key = '';
         if (state.env.cur) { applyFxFor(state.env.cur, true); }
         updateStreamPill(false);
@@ -3292,9 +3299,8 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       state.tilePoll = setInterval(watchTiles, 180);
       const q = qualityParams();
       const tileset = await C.Cesium3DTileset.fromUrl('tileset/tileset.json?v=' + encodeURIComponent(state.meta.buildId), {
-        maximumScreenSpaceError: q.sse,
-        /* v6-lod: progressive coarse->fine; per-layer overview content + d1/d2 spatial cells */
-        skipLevelOfDetail: true, immediatelyLoadDesiredLevelOfDetail: true,
+        maximumScreenSpaceError: 1500,
+        skipLevelOfDetail: false, immediatelyLoadDesiredLevelOfDetail: false,
         loadSiblings: false, cullWithChildrenBounds: true, dynamicScreenSpaceError: false,
         cacheBytes: q.cache,
         maximumCacheOverflowBytes: q.overflow,
@@ -3310,22 +3316,22 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   initLakeV8();
   // v8: 武大主校区边界（贴地暖金细线；独立图层，失败静默）
   // Delay optional fence geometry until the base map is visible.
-      holdOverview(tileset);
-      if (!state.releaseOverview) initBoundary();
+      initBoundary();
       state.viewer.scene.primitives.add(tileset);
       detectLayers();
       applyQuality();
+      state.visibleContent=false;
+      tileset.tileVisible.addEventListener(()=>{
+        if(state.tileset===tileset)state.visibleContent=true;
+      });
       tileset.tileLoad.addEventListener(function (tile) {
         state.tileLoads += 1;
         state.lastTileLoadAt = performance.now();
-        try {
-          if (layerIdOfTile(tile) === 'env') state.envLoaded = true;
-        } catch (e) { /* noop */ }
+        state.envLoaded=true;
         if (!state.tilesReady) { state.bootTarget = Math.max(state.bootTarget, Math.min(94, 16 + state.tileLoads * 3.8)); updateBootProgress(); }
       });
       tileset.tileFailed.addEventListener(function (err) {
         // If a proxy failed, allow ordinary traversal to request its descendants.
-        if (state.releaseOverview) state.releaseOverview();
         state.tileFailCount = (state.tileFailCount || 0) + 1;
         state.lastTileFailAt = performance.now();
         state.errors.push('tileFailed: ' + (err && (err.message || err.url || JSON.stringify(err))));
@@ -3608,7 +3614,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       time: fmtHM(state.minutes),
       autoTime: state.autoTime,
       live: state.live,
-      liveLoading: state.liveLoading,
+      liveLoading: state.liveLoading, season: state.season,
       quality: state.quality,
       solar: sol ? { alt: +sol.alt.toFixed(2), az: +sol.az.toFixed(2), azLabel: azLabel(sol.az), phase: sol.phase, moon: sol.moon, sunrise: fmtHM(sol.day.rise), sunset: fmtHM(sol.day.set), noon: fmtHM(sol.day.noon) } : null,
       env: state.env.cur ? { intensity: +state.env.cur.intensity.toFixed(3), ibl: +state.env.cur.ibl.toFixed(3), fog: +state.env.cur.fog.toFixed(6), lamp: +state.env.cur.lamp.toFixed(3), color: state.env.cur.color.map((v) => +v.toFixed(3)), dir: state.env.cur.dir.map((v) => +v.toFixed(4)), moon: !!state.env.cur.moon } : null,
@@ -3622,7 +3628,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
   climateOpen: state.climateOpen,
       climateLocked: state.preset === 'plain',
       presetView: state.presetView || 'near',
-      tour: { active: state.tour.active, paused: state.tour.paused, idx: state.tour.idx, phase: state.tour.phase },
+      tour: { active: state.tour.active, paused: state.tour.paused, idx: state.tour.idx, phase: state.tour.phase, fraction:state.tour.fraction, elapsed:state.tour.elapsed, seconds:state.tour.path?.seconds || 0 },
       tilesReady: state.tilesReady,
       tilesFailed: state.tilesFailed,
       envLoaded: !!state.envLoaded,
@@ -3669,6 +3675,7 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       setPreset: function (id, opts) { applyPreset(id, Object.assign({ toast: false }, opts || {})); },
       setTheme: function (id, opts) { const m = L.legacyThemes[id] || id; applyPreset(m, Object.assign({ toast: false }, opts || {})); },
       setWeather: function (id) { setWeather(id); },
+      setSeason,
       setTime: function (hm) { const m = typeof hm === 'number' ? hm : parseHM(hm); if (m != null) setTime(m); },
       setDate: function (d) { setDate(d); },
       openClimate: openClimate,
@@ -3713,30 +3720,23 @@ const LAYER_IDS = ['heroes', 'ctx', 'traffic', 'forest', 'env', 'boundary', 'mar
       const direct = q.get('preset') || q.get('theme');
       const mapped = direct && (presetById(direct) ? direct : L.legacyThemes[direct]);
       const qw = q.get('weather');
-      const hasMoment = qw === 'live' || !!weatherById(qw) ||
-        (q.has('time') && parseHM(q.get('time')) != null) || validDate(q.get('date'));
-      // Keep explicit climate and legacy theme links, including only a time/date.
-      const plainInit = mapped === 'plain' || (!presetById(mapped) && !hasMoment);
-      if (plainInit) {
-        // 无特效深链优先于 weather / time / date / theme（固定标准日光，不接受覆盖）
-        state.preset = 'plain'; state.weather = 'clear'; state.live = null; state.date = today; state.minutes = 720;
-      } else if (mapped) {
-        const pr = presetById(mapped);
-        if (pr) { state.preset = pr.id; state.weather = pr.weather; state.minutes = parseHM(pr.time); if (pr.date) state.date = pr.date; }
-      }
-      // explicit ?weather= / ?time= override (weather=live → fetch after boot)
-      if (!plainInit) {
-        if (qw === 'live') wantLive = true;
-        else if (qw && weatherById(qw)) { state.weather = qw; state.preset = matchPreset(); }
-        if (q.has('time') && parseHM(q.get('time')) != null) { state.minutes = parseHM(q.get('time')); state.preset = matchPreset(); }
-        if (q.has('date') && validDate(q.get('date'))) { state.date = q.get('date'); state.preset = matchPreset(); }
-        // ?weather=rain&time=18:40 (no explicit date): adopt the matching preset's representative date
-        if (!q.has('date') && (qw || q.has('time'))) {
-          const match = L.presets.find((x) => x.weather === state.weather && parseHM(x.time) === state.minutes);
-          if (match) { state.preset = match.id; state.date = match.date || today; }
-          else { state.preset = qw === 'live' ? 'live' : matchPreset(); }
-        }
-        if (qw === 'live' && !q.has('time')) state.preset = 'live';
+      const plainInit=mapped==='plain';
+      const pr=presetById(mapped);
+      const explicitDate=validDate(q.get('date'));
+      const explicitTime=q.has('time')&&parseHM(q.get('time'))!=null;
+      if(plainInit){
+        state.preset='plain';state.season='';state.minutes=720;state.date=today;
+      }else{
+        const season=q.get('season');
+        const landing=!mapped&&!season&&!explicitDate&&!explicitTime&&!qw;
+        if(!explicitDate && (landing||seasons.includes(season)))
+          state.date=seasonDate(landing?'spring':season);
+        alignDate();
+        state.weather=weatherById(qw)?qw:pr?.weather||'clear';
+        alignSnow();
+        if(!explicitTime)state.minutes=landing?865:pr?presetMinute(pr):720;
+        wantLive=qw==='live';
+        state.preset=wantLive?'live':matchPreset();
       }
       state._wantLive = wantLive && !plainInit;
     } catch (e) { /* private mode */ }

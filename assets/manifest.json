@@ -1,1 +1,99 @@
-{"name":"珞珈 · 开放世界｜武汉大学三维校园","title":"如果武大，是一个开放世界","entry":"index.html","staticOnly":true,"externalRuntimeDependencies":[],"runtime":{"engine":"CesiumJS 1.148.1 (vendored, Apache-2.0)","renderer":"WebGL2 / 3D Tiles 1.1","note":"Static site; all runtime code is local."},"required":["index.html",".nojekyll","assets/css/style.css","assets/js/app.js","assets/js/data.js","assets/fonts/NotoSerifSC-subset.woff2","assets/fonts/LXGWWenKai-subset.woff2","assets/img/boot-art.jpg","assets/img/cover.jpg","assets/img/og-cover.jpg","assets/img/favicon.svg","assets/night_lights.json","assets/img/stars.png","assets/img/glow.png","tileset/tileset.json","vendor/cesium/Cesium.js","vendor/cesium/Widgets/widgets.css","vendor/cesium/Workers","vendor/cesium/Assets","vendor/cesium/ThirdParty","tileset/validation.json","tileset/lod_manifest.json","tileset/build_info.json","tileset/placement.json","tileset/heroes/info_teaching_1/model_L2.glb","tileset/heroes/youyi_plaza/model_L2.glb","tileset/heroes/lakefront/model_L2.glb","tileset/env/L1/r1c1.glb","tileset/ctx/L1/r1c1.glb","tileset/forest/L1/r1c1.glb","assets/water/water_v8.json","assets/water/water_v8.bin","assets/water/shore.png"],"water":{"asset":"assets/water/water_v8","version":"r20-xinghu","verts":3490,"tris":3449,"jsonSha256":"4c8a7f414ee9629835f80cbe4a50f27eb46925bd023742147d34afb65373a620","binSha256":"2f58a057b2bd15016cc64b1c3e11b1ecc40f2fccee048d7cd3b1e86580679aab","binBytes":83268},"contextBuildings":3000,"credits":{"data":[{"name":"OpenStreetMap contributors","license":"ODbL"},{"name":"Copernicus DEM GLO-30","license":"open DEM"}],"note":"Open data credits; see README for full attribution."},"contextSuppressed":[103642342,103747033,103747780,103747786,103948550,104108004,104373488,153743128,314697959,437524629,488600340,953408414,1477340974,1477870009,1478807916,1485821110,1495941966,1496250566],"version":"21.0","generatedAt":"2026-12-17T07:09:20+00:00","buildId":"r21-09d5944ff22b","build_id":"r21-09d5944ff22b","tileset":{"buildId":"r21-09d5944ff22b","contentTiles":394,"totalTriangles":7203540,"bytes":42562680,"validationOk":true,"validationSha256":"3efc229e50d9baac922c752fca91253c3e900e14889822b89657071a19e5de02","validationBytes":281,"buildInfoSha256":"2b0d966cc00eb8c3919d23fda9fe68ec1e6d27d80318d0dad87e821548b1cbf6"}}
+{
+ "name": "珞珈 · 开放世界｜武汉大学三维校园",
+ "title": "如果武大，是一个开放世界",
+ "entry": "index.html",
+ "staticOnly": true,
+ "externalRuntimeDependencies": [],
+ "runtime": {
+  "engine": "CesiumJS 1.148.1 (vendored, Apache-2.0)",
+  "renderer": "WebGL2 / 3D Tiles 1.1",
+  "note": "Static site; all runtime code is local."
+ },
+ "required": [
+  "index.html",
+  ".nojekyll",
+  "assets/css/style.css",
+  "assets/js/app.js",
+  "assets/js/data.js",
+  "assets/fonts/NotoSerifSC-subset.woff2",
+  "assets/fonts/LXGWWenKai-subset.woff2",
+  "assets/img/boot-art.jpg",
+  "assets/img/cover.jpg",
+  "assets/img/og-cover.jpg",
+  "assets/img/favicon.svg",
+  "assets/night_lights.json",
+  "assets/img/stars.png",
+  "assets/img/glow.png",
+  "vendor/cesium/Cesium.js",
+  "vendor/cesium/Widgets/widgets.css",
+  "vendor/cesium/Workers",
+  "vendor/cesium/Assets",
+  "vendor/cesium/ThirdParty",
+  "assets/water/water_v8.json",
+  "assets/water/water_v8.bin",
+  "assets/water/shore.png",
+  "tileset/tileset.json",
+  "tileset/build_info.json",
+  "tileset/validation.json",
+  "tileset/placement.json",
+  "tileset/scene_manifest.json"
+ ],
+ "water": {
+  "asset": "assets/water/water_v8",
+  "version": "r20-xinghu",
+  "verts": 3490,
+  "tris": 3449,
+  "jsonSha256": "4c8a7f414ee9629835f80cbe4a50f27eb46925bd023742147d34afb65373a620",
+  "binSha256": "2f58a057b2bd15016cc64b1c3e11b1ecc40f2fccee048d7cd3b1e86580679aab",
+  "binBytes": 83268
+ },
+ "contextBuildings": 3000,
+ "credits": {
+  "data": [
+   {
+    "name": "OpenStreetMap contributors",
+    "license": "ODbL"
+   },
+   {
+    "name": "Copernicus DEM GLO-30",
+    "license": "open DEM"
+   }
+  ],
+  "note": "Open data credits; see README for full attribution."
+ },
+ "contextSuppressed": [
+  103642342,
+  103747033,
+  103747780,
+  103747786,
+  103948550,
+  104108004,
+  104373488,
+  153743128,
+  314697959,
+  437524629,
+  488600340,
+  953408414,
+  1477340974,
+  1477870009,
+  1478807916,
+  1485821110,
+  1495941966,
+  1496250566
+ ],
+ "version": "25.0",
+ "generatedAt": "2026-12-18T05:16:48.506514+00:00",
+ "buildId": "r25-7f27c376fc79",
+ "build_id": "r25-7f27c376fc79",
+ "tileset": {
+  "buildId": "r25-7f27c376fc79",
+  "heroCount": 35,
+  "contentTiles": 278,
+  "totalTriangles": 10466597,
+  "bytes": 65850823,
+  "validationOk": true,
+  "validationSha256": "4c4371fa80fe28f2c0f49209a69e634048472a8f08bbe6b44cac90eb4ec1db63",
+  "validationBytes": 394,
+  "buildInfoSha256": "47e32f28710ea4208fecbb74fbaf83cb49af3f224613d84e4e4e4b693650eecb"
+ }
+}

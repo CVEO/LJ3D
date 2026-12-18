@@ -1,1 +1,20 @@
-{"build_id":"r21-09d5944ff22b","version":"21.0","generated_at":"2026-12-17T07:09:20+00:00","content_tiles":394,"total_tris":7203540,"total_bytes":42562680,"ok":true,"errors":[],"decode":{"checked":394,"failed":0},"gates":{"geometry":true,"no_orphans":true,"monotonic_errors":true}}
+{
+ "build_id": "r25-7f27c376fc79",
+ "version": "25.0",
+ "generated_at": "2026-12-18T05:16:48.506514+00:00",
+ "content_tiles": 278,
+ "total_tris": 10466597,
+ "total_bytes": 65850823,
+ "subtrees": 13,
+ "textures": 37,
+ "ok": true,
+ "decode": {
+  "checked": 278,
+  "failed": 0
+ },
+ "gates": {
+  "decodedBounds": true,
+  "monotonicErrors": true,
+  "completeReferences": true
+ }
+}

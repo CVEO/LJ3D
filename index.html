@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=r21">
+  <link rel="stylesheet" href="assets/css/style.css?v=r25">
   <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
         <span class="climate-time" id="climateTime">12:00</span>
         <span class="climate-live" id="climateLive" hidden>实时</span>
       </button>
-      <button class="icon-btn layers-btn" id="btnLayers" type="button" aria-label="图层与细节" title="图层与细节" aria-haspopup="dialog" aria-expanded="false" aria-controls="layerPanel">
+      <button class="icon-btn layers-btn" id="btnLayers" type="button" aria-label="图层与导航设置" title="图层与导航设置" aria-haspopup="dialog" aria-expanded="false" aria-controls="layerPanel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-layers"/></svg>
       </button>
       <button class="icon-btn" id="btnHelp" type="button" aria-label="帮助与关于" title="帮助与关于 (?)">?</button>
@@ -144,7 +144,7 @@
   <nav class="rail" aria-label="导览与视角">
     <button type="button" class="rail-tour" id="btnTour">
       <span class="rail-tour-ico"><svg class="ico-play" viewBox="0 0 24 24"><use href="#i-play"/></svg><svg class="ico-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg></span>
-      <span class="rail-tour-text"><b id="btnTourLabel">自动导览</b><small id="btnTourSub">约 105 秒 · 12 站</small></span>
+      <span class="rail-tour-text"><b id="btnTourLabel">自动导览</b><small id="btnTourSub">约 110 秒 · 13 站</small></span>
     </button>
     <div class="rail-group">
       <button type="button" class="rail-btn" id="btnAerial"><svg viewBox="0 0 24 24"><use href="#i-aerial"/></svg><span>俯瞰</span></button>
@@ -158,7 +158,7 @@
     <span class="tour-dot" aria-hidden="true"></span>
     <span class="tour-kicker">自动导览</span>
     <span class="tour-name" id="tourName">序 · 珞珈山</span>
-    <span class="tour-count" id="tourCount">00 / 12</span>
+    <span class="tour-count" id="tourCount">00 / 13</span>
     <div class="tour-progress" id="tourProgress" aria-hidden="true"></div>
     <span class="tour-split" aria-hidden="true"></span>
     <button type="button" class="tour-act" id="btnTourPause">暂停</button>
@@ -295,6 +295,15 @@
       <div class="cp-presets" id="cpPresets" role="group" aria-label="场景预设"></div>
     </div>
     <div class="cp-section">
+      <div class="cp-label">校园四季 <small>选择季节后可单独调整日期和天气</small></div>
+      <div class="cp-weathers" id="cpSeasons" role="group" aria-label="校园四季">
+        <button class="cp-weather" data-season="spring">春樱</button>
+        <button class="cp-weather" data-season="summer">夏荫</button>
+        <button class="cp-weather" data-season="autumn">秋色</button>
+        <button class="cp-weather" data-season="winter">冬枝</button>
+      </div>
+    </div>
+    <div class="cp-section">
       <div class="cp-label">日期与时间 <small>北京时间 UTC+8 · 30.54°N 114.36°E</small></div>
       <div class="cp-timerow">
         <input type="date" id="cpDate" min="2024-01-01" max="2030-12-31" aria-label="日期">
@@ -323,7 +332,7 @@
     <div class="layer-head">
       <div>
         <p class="eyebrow">LAYERS <i>·</i> 图层</p>
-        <h2 id="layersHeading">看什么</h2>
+        <h2 id="layersHeading">图层与导航设置</h2>
       </div>
       <button type="button" class="modal-close layer-close" id="layersClose" aria-label="关闭图层"><svg viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
     </div>
@@ -473,8 +482,10 @@
   <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
 </noscript>
 <script src="vendor/cesium/Cesium.js"></script>
-<script src="assets/js/data.js?v=r21"></script>
-<script src="assets/js/app.js?v=r21"></script>
+<script src="assets/js/data.js?v=r25"></script>
+<script src="assets/js/campus.js?v=r25"></script>
+<script src="assets/js/flight.js?v=r25"></script>
+<script src="assets/js/app.js?v=r25"></script>
 </body>
 </html>
 

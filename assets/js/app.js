@@ -521,6 +521,7 @@
           if ((forest && uLayers.x<.5) || (context && uLayers.y<.5) ||
               (kind==11. && uLayers.z<.5) || ((kind==12. || kind==16.) && uLayers.w<.5) ||
               (ground && uGround<.5)) discard;
+          if (kind==19. && (uLayers.z>.5 || uGround<.5)) discard;
           if (crown && kind<4.5 && uSeason==4.) discard;
           if (kind==8. && uSeason!=4.) discard;
           material.alpha=1.;
@@ -2316,7 +2317,7 @@ async function initWaterOverlay() {
   // A full-cell margin covers movement up to the next refresh in all three axes.
   let labelCell='', labelCandidates=[];
   function updateMarkers() {
-    if (!state.layers.markers) return;
+    if (!state.layers.markers || walk.active()) return;
     if (!state.viewer || !state.entered || !C) return;
     if (scratchScr === null) scratchScr = new C.Cartesian2();
     const scene = state.viewer.scene;
@@ -2517,6 +2518,7 @@ async function initWaterOverlay() {
     return i >= 0 ? { type: 'landmark', idx: i } : null;
   }
   function selectScene(slug, opts) {
+    if(walk.active())walk.leave();
     const o = opts || {};
     const sc = sceneBySlug(slug);
     if (!sc) return false;
@@ -2861,6 +2863,7 @@ async function initWaterOverlay() {
     if (location.hash !== want) { try { history.replaceState(null, '', want || (location.pathname + location.search)); } catch (e) { /* noop */ } }
   }
   function selectLandmark(index, opts) {
+    if(walk.active())walk.leave();
     const o = opts || {};
     if (index < 0 || index >= L.landmarks.length) return;
     if (state.tour.active) stopTour(false, true);
@@ -2878,6 +2881,7 @@ async function initWaterOverlay() {
     if (i >= 0) selectLandmark(i, opts);
   }
   function goOverview(opts) {
+    if(walk.active())walk.leave();
     const o = opts || {};
     if (state.tour.active) stopTour(false, true);
     state.scene = null;
@@ -2888,6 +2892,7 @@ async function initWaterOverlay() {
     if (o.fly !== false) flyToView(overviewView(!!o.aerial), { duration: o.duration == null ? 2.6 : o.duration });
   }
   function presetView(kind) {
+    if(walk.active())walk.leave();
     if (state.tour.active) stopTour(false, true);
     state.presetView = kind === 'aerial' ? 'aerial' : 'near';
     flyToView(currentBaseView(state.presetView), { duration: 1.9 });
@@ -2910,6 +2915,19 @@ async function initWaterOverlay() {
     const p=C.Matrix4.multiplyByPoint(inv,c.positionWC,new C.Cartesian3());
     return [p.x,p.y,p.z,c.heading,c.pitch];
   }
+  const walk=L.createWalk({
+    app,state,liveCamera,toast:showToast,
+    prepare(){
+      if(state.tour.active)stopTour(false,true);
+      state.flyToken++;
+      state.viewer.camera.cancelFlight();
+      setExploreOpen(false);closeClimate();closeLayers();
+    },
+    move(x,y,z,heading,pitch,roll=0){
+      state.viewer.camera.setView({destination:enuToWorld(x,y,z),orientation:{heading,pitch,roll}});
+      state.viewer.scene.requestRender();
+    }
+  });
   function tourPath(start){
     return L.flight.route(start,Array.from({length:L.guide.length+1},(_,i)=>stationView(i)),motionPref.matches);
   }
@@ -2918,6 +2936,7 @@ async function initWaterOverlay() {
     return Math.round(tourPath([...view.cam,a.heading,a.pitch]).seconds/5)*5;
   }
   function startTour() {
+    if(walk.active())walk.leave();
     if(!state.entered || !state.viewer || state.tour.active)return;
     const t=state.tour;
     state.scene=null;
@@ -3080,7 +3099,7 @@ async function initWaterOverlay() {
   ]);
   function inspectionView(query) {
     const name=query.get('view');
-    if(name!=='entry')return detailViews.get(name);
+    if(name!=='entry')return detailViews.get(name) || (Object.hasOwn(L.inspection,name) ? L.inspection[name] : undefined);
     const values=(query.get('pose')||'').split(',').map(Number);
     if(values.length!==6||!values.every(Number.isFinite))return;
     const a=values.slice(0,3),b=values.slice(3);
@@ -3131,7 +3150,6 @@ async function initWaterOverlay() {
           lm.cam=[h.x+.38*r,h.y-1.32*r,b[2]+.67*r];
           lm.tgt=[h.x,h.y,(h.base_z+b[2])/2];
         }
-        if(lm.id==='lakefront'){lm.x=750;lm.y=378;lm.markerZ=33;continue}
         if(lm.id==='youyi_plaza'){lm.x=-234;lm.y=-1625}
         const top = h.markerHeight ? h.markerHeight - 6 : h.local_bounds && h.local_bounds[1] ? h.local_bounds[1][2] : (lm.markerZ - (h.base_z || 0) - 6);
         lm.markerZ = +(h.base_z + top + (lm.id === 'luojia_gate' ? 4.5 : 6)).toFixed(1);
@@ -3589,6 +3607,7 @@ async function initWaterOverlay() {
   }
 
   function onKeyDown(e) {
+    if(walk.active())return;
     const key = e.key;
     const ae = document.activeElement;
     const tag = ae ? ae.tagName : '';
@@ -3635,6 +3654,7 @@ async function initWaterOverlay() {
     }
   }
   function onHashChange() {
+    if(walk.active())walk.leave();
     if (!state.entered) return;
     const t = readHashTarget();
     if (t && t.type === 'landmark') { if (t.idx !== state.current || state.scene) selectLandmark(t.idx, { scrollChip: true }); }
@@ -3703,7 +3723,7 @@ async function initWaterOverlay() {
       uiHidden: !!state.uiHidden,
       layers: Object.assign({}, state.layers),
       layersAvailable: Object.assign({}, state.layersAvailable),
-      markersVisible: !!state.layers.markers && !state.uiHidden,
+      markersVisible: !!state.layers.markers && !state.uiHidden && !walk.active(),
       tileTotal: state.tileTotal,
       meta: Object.assign({}, state.meta),
     };
@@ -3711,6 +3731,7 @@ async function initWaterOverlay() {
   function exposeDebug() {
     window.__LUOJIA_WEB__ = {
       get state() { return debugState(); },
+      get walker() { return walk.snapshot(); },
       enter: function (reason) { enterApp(reason || 'api'); },
       select: function (i, opts) { selectLandmark(Number(i), opts || { fly: false }); },
       selectId: function (id, opts) { selectById(id, opts || {}); },
@@ -3777,7 +3798,7 @@ async function initWaterOverlay() {
         const season=q.get('season');
         const landing=!mapped&&!season&&!explicitDate&&!explicitTime&&!qw;
         if(!explicitDate && (landing||seasons.includes(season)))
-          state.date=seasonDate(landing?'spring':season);
+          state.date=seasonDate(landing?'summer':season);
         alignDate();
         state.weather=weatherById(qw)?qw:pr?.weather||'clear';
         alignSnow();

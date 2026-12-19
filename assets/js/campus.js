@@ -10,11 +10,9 @@
     ['liesmars_main','测绘遥感信息工程全国重点实验室','LIESMARS',[-249,-1525,92],[-323,-1452,45]],
     ['zhihua_guan','智华馆','Zhihua Hall',[-66,-1568,95],[-120,-1456,43]],
     ['zhuoer_gym','卓尔体育馆','Zall Gymnasium',[-391,-512,119],[-611,-329,41]],
-    ['lakefront','凌波门栈桥','Lingbo Pier',[906,492,110],[751,359,22]],
     ['physics_school','物理学院','School of Physics',[-209,-877,167],[-99,-692,46]],
     ['gongxuebu_market','工学部市场','Engineering Campus Market',[-744,35,90],[-646,14,31]],
     ['bayi_market','八一路市场','Bayi Road Market'],
-    ['middle','附属中学','Affiliated Middle School',[-90,-1105,125],[-22,-1204,50]],
     ['primary_1','附属小学一校区','Primary School I'],
     ['primary_2','附属小学二校区','Primary School II',[-535,162,117],[-526,15,35]],
     ['kg_1','第一幼儿园','Kindergarten I'],
@@ -52,17 +50,15 @@
   for(const lm of L.landmarks){
     if(refine[lm.id])[lm.cam,lm.tgt]=refine[lm.id];
     if(lm.id==='campus_hospital')lm.short='校医院';
-    if(lm.id==='zhongnan_hospital')lm.short='中南医院';
     if(lm.id==='wanlin_museum')lm.short='万林艺术博物馆';
     if(lm.id==='youyi_plaza')lm.tag='从广场中央的雕塑望向一教，向西可达遥感学院，向东可达测绘学院。';
     if(lm.id==='info_library')lm.tag='越过运动场，宽台阶与竖向格栅勾勒出信息学部图书馆的入口。';
-    if(lm.id==='lakefront')lm.tag='从湖面回看栈桥，沿东湖的水面结束这次校园漫游。';
   }
   // South to north, then east to the lake. Landing and return use the Yingding view.
   L.guide=[
     ['信部初见','youyi_plaza'],['星湖生活','xinghu'],['学习空间','info_library'],
     ['走进珞珈','luojia_gate'],['书香校园','library_main'],['艺术与建筑','wanlin_museum'],
     ['百步梯','old_dorm'],['樱顶','old_library'],['九一二中轴','admin_building'],
-    ['运动场馆','zhuoer_gym'],['工学部','water_lab'],['医学部','taikang_biomed'],['东湖之滨','lakefront']
+    ['运动场馆','zhuoer_gym'],['工学部','water_lab'],['医学部','taikang_biomed'],['东湖之滨','entry_12']
   ];
 })(window.LUOJIA);

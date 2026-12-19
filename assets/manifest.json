@@ -81,19 +81,19 @@
   1495941966,
   1496250566
  ],
- "version": "26.0",
- "generatedAt": "2026-12-18T16:49:31.333227+00:00",
- "buildId": "r26-d3a5c4b1aeec",
- "build_id": "r26-d3a5c4b1aeec",
+ "version": "27.0",
+ "generatedAt": "2026-12-19T10:31:26.833314+00:00",
+ "buildId": "r27-04da87bf164f",
+ "build_id": "r27-04da87bf164f",
  "tileset": {
-  "buildId": "r26-d3a5c4b1aeec",
+  "buildId": "r27-04da87bf164f",
   "heroCount": 35,
-  "contentTiles": 256,
-  "totalTriangles": 9884996,
-  "bytes": 62786079,
+  "contentTiles": 252,
+  "totalTriangles": 9808420,
+  "bytes": 62838671,
   "validationOk": true,
-  "validationSha256": "890956d70034b5d254ea9f50d6621350f1d21d60b7ddfbd0e74f859045aa3d4a",
+  "validationSha256": "2777000754a3eb5f69ce593f8496f803fc6eeb6c8b877a1841ec63b9471d2f0f",
   "validationBytes": 393,
-  "buildInfoSha256": "b9d8d434c3697ef16f9ab75fa46f1ad762ce72a7dfdb3e27d2f7dbc2c9c406bd"
+  "buildInfoSha256": "37d6e30296370b2251cf66bf0f664122f22e0e6927891eb62c0bcbdb52955120"
  }
 }

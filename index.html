@@ -16,7 +16,7 @@
   <link rel="preload" href="assets/fonts/NotoSerifSC-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/LXGWWenKai-subset.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=r26">
+  <link rel="stylesheet" href="assets/css/style.css?v=r27b">
   <script>window.CESIUM_BASE_URL = 'vendor/cesium/';</script>
 </head>
 <body>
@@ -24,6 +24,7 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-aerial" viewBox="0 0 24 24"><path d="M12 3.2 21 9.4 12 15.6 3 9.4 12 3.2Zm0 2.8L7.1 9.4 12 12.8l4.9-3.4L12 6Zm-9 8.3 9 6.2 9-6.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="3.8" r="2" fill="currentColor"/><path d="M4 12.5 7 9l5-1.6 4 4 4 .6m-8-4.6-2 6.2 4.5 3 1.6 5m-6-8L8 18l-4 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
   <symbol id="i-near" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3M4.4 4.4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
@@ -149,6 +150,7 @@
       <span class="rail-tour-text"><b id="btnTourLabel">自动导览</b><small id="btnTourSub">约 110 秒 · 13 站</small></span>
     </button>
     <div class="rail-group">
+      <button type="button" data-walk class="rail-btn" id="btnWalk"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg><span>地面漫游</span></button>
       <button type="button" class="rail-btn" id="btnAerial"><svg viewBox="0 0 24 24"><use href="#i-aerial"/></svg><span>俯瞰</span></button>
       <button type="button" class="rail-btn" id="btnNear"><svg viewBox="0 0 24 24"><use href="#i-near"/></svg><span>近景</span></button>
       <button type="button" class="rail-btn" id="btnReset"><svg viewBox="0 0 24 24"><use href="#i-reset"/></svg><span>复位</span></button>
@@ -180,6 +182,7 @@
         <span class="dock-title" id="dockTitle">一座山，一片湖，一座校园</span>
         <svg class="dock-chev" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
       </button>
+      <button type="button" class="walk-mobile" data-walk aria-label="地面漫游"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg>漫游</button>
       <button type="button" class="dock-play" id="dockPlay" aria-label="开始自动导览">
         <svg class="ico-play" viewBox="0 0 24 24"><use href="#i-play"/></svg>
         <svg class="ico-pause" viewBox="0 0 24 24"><use href="#i-pause"/></svg>
@@ -201,6 +204,18 @@
     </div>
   </section>
 
+  <section id="walkHUD" aria-label="地面漫游" hidden>
+    <div id="walkLook" aria-label="拖动环顾四周"></div>
+    <div class="walk-bar"><svg viewBox="0 0 24 24"><use href="#i-walk"/></svg><b>地面漫游</b><span id="walkStatus" role="status"></span>
+      <button id="walkExit" type="button">返回浏览 <kbd>Esc</kbd></button>
+    </div>
+    <div class="walk-help"><span><kbd>W A S D</kbd> 移动</span><span>拖动环顾</span><span><kbd>Shift</kbd> 快行</span><span><kbd>C</kbd> 按住蹲下</span><span><kbd>空格</kbd> 跳跃</span></div>
+    <div class="walk-pad">
+      <button aria-label="前进" data-move="KeyW">↑</button><button aria-label="左移" data-move="KeyA">←</button>
+      <button aria-label="后退" data-move="KeyS">↓</button><button aria-label="右移" data-move="KeyD">→</button>
+    </div>
+    <div class="walk-acts"><button data-move="Space">跳跃</button><button data-move="KeyC">蹲下</button></div>
+  </section>
   <!-- 场景细化提示 -->
   <div class="stream-pill" id="streamPill" hidden>
     <span class="spinner" aria-hidden="true"></span><span id="streamText">正在细化场景…</span>
@@ -227,7 +242,7 @@
           <span class="bt-l1">如果武大，</span>
           <span class="bt-l2">是一个<span class="gold">开放世界</span></span>
         </h1>
-        <p class="boot-sub">沿樱花大道拾级而上，从樱顶望向东湖。</p>
+        <p class="boot-sub">从珞珈山的树荫出发，一路走到东湖边。</p>
 <p class="boot-desc" id="bootDesc">多处地标 <i>·</i> 数千栋建筑 <i>·</i> 一整座珞珈山<br>此刻，在你的浏览器里醒来。</p>
       </div>
       <div class="boot-foot">
@@ -258,7 +273,7 @@
         </div>
       </div>
     </div>
-    <div class="boot-caption" aria-hidden="true"><i></i> 樱顶 <span>·</span> 春日 <small>实机场景 · <span id="bootVer">R26</span></small></div>
+    <div class="boot-caption" aria-hidden="true"><i></i> 珞珈 <span>·</span> 盛夏 <small>实机场景 · <span id="bootVer">R27</span></small></div>
     <div class="boot-error" id="bootError" hidden>
       <p class="be-title">三维场景未能启动</p>
       <p class="be-body" id="bootErrorBody">当前浏览器未能启用 WebGL。请更新显卡驱动，或换用最新版 Chrome / Edge / Safari 后再来。</p>
@@ -484,11 +499,12 @@
   <div class="noscript">请开启 JavaScript 以进入「珞珈 · 开放世界」三维校园。</div>
 </noscript>
 <script src="vendor/cesium/Cesium.js"></script>
-<script src="assets/js/data.js?v=r26"></script>
-<script src="assets/js/campus.js?v=r26"></script>
-<script src="assets/js/places.js?v=r26"></script>
-<script src="assets/js/flight.js?v=r26"></script>
-<script src="assets/js/app.js?v=r26"></script>
+<script src="assets/js/data.js?v=r27b"></script>
+<script src="assets/js/campus.js?v=r27b"></script>
+<script src="assets/js/places.js?v=r27b"></script>
+<script src="assets/js/flight.js?v=r27b"></script>
+<script src="assets/js/walk.js?v=r27b"></script>
+<script src="assets/js/app.js?v=r27b"></script>
 </body>
 </html>
 

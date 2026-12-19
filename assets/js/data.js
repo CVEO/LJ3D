@@ -59,11 +59,6 @@ window.LUOJIA = {
       cam: [360, 400, 95], tgt: [860, 340, 22],
     },
     {
-      slug: 'luoyu', name: '珞喻路·交通走廊', en: 'Luoyu Road · Transit Corridor',
-      tag: '地面道路、高架与下穿在街道口一带交汇的交通走廊。',
-      cam: [-470, -1300, 520], tgt: [-810, -1560, 35],
-    },
-    {
       slug: 'forest', name: '珞珈山·森林', en: 'Mount Luojia · Forest',
       tag: '从山腰望下去，密林、樱花与老建筑叠在一起。',
       cam: [300, -345, 185], tgt: [85, -185, 79],
@@ -164,11 +159,6 @@ window.LUOJIA = {
       id: 'library_main', no: '13', name: '图书馆总馆', en: 'Main Library · A–E',
       tag: '万林之南、物理学院之北，A–E 栋围合庭院的新馆，珞珈山下的知识客厅。',
       x: -58, y: -546, markerZ: 101.6, cam: [0, -815, 165], tgt: [-66, -552, 56],
-    },
-    {
-      id: 'zhongnan_hospital', no: '14', name: '武汉大学中南医院', en: 'Zhongnan Hospital',
-      tag: '沿东湖路看向中南医院，门诊楼与住院楼分布在湖畔。',
-      x: -868.82, y: 1390.57, markerZ: 99, cam: [-775,1055,268], tgt: [-947,1488,56],
     },
     {
       id: 'campus_hospital', no: '15', name: '武汉大学医院（文理学部）', en: 'Wuhan University Hospital',

@@ -1,12 +1,12 @@
 {
- "build_id": "r26-d3a5c4b1aeec",
- "version": "26.0",
- "generated_at": "2026-12-18T16:49:31.333227+00:00",
- "content_tiles": 256,
- "total_tris": 9884996,
- "total_bytes": 62786079,
+ "build_id": "r27-04da87bf164f",
+ "version": "27.0",
+ "generated_at": "2026-12-19T10:31:26.833314+00:00",
+ "content_tiles": 252,
+ "total_tris": 9808420,
+ "total_bytes": 62838671,
  "subtrees": 13,
- "textures": 39,
+ "textures": 40,
  "pipeline": "WHU spatial compiler",
  "heroCount": 35
 }
